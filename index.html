@@ -1145,6 +1145,85 @@
     .nu-log.warn .nu-log-m { color: var(--gold); }
     .nu-empty { color: var(--text-muted); font-size: 11px; }
 
+    /* Launch auto-update notice modal */
+    .nu-notice-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 94;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(21, 18, 12, 0.45);
+    }
+    .nu-notice-modal.open { display: flex; }
+    .nu-notice-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 12px 32px rgba(21, 18, 12, 0.25);
+    }
+    .nu-notice-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .nu-notice-list {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-sub);
+    }
+    .nu-notice-list b { color: var(--text); }
+    .nu-notice-note {
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .nu-notice-ok {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-radius: 9px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .nu-notice-sub {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .nu-notice-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -2419,6 +2498,55 @@
       else window.addEventListener("load", notifyBootOk, { once: true });
 
       refresh();
+
+      // Launch auto-update info modal (respects "today" / "forever" dismiss flags)
+      function getKstToday() {
+        try {
+          var k = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+          return k.getFullYear() + "-" + String(k.getMonth() + 1).padStart(2, "0") + "-" + String(k.getDate()).padStart(2, "0");
+        } catch (_) { return ""; }
+      }
+      function shouldShowNotice() {
+        try {
+          if (localStorage.getItem("nikke_notice_hide_forever") === "1") return false;
+          var d = localStorage.getItem("nikke_notice_hide_date");
+          if (d && d === getKstToday()) return false;
+        } catch (_) {}
+        return true;
+      }
+      if (shouldShowNotice()) {
+        var nModal = document.createElement("div");
+        nModal.className = "nu-notice-modal";
+        nModal.id = "nuNoticeModal";
+        nModal.innerHTML =
+          '<div class="nu-notice-card" role="dialog" aria-modal="true" aria-labelledby="nuNoticeTitle">' +
+            '<div class="nu-notice-title" id="nuNoticeTitle">🔄 자동 업데이트 안내</div>' +
+            '<div class="nu-notice-list">' +
+              '<div>• <b>매일 저녁 7시</b> 공식 쿠폰·픽업·레이드 랭킹 변동을 자동 확인해요.</div>' +
+              '<div>• 새 소식이 있으면 인터넷 연결 시 <b>앱 실행만으로 자동 반영</b>됩니다.</div>' +
+              '<div>• 맨 아래 <b>상태 칩</b>을 누르면 버전 확인과 수동 재시도가 가능해요.</div>' +
+            '</div>' +
+            '<div class="nu-notice-note">※ 앱 자체 기능·권한이 바뀔 때만 새 APK 설치가 필요합니다.</div>' +
+            '<button type="button" class="nu-notice-ok" id="nuNoticeOk">확인</button>' +
+            '<div class="nu-notice-sub">' +
+              '<button type="button" class="nu-notice-link" id="nuNoticeToday">오늘 하루 보지 않기</button>' +
+              '<button type="button" class="nu-notice-link" id="nuNoticeForever">다시 보지 않기</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(nModal);
+        var closeNotice = function () { nModal.classList.remove("open"); };
+        nModal.querySelector("#nuNoticeOk").addEventListener("click", closeNotice);
+        nModal.querySelector("#nuNoticeToday").addEventListener("click", function () {
+          try { localStorage.setItem("nikke_notice_hide_date", getKstToday()); } catch (_) {}
+          closeNotice();
+        });
+        nModal.querySelector("#nuNoticeForever").addEventListener("click", function () {
+          try { localStorage.setItem("nikke_notice_hide_forever", "1"); } catch (_) {}
+          closeNotice();
+        });
+        nModal.addEventListener("click", function (e) { if (e.target === nModal) closeNotice(); });
+        setTimeout(function () { nModal.classList.add("open"); }, 220);
+      }
     })();
   </script>
 </body>
