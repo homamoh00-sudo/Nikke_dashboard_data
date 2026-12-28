@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": 16,
-  "version_name": "1.2.9",
-  "updated_at": "2026-12-28 17:43 KST",
+  "version": 17,
+  "version_name": "1.2.10",
+  "updated_at": "2026-12-28 17:46 KST",
   "min_app_code": 2,
   "html": {
     "path": "index.html",
-    "sha256": "c701e437c767a62e51a78eb2a8b9c4e42582a72ca54ca8f6a364b74612ebed2d",
-    "size": 157535
+    "sha256": "3dd0d2c39d476318e9d62a65607f9261a5d68cba0b14e2b56b92fd5a8015666e",
+    "size": 158968
   },
   "assets": [
     {
@@ -179,6 +179,11 @@
       "path": "assets/skill_dorothy.jpg",
       "sha256": "35ae57fb73dfce7d0ee49db4bd1ef3562ef023248d227eaa88aa7fd070c0bb3e",
       "size": 152959
+    },
+    {
+      "path": "assets/skill_snowwhite.jpg",
+      "sha256": "e5a354472ac826f883d67c556ea460570121bccf7ed91909d6df740c2c04e90a",
+      "size": 145166
     },
     {
       "path": "assets/special_bonus.jpg",
