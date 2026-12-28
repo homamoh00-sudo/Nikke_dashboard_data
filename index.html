@@ -1651,8 +1651,8 @@
         </button>
         <div class="card-body">
           <h2 class="card-title" data-i18n="titleSnowWhite">스노우 화이트 : 헤비암즈</h2>
-          <p class="card-sub" data-i18n="subSnowWhite">신년 스페셜 재등장 (3버 화력)</p>
-          <button class="tiny-link-btn" type="button" data-zoom="assets/free_pulls.jpg" data-zoom-en="assets/en_free_pulls.jpg" data-cap="새해 버전 무료 모집 혜택 안내 (고화질)" data-cap-en="New Year version free recruit rewards (HD)" data-i18n="linkAllRewards">혜택 전체 보기 →</button>
+          <p class="card-sub" data-i18n="subSnowWhite">필그림 · SR · 수냉 · 3버 화력</p>
+          <button class="tiny-link-btn" type="button" id="openSwSkillBtn" data-i18n="linkSwSkill">스킬 설명 보기 →</button>
         </div>
       </article>
 
@@ -2284,6 +2284,40 @@
     </div>
   </div>
 
+  <div class="cmodal-backdrop" id="swSkillModal" role="dialog" aria-modal="true" aria-labelledby="swModalTitle">
+    <div class="cmodal">
+      <div class="cmodal-head">
+        <div>
+          <h3 class="cmodal-title" id="swModalTitle" data-i18n="swModalTitle">스노우 화이트 : 헤비암즈 스킬</h3>
+          <p class="cmodal-sub" data-i18n="swModalSub">SSR 필그림 · 갓데스 · SR · 수냉 · 3버스트 (40초) · Lv.10 기준</p>
+        </div>
+        <button class="cmodal-x" type="button" id="closeSwModalX" aria-label="닫기">×</button>
+      </div>
+      <div class="cmodal-body">
+        <div class="coupon-item" style="flex-direction:column;align-items:flex-start;gap:3px;padding:9px 10px;">
+          <div style="display:flex;align-items:center;gap:6px;"><span class="cmodal-tag" data-i18n="swS1Tag">1스킬</span><strong style="font-size:12px;color:var(--text);" data-i18n="swS1Name">세븐스 드워프 V+VI</strong></div>
+          <p style="margin:0;font-size:11px;line-height:1.45;color:var(--text-sub);font-weight:600;" data-i18n="swS1Desc">차지 중 0.2초마다 적 록 온(최대 5), 오토 파이어 장전(방어 +42.24%), 록 온 적 받는 대미지 +4.2%(4초). 풀 차지 시 적 전체 41.9% + 록 온 대상 순차 105.59% 공격.</p>
+        </div>
+        <div class="coupon-item" style="flex-direction:column;align-items:flex-start;gap:3px;padding:9px 10px;">
+          <div style="display:flex;align-items:center;gap:6px;"><span class="cmodal-tag" data-i18n="swS2Tag">2스킬</span><strong style="font-size:12px;color:var(--text);" data-i18n="swS2Name">어나더 화이트</strong></div>
+          <p style="margin:0;font-size:11px;line-height:1.45;color:var(--text-sub);font-weight:600;" data-i18n="swS2Desc">차지 시간 1.2초 고정. 풀 차지 시 5초간 관통 특화 · 공격력 +46.84% · 파츠 대미지 +62.64%. 버스트 3단계 진입 시 공격력 +73.92%(10초). 풀 액티브 중 풀 차지 시 차지 대미지 +528% · 순차 +158.4%(1발).</p>
+        </div>
+        <div class="coupon-item" style="flex-direction:column;align-items:flex-start;gap:3px;padding:9px 10px;">
+          <div style="display:flex;align-items:center;gap:6px;"><span class="cmodal-tag" style="background:rgba(143,29,78,0.12);color:var(--pink);" data-i18n="swBTag">버스트 · 40초</span><strong style="font-size:12px;color:var(--text);" data-i18n="swBName">세븐스 드워프 풀 액티브</strong></div>
+          <p style="margin:0;font-size:11px;line-height:1.45;color:var(--text-sub);font-weight:600;" data-i18n="swBDesc">공격 대미지 +84.48%(10초). 풀 액티브 2회(차지 3.2초 고정, 최대 록 온·장전 +10 → 총 15발). 파괴 가능 발사체 전체 41.9% 대미지.</p>
+        </div>
+        <div class="cmodal-note" data-i18n-html="swTip">💡 오버로드 팁: 차지 시간 고정이라 <strong>차지 속도 증가 옵션은 무효</strong>입니다. 우월코드·공격력·최대 장탄 우선, 스킬작 권장 10/10/7~10.</div>
+        <div class="cmodal-links">
+          <a class="cmodal-link" href="https://enikk.app/characters/snow-white-heavy-arms" data-i18n="swLinkEnikk">Enikk 상세 ↗</a>
+          <a class="cmodal-link" href="https://www.prydwen.gg/nikke/characters/snow-white-heavy-arms" data-i18n="swLinkPrydwen">Prydwen 가이드 ↗</a>
+        </div>
+      </div>
+      <div class="cmodal-foot">
+        <button class="btn-mini" type="button" id="closeSwModalBtn" data-i18n="lightboxClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       // ---------------- KR / EN language ----------------
@@ -2325,7 +2359,22 @@
         altPickupSnowWhite: "Snow White: Heavy Arms rerun",
         badgeRerun: "Rerun",
         titleSnowWhite: "Snow White: Heavy Arms",
-        subSnowWhite: "New Year special rerun (Burst 3 Attacker)",
+        subSnowWhite: "Pilgrim · SR · Water · Burst 3 Attacker",
+        linkSwSkill: "View skill info →",
+        swModalTitle: "Snow White: Heavy Arms Skills",
+        swModalSub: "SSR Pilgrim · Goddess · SR · Water · Burst 3 (40s) · Lv.10",
+        swS1Tag: "Skill 1",
+        swS1Name: "Seven Dwarves V+VI",
+        swS1Desc: "Every 0.2s while charging: Lock-On (max 5), loads Auto Fire (DEF +42.24%), target DMG taken +4.2% (4s). Full Charge deals 41.9% AoE + sequential 105.59% to Lock-On targets.",
+        swS2Tag: "Skill 2",
+        swS2Name: "Shades of White",
+        swS2Desc: "Fixes charge time at 1.2s. Full Charge grants Pierce, ATK +46.84%, Parts DMG +62.64% (5s). Burst 3 entry: ATK +73.92% (10s). During Fully Active, Full Charge boosts Charge DMG +528% & Sequential DMG +158.4% (1 shot).",
+        swBTag: "Burst · 40s",
+        swBName: "Seven Dwarves Fully Active",
+        swBDesc: "Attack DMG +84.48% (10s). 2 charges (charge time 3.2s, max Lock-On & ammo +10 → 15 total). Deals 41.9% to all destructible projectiles.",
+        swTip: "💡 Tip: <strong>Charge speed lines do nothing</strong> (fixed charge time). Prioritize Elemental, ATK, and Max Ammo. Recommended skills: 10/10/7–10.",
+        swLinkEnikk: "Enikk Details ↗",
+        swLinkPrydwen: "Prydwen Guide ↗",
         linkAllRewards: "View all rewards →",
         ribbonPickupPeriod: "Dorothy pickup period",
         secFreePulls: "Free Pulls Checklist",
@@ -2791,7 +2840,23 @@
       if (closeX) closeX.addEventListener("click", closeCouponModal);
       if (closeB) closeB.addEventListener("click", closeCouponModal);
       if (couponModalEl) couponModalEl.addEventListener("click", (e) => { if (e.target === couponModalEl) closeCouponModal(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && couponModalEl && couponModalEl.classList.contains("open")) closeCouponModal(); });
+
+      // Snow White: Heavy Arms skill modal
+      const swModalEl = document.getElementById("swSkillModal");
+      const openSwBtn = document.getElementById("openSwSkillBtn");
+      const closeSwX = document.getElementById("closeSwModalX");
+      const closeSwB = document.getElementById("closeSwModalBtn");
+      function closeSwModal() { if (swModalEl) swModalEl.classList.remove("open"); }
+      if (openSwBtn) openSwBtn.addEventListener("click", () => { if (swModalEl) swModalEl.classList.add("open"); });
+      if (closeSwX) closeSwX.addEventListener("click", closeSwModal);
+      if (closeSwB) closeSwB.addEventListener("click", closeSwModal);
+      if (swModalEl) swModalEl.addEventListener("click", (e) => { if (e.target === swModalEl) closeSwModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (couponModalEl && couponModalEl.classList.contains("open")) closeCouponModal();
+          if (swModalEl && swModalEl.classList.contains("open")) closeSwModal();
+        }
+      });
 
       function renderCoupons() {
         let used = 0;
