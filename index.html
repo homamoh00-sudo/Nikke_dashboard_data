@@ -422,7 +422,7 @@
     /* Compact Free Pulls (Left stat + Right 2x2 grid) */
     .pulls-wrap {
       display: grid;
-      grid-template-columns: 98px minmax(0, 1fr);
+      grid-template-columns: 102px minmax(0, 1fr);
       gap: 7px;
       padding: 8px;
       align-items: stretch;
@@ -442,11 +442,13 @@
     .pulls-stat .lbl { font-size: 10.5px; color: var(--text-sub); font-weight: 700; }
     .pulls-stat .big {
       font-family: var(--font-num);
-      font-size: 31px;
+      font-size: 24px;
       font-weight: 800;
-      line-height: 1.05;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
       color: var(--cyan);
-      margin: 2px 0;
+      margin: 3px 0 2px;
     }
     .pulls-stat .got { font-size: 11px; color: var(--ok); font-weight: 800; }
 
@@ -991,33 +993,40 @@
     }
 
     /* APK updater chip + diagnostics modal (only shown when window.NikkeUpdater bridge exists) */
-    body.nu-has-chip .app { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
-    body.nu-has-chip .toast { bottom: calc(54px + env(safe-area-inset-bottom)); }
+    body.nu-has-chip .toast { bottom: calc(20px + env(safe-area-inset-bottom)); }
     .nu-chip {
-      position: fixed;
-      left: 50%;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      z-index: 65;
       display: none;
       align-items: center;
-      gap: 7px;
-      max-width: calc(100vw - 20px);
-      padding: 7px 14px;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px auto 0;
+      max-width: 100%;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
       background: var(--panel);
       color: var(--text-sub);
       font: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       line-height: 1.2;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      box-shadow: none;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       -webkit-tap-highlight-color: transparent;
+    }
+    .nu-chip[data-state="update_ready"],
+    .nu-chip[data-state="error"] {
+      position: fixed;
+      left: 50%;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 65;
+      margin: 0;
+      max-width: calc(100vw - 20px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .nu-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); flex: none; }
     .nu-chip[data-state="checking"]::before { background: var(--gold); }
@@ -2187,7 +2196,8 @@
       chip.type = "button";
       chip.className = "nu-chip";
       chip.setAttribute("aria-label", "업데이트 상태와 진단 열기");
-      document.body.appendChild(chip);
+      var footerEl = document.querySelector("footer");
+      (footerEl || document.body).appendChild(chip);
 
       var modal = document.createElement("div");
       modal.className = "nu-modal";
