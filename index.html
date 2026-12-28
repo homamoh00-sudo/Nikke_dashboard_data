@@ -257,20 +257,6 @@
     .tab-btn[aria-selected="true"] .num { color: var(--tab-active-num); }
 
     .topbar-right { display: flex; align-items: center; gap: 6px; }
-    .theme-switch {
-      appearance: none;
-      min-height: 28px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--panel);
-      color: var(--text);
-      font: inherit;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .theme-switch:active { transform: scale(0.95); }
 
     /* View & Section Headers */
     .panel-view { display: none; }
@@ -1217,7 +1203,6 @@
         <span>NIKKE · 2027 NEW YEAR</span>
       </div>
       <div class="topbar-right">
-        <button class="theme-switch" type="button" id="themeSwitch" aria-label="배경 테마 전환">네이비로 비교</button>
         <div class="page-no" id="pageNo">01 / 05</div>
       </div>
     </header>
@@ -2111,28 +2096,9 @@
       document.getElementById("lightboxClose").addEventListener("click", closeLb);
       lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
 
-      // Theme toggle (yellow default for comparison, navy switchable live)
-      const themeBtn = document.getElementById("themeSwitch");
-      function applyTheme(t) {
-        if (t === "navy") {
-          document.documentElement.setAttribute("data-theme", "navy");
-          themeBtn.textContent = "연노랑으로 비교";
-        } else {
-          document.documentElement.removeAttribute("data-theme");
-          themeBtn.textContent = "네이비로 비교";
-        }
-      }
-      let currentTheme = "yellow";
-      try {
-        const savedTheme = localStorage.getItem("nikke_theme");
-        if (savedTheme === "navy" || savedTheme === "yellow") currentTheme = savedTheme;
-      } catch (_) {}
-      applyTheme(currentTheme);
-      themeBtn.addEventListener("click", () => {
-        currentTheme = currentTheme === "navy" ? "yellow" : "navy";
-        try { localStorage.setItem("nikke_theme", currentTheme); } catch (_) {}
-        applyTheme(currentTheme);
-      });
+      // Fixed light cream-lemon theme (comparison toggle removed)
+      document.documentElement.removeAttribute("data-theme");
+      try { localStorage.removeItem("nikke_theme"); } catch (_) {}
 
       // Tab 05: Union Raid Top 10 (Enikk) + Solo Raid S39-S44 Peak Damage
       const UR_TOP10 = [
