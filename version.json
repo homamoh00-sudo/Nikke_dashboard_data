@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "version": 2,
+  "version_name": "1.1.0",
+  "updated_at": "2026-12-28 15:01 KST",
+  "min_app_code": 2,
+  "html": {
+    "path": "index.html",
+    "sha256": "786f5cd8c11a628eef73fb1dbd99360c5d13d4678826cf29ec12580029bd37ba",
+    "size": 96361
+  },
+  "assets": [
+    {
+      "path": "assets/collab_gs25.jpg",
+      "sha256": "8c781d5840cd239f796f4b0173ae745f60b2d91961051ad3eb427fc29abe5373",
+      "size": 121683
+    },
+    {
+      "path": "assets/collab_teaser.jpg",
+      "sha256": "5b3f72bb8d415efc2eb4d8287e6e37d9e101791ecfdf49998b02292c7c14748c",
+      "size": 45038
+    },
+    {
+      "path": "assets/concert_goods.jpg",
+      "sha256": "e33bc2b03c07ecedfff7854ed261504dd23bb9f948a3d16704482b64920211a6",
+      "size": 125446
+    },
+    {
+      "path": "assets/concert_info.jpg",
+      "sha256": "32d05432c684866054c3baf9c0dc888c8e397fca8522af95b7fe4a7c545c0c82",
+      "size": 152118
+    },
+    {
+      "path": "assets/costume_baekhak.jpg",
+      "sha256": "1c8627cf93b16a646bd8cc4fd3fad79c89cc5846b062597d9fe152d55a353654",
+      "size": 122741
+    },
+    {
+      "path": "assets/costume_dorothy.jpg",
+      "sha256": "34ecaf1b6f3392ed812efabb3d73cb85ca6d3f15c5ab8ceabfda75428b448c5a",
+      "size": 177213
+    },
+    {
+      "path": "assets/costume_drake.jpg",
+      "sha256": "bef0e7f06ff69fcd8a7d466c27997644636369fd270f0c3295411e5c17622247",
+      "size": 133757
+    },
+    {
+      "path": "assets/costume_rerun6.jpg",
+      "sha256": "a558f55e19369f80ca321b60ec1c78d029c3dbf61a519c3c417be133c036f12b",
+      "size": 132580
+    },
+    {
+      "path": "assets/free_pulls.jpg",
+      "sha256": "6bf92d819cb1c1534128aa809711a87b843ba2f1ecf4af1a223a3e59e3d738f7",
+      "size": 154183
+    },
+    {
+      "path": "assets/hero_fte.jpg",
+      "sha256": "e61d525a608c83a0059787518a6293370f2399c713dccf435db4821576a36a9f",
+      "size": 174825
+    },
+    {
+      "path": "assets/offline_ad.jpg",
+      "sha256": "7ebf4f999bf1dd9684f6f399da2a64e7ffc4b796a305774f3832aefb138b3fbd",
+      "size": 158020
+    },
+    {
+      "path": "assets/pickup_dorothy.jpg",
+      "sha256": "134a13b0e23ba6082ac0dbd30c6da9956ca600851abf778a16fffa9cabbd6cfe",
+      "size": 212534
+    },
+    {
+      "path": "assets/pickup_snowwhite.jpg",
+      "sha256": "6a77b8c8402bd6ee6fc573581da584ec6a17bb3de363dd6a3585d142307383c4",
+      "size": 149608
+    },
+    {
+      "path": "assets/raid_rush.jpg",
+      "sha256": "bf49a8ed3c4eb2d4c828ee158ddcc8c6579931a3d7907dbd52c5f98259528246",
+      "size": 131004
+    },
+    {
+      "path": "assets/skill_dorothy.jpg",
+      "sha256": "35ae57fb73dfce7d0ee49db4bd1ef3562ef023248d227eaa88aa7fd070c0bb3e",
+      "size": 152959
+    },
+    {
+      "path": "assets/special_bonus.jpg",
+      "sha256": "277b664083c5a61c34880ade01ce3d4bc5fd4274b007217d70e36c24a94bb94a",
+      "size": 157429
+    },
+    {
+      "path": "assets/special_select.jpg",
+      "sha256": "886410c85937b534ab68acf71e2b6f4de4cc22ff228d17187b1c006b811fb83a",
+      "size": 154567
+    },
+    {
+      "path": "assets/special_stepup.jpg",
+      "sha256": "54bd04f07cd4328e69682108378f2f59d020156284f53f310d8f8319880d3ded",
+      "size": 142747
+    },
+    {
+      "path": "assets/story_anim.jpg",
+      "sha256": "6f924b2d9fadedea966fd285aca246a15199e09d514bdac75e9a9a89cbebe38f",
+      "size": 132990
+    },
+    {
+      "path": "assets/sys_birthday.jpg",
+      "sha256": "7cb851eb910a316ed77f5602b43b96b337ba31e9dad87b912a519f758f578ea1",
+      "size": 125515
+    },
+    {
+      "path": "assets/sys_profile.jpg",
+      "sha256": "6ff1538441f938b5db7e87a192317c23b5cfaea456a07522072583b79ed6dee1",
+      "size": 131402
+    },
+    {
+      "path": "assets/sys_tracing.jpg",
+      "sha256": "b27b16ece016a7c11956456ee7721df6c82d2d1cd4847f2a28da348bdc5f35b0",
+      "size": 124203
+    },
+    {
+      "path": "assets/treasure.jpg",
+      "sha256": "236b1433d9212a5391563b8444144de923fd54400579466978e5a1a9879e6a45",
+      "size": 138165
+    }
+  ]
+}

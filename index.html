@@ -1,0 +1,2449 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>니케 업데이트 대시보드</title>
+  <style>
+    /*
+     * Look concept — 3 alternatives considered:
+     * 1. Tactical Ark Operations Poster Board (compact deep-navy steel panels, 2/3-col poster grids even on phone, HD 16:9 key visuals, cyan telemetry accents, monospace coupons)
+     * 2. Spacious editorial magazine (single-column giant cards, lots of whitespace)
+     * 3. Retro pixel arcade screen (black CRT, neon scanlines)
+     *
+     * Chosen: #1 Tactical Ark Operations Poster Board — directly matches the 4 reference infographic posters
+     * and the request for more varied content on one screen, with crisp 1100px HD official assets.
+     */
+    /* Theme 1: Whisper Light Cream-Yellow (High-contrast crisp ink) */
+    :root {
+      --bg-top: #fffef7;
+      --bg-mid: #fefae8;
+      --bg-bot: #fcf4d6;
+      --glow-a: rgba(255, 226, 128, 0.15);
+      --glow-b: rgba(255, 198, 150, 0.07);
+      --panel: #ffffff;
+      --panel-inset: #faf5e1;
+      --panel-ribbon: linear-gradient(90deg, #fffbe8, #f9f0cc);
+      --line: rgba(140, 118, 56, 0.28);
+      --line-strong: rgba(128, 96, 20, 0.55);
+      --text: #15120c;
+      --text-sub: #302a1d;
+      --text-muted: #4c4433;
+      --cyan: #064f6e;
+      --cyan-soft: rgba(6, 79, 110, 0.1);
+      --gold: #7d4900;
+      --gold-soft: rgba(168, 98, 0, 0.11);
+      --ok: #0a5a3d;
+      --ok-soft: rgba(10, 90, 61, 0.11);
+      --ok-bg: rgba(10, 90, 61, 0.1);
+      --ok-ink: #ffffff;
+      --pink: #8f1d4e;
+      --pink-soft: rgba(143, 29, 78, 0.1);
+      --shadow-card: 0 2px 10px rgba(104, 84, 28, 0.1);
+      --tab-active-bg: #1e1a12;
+      --tab-active-ink: #ffffff;
+      --tab-active-num: #ffd978;
+      --coupon-box-bg: #1f1b13;
+      --coupon-box-ink: #ffe494;
+      --bar-glow: none;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-num: "Barlow Condensed", "Pretendard", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Theme 2: Tactical Deep Navy (Original) */
+    [data-theme="navy"] {
+      --bg-top: #081322;
+      --bg-mid: #0f243e;
+      --bg-bot: #0a1728;
+      --glow-a: rgba(72, 144, 220, 0.24);
+      --glow-b: rgba(120, 90, 220, 0.13);
+      --panel: rgba(16, 37, 63, 0.9);
+      --panel-inset: rgba(8, 20, 36, 0.78);
+      --panel-ribbon: linear-gradient(90deg, rgba(24, 58, 96, 0.94), rgba(14, 36, 64, 0.94));
+      --line: rgba(102, 166, 224, 0.28);
+      --line-strong: rgba(102, 214, 255, 0.56);
+      --text: #f0f7ff;
+      --text-sub: #b0cae4;
+      --text-muted: #84a5c6;
+      --cyan: #66d6ff;
+      --cyan-soft: rgba(102, 214, 255, 0.14);
+      --gold: #f5d18c;
+      --gold-soft: rgba(245, 209, 140, 0.14);
+      --ok: #5be0a4;
+      --ok-soft: rgba(91, 224, 164, 0.14);
+      --ok-bg: rgba(18, 58, 50, 0.48);
+      --ok-ink: #052217;
+      --pink: #ff8ec4;
+      --pink-soft: rgba(255, 142, 196, 0.15);
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.22);
+      --tab-active-bg: linear-gradient(135deg, rgba(38, 92, 148, 0.94), rgba(20, 52, 92, 0.96));
+      --tab-active-ink: #f0f7ff;
+      --tab-active-num: #66d6ff;
+      --coupon-box-bg: rgba(6, 16, 30, 0.92);
+      --coupon-box-ink: #66d6ff;
+      --bar-glow: 0 0 6px rgba(102, 214, 255, 0.55);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse 95% 42% at 50% 0%, var(--glow-a), transparent 65%),
+        radial-gradient(ellipse 60% 36% at 96% 18%, var(--glow-b), transparent 70%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.35;
+      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 10px calc(26px + env(safe-area-inset-bottom));
+    }
+
+    /* Compact Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-num);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+
+    .bars { display: inline-flex; gap: 2.5px; }
+    .bars i {
+      width: 3px; height: 11px; border-radius: 1.5px;
+      background: var(--cyan);
+      box-shadow: var(--bar-glow);
+    }
+
+    .page-no {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .hero {
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(18px, 4.8vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    .dday-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .dday-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3.5px 8.5px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--line-strong);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .dday-pill strong {
+      font-family: var(--font-num);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .dday-pill.live strong { color: var(--ok); }
+    .dday-pill.soon strong { color: var(--cyan); }
+
+    /* Single-row 5-tab bar even on compact phones */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--panel-inset);
+      color: var(--text-sub);
+      border-radius: 9px;
+      min-height: 44px;
+      padding: 5px 2px;
+      font: inherit;
+      text-align: center;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .tab-btn:active { transform: scale(0.96); }
+    .tab-btn .num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+    .tab-btn .lbl {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--tab-active-bg);
+      border-color: var(--line-strong);
+      color: var(--tab-active-ink);
+      box-shadow: var(--shadow-card);
+    }
+    .tab-btn[aria-selected="true"] .lbl { color: var(--tab-active-ink); }
+    .tab-btn[aria-selected="true"] .num { color: var(--tab-active-num); }
+
+    .topbar-right { display: flex; align-items: center; gap: 6px; }
+    .theme-switch {
+      appearance: none;
+      min-height: 28px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-switch:active { transform: scale(0.95); }
+
+    /* View & Section Headers */
+    .panel-view { display: none; }
+    .panel-view.active { display: block; animation: fadeIn 0.18s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 10px 0 6px;
+    }
+    .sec-head:first-child { margin-top: 0; }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .sec-title::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--cyan);
+    }
+
+    .sec-meta { font-size: 11.5px; color: var(--text-sub); font-weight: 700; white-space: nowrap; }
+    .sec-meta.gold { color: var(--gold); }
+    .sec-meta.ok { color: var(--ok); }
+
+    /* Dense Poster Grids (2-col and 3-col RIGHT ON MOBILE!) */
+    .grid-2m {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .grid-3m {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 680px) {
+      .grid-2m { gap: 10px; }
+      .grid-3m { gap: 10px; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      overflow: hidden;
+      min-width: 0;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-pad { padding: 8px 9px; }
+
+    .art-btn {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      display: block;
+      background: #0a192c;
+      cursor: zoom-in;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+
+    .art-btn.wide-rerun { aspect-ratio: 16 / 8.2; }
+
+    .art-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .art-btn:active img { transform: scale(0.985); }
+
+    .badge-tl {
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: rgba(12, 22, 34, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #7ee0ff;
+      pointer-events: none;
+    }
+    .badge-tl.pink { color: #ff9fd0; }
+    .badge-tl.gold { color: #ffe08a; }
+
+    .card-body { padding: 6px 8px 7px; }
+
+    .card-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.35;
+    }
+
+    .tiny-link-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--cyan);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 0 0;
+      cursor: pointer;
+    }
+
+    /* Ribbon */
+    .ribbon {
+      margin-top: 7px;
+      background: var(--panel-ribbon);
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ribbon .k { font-size: 11px; font-weight: 700; color: var(--text-sub); }
+    .ribbon .v {
+      font-family: var(--font-num);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Compact Free Pulls (Left stat + Right 2x2 grid) */
+    .pulls-wrap {
+      display: grid;
+      grid-template-columns: 98px minmax(0, 1fr);
+      gap: 7px;
+      padding: 8px;
+      align-items: stretch;
+    }
+
+    .pulls-stat {
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .pulls-stat .lbl { font-size: 10.5px; color: var(--text-sub); font-weight: 700; }
+    .pulls-stat .big {
+      font-family: var(--font-num);
+      font-size: 31px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--cyan);
+      margin: 2px 0;
+    }
+    .pulls-stat .got { font-size: 11px; color: var(--ok); font-weight: 800; }
+
+    .p-track {
+      width: 100%; height: 5px; border-radius: 999px;
+      background: var(--line);
+      overflow: hidden; margin-top: 5px;
+    }
+    .p-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--ok));
+      transition: width 0.2s ease;
+    }
+
+    .pulls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .pull-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 6px 7px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel-inset);
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .pull-btn .p-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+    }
+    .pull-btn .p-num { font-family: var(--font-num); font-size: 15px; font-weight: 800; color: var(--cyan); }
+    .pull-btn .p-chk {
+      width: 14px; height: 14px; border-radius: 4px;
+      border: 1.5px solid var(--line-strong);
+      font-size: 9.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--ok-ink); flex-shrink: 0;
+    }
+    .pull-btn .p-dt { font-size: 11px; font-weight: 600; color: var(--text-sub); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pull-btn.done { border-color: var(--ok); background: var(--ok-bg); }
+    .pull-btn.done .p-chk { background: var(--ok); border-color: var(--ok); }
+    .pull-btn.done .p-num { color: var(--ok); }
+
+    /* Compact Coupons */
+    .coupon-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .coupon-count { font-size: 11.5px; color: var(--text-sub); font-weight: 700; }
+    .coupon-count strong { color: var(--ok); }
+
+    .btn-mini {
+      appearance: none;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .coupon-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .coupon-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 3px 4px 3px 8px;
+    }
+    .coupon-item.used { border-color: var(--ok); background: var(--ok-bg); }
+
+    .coupon-left {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 2px;
+    }
+    .coupon-idx { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
+    .coupon-code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+    .coupon-text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .coupon-reward { font-size: 10.5px; font-weight: 600; color: var(--text-sub); line-height: 1.25; }
+    .coupon-item.used .coupon-reward { color: var(--text-muted); }
+    .coupon-item.used .coupon-code { color: var(--text-muted); text-decoration: line-through; }
+
+    .coupon-done-btn {
+      appearance: none;
+      min-width: 56px;
+      min-height: 36px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 7px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .coupon-item.used .coupon-done-btn { background: var(--ok); border-color: var(--ok); color: var(--ok-ink); }
+
+    .coupon-all-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--line-strong);
+      background: var(--coupon-box-bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--coupon-box-ink);
+      white-space: pre-line;
+      user-select: all;
+      -webkit-user-select: all;
+      display: none;
+    }
+    .coupon-all-box.open { display: block; }
+
+    /* Compact Chips & Steps */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .chip-btn {
+      appearance: none;
+      min-height: 32px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--panel-inset);
+      color: var(--text);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn.picked { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
+    .chip-btn.picked-cyan { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+    .chip-btn.picked-pink { background: var(--pink-soft); border-color: var(--pink); color: var(--pink); font-weight: 700; }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .step-btn {
+      appearance: none;
+      min-height: 38px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--panel-inset);
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .step-btn .s-num { display: block; font-size: 10px; color: var(--text-muted); font-weight: 700; }
+    .step-btn .s-val { display: block; font-family: var(--font-num); font-size: 14.5px; font-weight: 800; }
+    .step-btn.done { background: var(--ok-bg); border-color: var(--ok); }
+    .step-btn.done .s-num { color: var(--ok); }
+
+    .jewel-summary {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+    }
+    .jewel-summary strong { color: var(--gold); }
+
+    /* Costume wish button (compact 3-col!) */
+    .wish-btn {
+      appearance: none;
+      margin-top: 5px;
+      width: 100%;
+      min-height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel-inset);
+      color: var(--text);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .wish-btn.picked { background: var(--pink-soft); border-color: var(--pink); color: var(--pink); }
+
+    /* Concert mini row */
+    .concert-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+      margin-top: 5px;
+    }
+    .concert-row .place { font-size: 12px; font-weight: 800; color: var(--text); }
+    .concert-row .time { font-size: 11px; color: var(--gold); font-weight: 700; margin-top: 1px; }
+
+    .mini-toggle {
+      appearance: none;
+      min-height: 32px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mini-toggle.picked { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+    /* Compact note strip */
+    .note-strip {
+      margin-top: 6px;
+      padding: 6.5px 9.5px;
+      border-radius: 8px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--line-strong);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Guide & Official Links Directory */
+    .links-panel {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .links-sublabel {
+      margin: 8px 0 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .guide-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-height: 48px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.1s ease, border-color 0.12s ease;
+    }
+    .guide-link:active { transform: scale(0.97); }
+    .guide-link .g-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .guide-link .g-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .guide-link .g-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .guide-link .g-badge.gold { background: var(--gold-soft); color: var(--gold); }
+    .guide-link .g-badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .guide-link .g-badge.pink { background: var(--pink-soft); color: var(--pink); }
+    .guide-link .g-desc {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Raid Ranking & Server Distribution (Tab 05) */
+    .kpi-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .kpi-box {
+      background: var(--panel);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-box .k-lbl { font-size: 10px; font-weight: 700; color: var(--text-muted); }
+    .kpi-box .k-val {
+      font-family: var(--font-num);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+    .kpi-box .k-val.gold { color: var(--gold); }
+    .kpi-box .k-val.pink { color: var(--pink); }
+    .kpi-box .k-sub { font-size: 9.5px; font-weight: 600; color: var(--text-sub); margin-top: 1px; }
+
+    .stacked-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      margin: 7px 0 8px;
+      background: var(--panel-inset);
+    }
+    .seg-jp { background: #2b7bb9; }
+    .seg-kr { background: #c93b6b; }
+    .seg-na { background: #d4891a; }
+    .seg-tw { background: #1e8765; }
+    .seg-gl { background: #6f56b8; }
+
+    .dist-list { display: flex; flex-direction: column; gap: 5px; }
+    .dist-row {
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr) 74px;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .dist-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .dist-fill { height: 100%; border-radius: 999px; }
+    .dist-val { text-align: right; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; color: var(--text-sub); white-space: nowrap; }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 7px; }
+    .f-pill {
+      appearance: none;
+      min-height: 30px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel-inset);
+      color: var(--text);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .f-pill.active {
+      background: var(--tab-active-bg);
+      color: var(--tab-active-ink);
+      border-color: var(--line-strong);
+    }
+
+    .ur-table { display: flex; flex-direction: column; gap: 4px; }
+    .ur-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) 54px 52px;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+      font-size: 11px;
+    }
+    .ur-rank { font-family: var(--font-num); font-size: 15px; font-weight: 800; color: var(--gold); text-align: center; }
+    .ur-name { font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ur-meta { font-size: 10px; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ur-dmg { font-family: var(--font-num); font-size: 14px; font-weight: 800; color: var(--cyan); text-align: right; white-space: nowrap; }
+    .ur-srv {
+      font-size: 9.5px; font-weight: 800; text-align: center;
+      padding: 2px 5px; border-radius: 5px;
+      background: var(--cyan-soft); color: var(--cyan);
+      white-space: nowrap;
+    }
+    .ur-srv.kr { background: var(--pink-soft); color: var(--pink); }
+    .ur-srv.na { background: var(--gold-soft); color: var(--gold); }
+
+    .sr-bars { display: flex; align-items: flex-end; gap: 5px; height: 92px; padding: 12px 2px 2px; }
+    .sr-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+    .sr-amt { font-family: var(--font-num); font-size: 11px; font-weight: 800; color: var(--text); white-space: nowrap; }
+    .sr-bar {
+      width: 100%;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, var(--cyan), var(--ok));
+      min-height: 10px;
+    }
+    .sr-bar.fire { background: linear-gradient(180deg, #d95a4b, #9e2a2b); }
+    .sr-bar.wind { background: linear-gradient(180deg, #279972, #0f6346); }
+    .sr-bar.elec { background: linear-gradient(180deg, #9a6be0, #5b3299); }
+    .sr-bar.water { background: linear-gradient(180deg, #2f89c5, #124e7a); }
+    .sr-bar.iron { background: linear-gradient(180deg, #cf8f2a, #8a5600); }
+    .sr-lbl { font-family: var(--font-mono); font-size: 9.5px; font-weight: 800; color: var(--text-sub); }
+
+    .src-note {
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Per-server 3% / 10% Cutoff Table */
+    .cut-head {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 68px 68px;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--line);
+    }
+    .cut-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 68px 68px;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+    }
+    .cut-row:last-child { border-bottom: 0; }
+    .cut-srv { font-weight: 800; color: var(--text); white-space: nowrap; }
+    .cut-bar-wrap { height: 8px; border-radius: 999px; background: var(--panel-inset); border: 1px solid var(--line); overflow: hidden; }
+    .cut-bar { height: 100%; border-radius: 999px; }
+    .cut-num { text-align: right; font-family: var(--font-num); font-size: 14px; font-weight: 800; white-space: nowrap; }
+    .cut-num.c3 { color: var(--pink); }
+    .cut-num.c10 { color: var(--cyan); }
+    .cut-num.na { font-family: var(--font-sans); font-size: 10px; font-weight: 700; color: var(--text-muted); }
+    .s43-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .s43-box {
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+    }
+    .s43-box .s-h { font-size: 10.5px; font-weight: 800; color: var(--text); }
+    .s43-box .s-v { margin-top: 2px; font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
+    .s43-box .s-v strong { font-family: var(--font-num); font-size: 14.5px; color: var(--pink); }
+    .s43-box .s-v strong.c10 { color: var(--cyan); }
+
+    /* Footer */
+    .footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
+
+    .prompt-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* APK updater chip + diagnostics modal (only shown when window.NikkeUpdater bridge exists) */
+    body.nu-has-chip .app { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+    body.nu-has-chip .toast { bottom: calc(54px + env(safe-area-inset-bottom)); }
+    .nu-chip {
+      position: fixed;
+      left: 50%;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 65;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      max-width: calc(100vw - 20px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--text-sub);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nu-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); flex: none; }
+    .nu-chip[data-state="checking"]::before { background: var(--gold); }
+    .nu-chip[data-state="ok"] { border-color: var(--ok); color: var(--ok); }
+    .nu-chip[data-state="ok"]::before { background: var(--ok); }
+    .nu-chip[data-state="update_ready"] { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .nu-chip[data-state="update_ready"]::before { background: var(--ok); }
+    .nu-chip[data-state="offline"] { border-color: var(--line-strong); color: var(--text-muted); }
+    .nu-chip[data-state="offline"]::before { background: var(--text-muted); }
+    .nu-chip[data-state="warn"] { border-color: var(--gold); color: var(--gold); }
+    .nu-chip[data-state="warn"]::before { background: var(--gold); }
+    .nu-chip[data-state="error"] { border-color: var(--pink); color: var(--pink); }
+    .nu-chip[data-state="error"]::before { background: var(--pink); }
+
+    .nu-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(6, 10, 18, 0.6);
+    }
+    .nu-modal.open { display: flex; }
+    .nu-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .nu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .nu-head strong { font-size: 14px; font-weight: 800; color: var(--text); }
+    .nu-x {
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel-inset);
+      color: var(--text-sub);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nu-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .nu-banner[hidden] { display: none; }
+    .nu-banner.error { border-color: var(--pink); background: var(--pink-soft); color: var(--pink); }
+    .nu-grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .nu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+    }
+    .nu-k { flex: none; color: var(--text-muted); font-size: 11px; }
+    .nu-v { min-width: 0; text-align: right; color: var(--text); font-size: 11.5px; word-break: break-word; }
+    .nu-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .nu-btn {
+      flex: 1 1 140px;
+      appearance: none;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel-inset);
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nu-btn.primary { border-color: var(--cyan); background: var(--cyan-soft); color: var(--cyan); }
+    .nu-btn.danger { border-color: var(--pink); background: var(--pink-soft); color: var(--pink); }
+    .nu-btn:disabled { opacity: 0.55; cursor: default; }
+    .nu-sub { margin-bottom: 5px; font-size: 11px; font-weight: 800; color: var(--text-sub); }
+    .nu-logs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .nu-log {
+      display: flex;
+      gap: 7px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+    .nu-log-t { flex: none; color: var(--text-muted); font-family: var(--font-mono); font-size: 10px; }
+    .nu-log-m { min-width: 0; word-break: break-word; color: var(--text-sub); }
+    .nu-log.error .nu-log-m { color: var(--pink); }
+    .nu-log.warn .nu-log-m { color: var(--gold); }
+    .nu-empty { color: var(--text-muted); font-size: 11px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(14px);
+      background: #231e13;
+      border: 1px solid #ffd978;
+      color: #fff8de;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* HD Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 10, 18, 0.94);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 10px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .lightbox-cap { font-size: 12.5px; font-weight: 600; color: #f0f6fc; text-align: center; }
+    .lightbox-close {
+      appearance: none;
+      min-height: 40px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: #1c3554;
+      color: #ffffff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>NIKKE · 2027 NEW YEAR</span>
+      </div>
+      <div class="topbar-right">
+        <button class="theme-switch" type="button" id="themeSwitch" aria-label="배경 테마 전환">네이비로 비교</button>
+        <div class="page-no" id="pageNo">01 / 05</div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="hero-line">
+        <h1 id="heroTitle">신규 니케 · 무료 모집 · 쿠폰</h1>
+      </div>
+      <p id="heroSub">신년 픽업 일정과 무료 모집 보상 한눈에 보기 (이미지를 누르면 고화질로 열려요)</p>
+      <div class="dday-strip" id="ddayStrip"></div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="니케 업데이트 대시보드 탭">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="0" data-no="01 / 05" data-title="신규 니케 · 무료 모집 · 쿠폰" data-sub="신년 픽업 일정과 무료 모집 보상 한눈에 보기 (이미지 탭→고화질)">
+        <span class="num">01</span><span class="lbl">픽업·쿠폰</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="1" data-no="02 / 05" data-title="특별 모집 · 코스튬" data-sub="선택 확정 · STEP UP 모집과 신규·복각 코스튬">
+        <span class="num">02</span><span class="lbl">모집·코스튬</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="2" data-no="03 / 05" data-title="레이드 러시 · 신규 콘텐츠" data-sub="스토리 · 애장품 · 시즌 2 및 콜라보 소식">
+        <span class="num">03</span><span class="lbl">레이드·정보</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="3" data-no="04 / 05" data-title="편의성 개선 · 오프라인 행사" data-sub="지휘관 생일 · 프로필 · 옥외광고 · 오케스트라 콘서트">
+        <span class="num">04</span><span class="lbl">편의성·행사</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="4" data-no="05 / 05" data-title="유레 · 솔레 랭킹 &amp; 서버 분포" data-sub="Enikk · einkk.app · kakao.gg · wiki3.jp 공개 통계 (2026-12)">
+        <span class="num">05</span><span class="lbl">랭킹·분포</span>
+      </button>
+    </nav>
+
+    <!-- TAB 01: 픽업 · 무료 모집 · 쿠폰 (한 화면 밀집!) -->
+    <section class="panel-view active" id="tab-0" role="tabpanel">
+      <div class="grid-2m">
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/pickup_dorothy.jpg" data-cap="도로시 : 갓데스 — SSR 필그림 · SMG 그레이트풀 오즈 · 수냉 · 2버스트 · 지원형">
+            <img src="assets/pickup_dorothy.jpg" alt="도로시 : 갓데스 픽업" />
+            <span class="badge-tl pink">신규 픽업</span>
+          </button>
+          <div class="card-body">
+            <h2 class="card-title">도로시 : 갓데스</h2>
+            <p class="card-sub">필그림 · SMG · 수냉 · 2버 지원</p>
+            <button class="tiny-link-btn" type="button" data-zoom="assets/skill_dorothy.jpg" data-cap="도로시 : 갓데스 스킬 정보 (고화질)">스킬표 보기 →</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/pickup_snowwhite.jpg" data-cap="스노우 화이트 : 헤비암즈 — 신년 스페셜 재등장">
+            <img src="assets/pickup_snowwhite.jpg" alt="스노우 화이트 : 헤비암즈 재픽업" />
+            <span class="badge-tl">재픽업</span>
+          </button>
+          <div class="card-body">
+            <h2 class="card-title">스노우 화이트 : 헤비암즈</h2>
+            <p class="card-sub">신년 스페셜 재등장 (3버 화력)</p>
+            <button class="tiny-link-btn" type="button" data-zoom="assets/free_pulls.jpg" data-cap="새해 버전 무료 모집 혜택 안내 (고화질)">혜택 전체 보기 →</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="ribbon">
+        <span class="k">도로시 픽업 기간</span>
+        <span class="v">1/1 00:00 ~ 1/22 04:59</span>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">무료 모집 체크</h2>
+        <span class="sec-meta ok" id="pullProgressText">수령 0 / 4</span>
+      </div>
+
+      <div class="card pulls-wrap">
+        <div class="pulls-stat">
+          <span class="lbl">총 무료 모집</span>
+          <span class="big">115회+</span>
+          <span class="got" id="pullGotCount">0회+</span>
+          <div class="p-track"><div class="p-fill" id="pullBar" style="width:0%;"></div></div>
+        </div>
+        <div class="pulls-grid" id="pullList">
+          <button class="pull-btn" type="button" data-store="nikke_pull_mail" data-pulls="35">
+            <span class="p-top"><span class="p-num">35회+</span><span class="p-chk"></span></span>
+            <span class="p-dt">12/28~1/3 · 메일</span>
+          </button>
+          <button class="pull-btn" type="button" data-store="nikke_pull_event" data-pulls="55">
+            <span class="p-top"><span class="p-num">55회+</span><span class="p-chk"></span></span>
+            <span class="p-dt">12/31~ · 이벤트</span>
+          </button>
+          <button class="pull-btn" type="button" data-store="nikke_pull_tba" data-pulls="25">
+            <span class="p-top"><span class="p-num">25회+</span><span class="p-chk"></span></span>
+            <span class="p-dt">추후 공지</span>
+          </button>
+          <button class="pull-btn" type="button" data-store="nikke_pull_jan1" data-pulls="10">
+            <span class="p-top"><span class="p-num">10장</span><span class="p-chk"></span></span>
+            <span class="p-dt">1/1 · 고급티켓</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">신년 쿠폰 5종</h2>
+        <span class="sec-meta gold">~ 1/27 23:59</span>
+      </div>
+
+      <div class="card card-pad">
+        <div class="coupon-toolbar">
+          <span class="coupon-count">사용 <strong id="couponUsedCount">0 / 5</strong> · 코드 길게 눌러 복사</span>
+          <button class="btn-mini" type="button" id="toggleAllUnused">모아보기</button>
+        </div>
+        <div class="coupon-list" id="couponList"></div>
+        <div class="coupon-all-box" id="couponAllBox" aria-label="미사용 쿠폰 전체 목록"></div>
+      </div>
+    </section>
+
+    <!-- TAB 02: 특별 모집 · 코스튬 (2열 + 3열 포스터 구성!) -->
+    <section class="panel-view" id="tab-1" role="tabpanel">
+      <div class="grid-2m">
+        <div class="card">
+          <button class="art-btn" type="button" data-zoom="assets/special_select.jpg" data-cap="새해 특별 모집 — 선택 확정 9명 중 1명 (유료)">
+            <img src="assets/special_select.jpg" alt="선택 확정 특별 모집" />
+            <span class="badge-tl gold">선택 확정·유료</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">9명 중 1명 선택</h3>
+            <div class="chip-grid" id="selectPool"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <button class="art-btn" type="button" data-zoom="assets/special_stepup.jpg" data-cap="2027 새해 STEP UP 모집 — 총 6,600 쥬얼 (SSR 선택 상자)">
+            <img src="assets/special_stepup.jpg" alt="STEP UP 모집" />
+            <span class="badge-tl">STEP UP</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">총 6,600 쥬얼</h3>
+            <div class="step-grid" id="stepGrid"></div>
+            <div class="jewel-summary">
+              <span>진행 <strong id="jewelSpent">0</strong></span>
+              <span>남음 <strong id="jewelLeft">6,600</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ribbon">
+        <div>
+          <span class="k" style="color:var(--cyan);">일반 모집 BONUS RECRUIT 교환</span>
+          <div style="font-size:12.5px; font-weight:800; color:var(--text);">목단 · 마스트 : 로망틱 메이드 추가</div>
+        </div>
+        <button class="btn-mini" type="button" data-zoom="assets/special_bonus.jpg" data-cap="일반 모집 BONUS RECRUIT 교환 (+4회 / 최대 14회)">+4회 / 14회</button>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">신규 코스튬 3종</h2>
+        <span class="sec-meta" id="costumeWishMeta">찜 0</span>
+      </div>
+
+      <div class="grid-3m">
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/costume_dorothy.jpg" data-cap="도로시 : 갓데스 — 승리의 여신 (코스튬 픽)">
+            <img src="assets/costume_dorothy.jpg" alt="도로시 승리의 여신 코스튬" />
+          </button>
+          <div class="card-body" style="padding:5px 6px 6px;">
+            <div style="font-size:9.5px; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">도로시 : 갓데스</div>
+            <div style="font-size:11.5px; font-weight:800; color:var(--cyan);">승리의 여신</div>
+            <button class="wish-btn" type="button" data-wish="nikke_wish_c_dorothy">♡ 찜</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/costume_drake.jpg" data-cap="드레이크 : 그레이트 빌런 — 데몬 로드">
+            <img src="assets/costume_drake.jpg" alt="드레이크 데몬 로드 코스튬" />
+          </button>
+          <div class="card-body" style="padding:5px 6px 6px;">
+            <div style="font-size:9.5px; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">드레이크 : 빌런</div>
+            <div style="font-size:11.5px; font-weight:800; color:var(--cyan);">데몬 로드</div>
+            <button class="wish-btn" type="button" data-wish="nikke_wish_c_drake">♡ 찜</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/costume_baekhak.jpg" data-cap="백학 — 화이트 모먼트">
+            <img src="assets/costume_baekhak.jpg" alt="백학 화이트 모먼트 코스튬" />
+          </button>
+          <div class="card-body" style="padding:5px 6px 6px;">
+            <div style="font-size:9.5px; color:var(--text-sub);">백학</div>
+            <div style="font-size:11.5px; font-weight:800; color:var(--cyan);">화이트 모먼트</div>
+            <button class="wish-btn" type="button" data-wish="nikke_wish_c_baekhak">♡ 찜</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">재등장 코스튬 6종</h2>
+        <span class="sec-meta">탭해서 찜</span>
+      </div>
+
+      <div class="card">
+        <button class="art-btn wide-rerun" type="button" data-zoom="assets/costume_rerun6.jpg" data-cap="새해 한정 코스튬 6종 재등장 (아인·츠바이·퀸시·엠마·헬름·도라)">
+          <img src="assets/costume_rerun6.jpg" alt="재등장 코스튬 6종" />
+        </button>
+        <div class="card-pad">
+          <div class="chip-grid" id="rerunCostumes" style="margin-top:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 03: 레이드 러시 · 신규 콘텐츠 -->
+    <section class="panel-view" id="tab-2" role="tabpanel">
+      <div class="grid-2m">
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/hero_fte.jpg" data-cap="12/31 신규 풀 보이스 스토리 — FAIRY TALE'S END">
+            <img src="assets/hero_fte.jpg" alt="FAIRY TALE'S END 키비주얼" />
+            <span class="badge-tl">12/31 스토리</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">FAIRY TALE'S END</h3>
+            <p class="card-sub">풀 보이스 · ~1/21 04:59</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/story_anim.jpg" data-cap="FAIRY TALE'S END 스페셜 애니메이션 공개 예정">
+            <img src="assets/story_anim.jpg" alt="스페셜 애니메이션" />
+            <span class="badge-tl pink">스페셜 애니</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">갓데스 귀환 애니</h3>
+            <p class="card-sub">방주 환영회 &amp; 시즌 2 힌트</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">레이드 러시 · 애장품</h2>
+      </div>
+
+      <div class="grid-2m">
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/raid_rush.jpg" data-cap="신규 콘텐츠 — 레이드 러시 (2026 솔로 레이드 보스 전원 등장)">
+            <img src="assets/raid_rush.jpg" alt="레이드 러시" />
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">레이드 러시</h3>
+            <p class="card-sub"><strong>개인</strong> 속성별 최고기록 합산<br/><strong>유니온</strong> 보스 1종 · 상위 15명</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/treasure.jpg" data-cap="애장품 업데이트 (1월 말 출시 예정 — 티아·D·리타·율하)">
+            <img src="assets/treasure.jpg" alt="애장품 업데이트" />
+            <span class="badge-tl gold">1월 말</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">애장품 업데이트</h3>
+            <div class="chip-grid" id="treasurePool"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">시즌 2 · 신규 콜라보 · GS25</h2>
+      </div>
+
+      <div class="grid-2m">
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/collab_teaser.jpg" data-cap="신규 콜라보 예고 — NIKKE × ?">
+            <img src="assets/collab_teaser.jpg" alt="신규 콜라보 티저" />
+            <span class="badge-tl pink">신규 콜라보</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">NIKKE × ?</h3>
+            <p class="card-sub">시즌 2 새 무대 · “첫사랑 친구 업그레이드”</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/collab_gs25.jpg" data-cap="니케 × GS25 2차 콜라보 — 2027년 봄 예고">
+            <img src="assets/collab_gs25.jpg" alt="GS25 2차 콜라보" />
+            <span class="badge-tl gold">2027 봄</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">GS25 2차 콜라보</h3>
+            <p class="card-sub">COMING SOON</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="note-strip">
+        <strong style="color:var(--cyan);">Blablalink 새해 이벤트</strong> · 「갓데스의 메시지」 이스터에그 — 한정 장식 · 쥬얼 · LiPass 코인 등
+      </div>
+    </section>
+
+    <!-- TAB 04: 편의성 개선 · 오프라인 행사 -->
+    <section class="panel-view" id="tab-3" role="tabpanel">
+      <div class="sec-head">
+        <h2 class="sec-title">인게임 시스템 개선</h2>
+      </div>
+
+      <div class="grid-2m">
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/sys_birthday.jpg" data-cap="지휘관 생일 축하 시스템 (1/1 05:00 이후 시작)">
+            <img src="assets/sys_birthday.jpg" alt="지휘관 생일 축하 시스템" />
+            <span class="badge-tl gold">1/1 05:00~</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">지휘관 생일 시스템</h3>
+            <p class="card-sub">사전 등록 → 전용 스토리·선물</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/sys_profile.jpg" data-cap="프로필 카드 꾸미기 기능 개선">
+            <img src="assets/sys_profile.jpg" alt="프로필 카드 기능 개선" />
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">프로필 카드 개선</h3>
+            <p class="card-sub">스티커 10→20개 · 5개 저장·공유</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2m" style="margin-top:7px;">
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/sys_tracing.jpg" data-cap="TRACING THE STARS — 신규 스킨 / 유료 앨범 10곡(1곡 무료) / 캐릭터 4명">
+            <img src="assets/sys_tracing.jpg" alt="TRACING THE STARS" />
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">TRACING THE STARS</h3>
+            <p class="card-sub">스킨 · 앨범 10곡(1무료) · 4명</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/offline_ad.jpg" data-cap="도로시 : 갓데스 스테인드글라스 옥외광고 (강남대로 · 홍대 인근)">
+            <img src="assets/offline_ad.jpg" alt="도로시 스테인드글라스 옥외광고" />
+            <span class="badge-tl gold">12/28~1/10*</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title">강남·홍대 옥외광고</h3>
+            <p class="card-sub">12/28~1/3 네이버 거리뷰</p>
+            <button class="wish-btn" type="button" data-wish="nikke_wish_offline_ad">☆ 보러가기 체크</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="note-strip">
+        <strong style="color:var(--cyan);">유니온 엠블럼</strong> · 프로필 · 협동작전 · 방주 랭킹 · 레이드 러시 · 챔피언 아레나 표시
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">오케스트라 콘서트 · 특전</h2>
+        <span class="sec-meta">ECHOES OF ETERNITY</span>
+      </div>
+
+      <div class="grid-2m">
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/concert_info.jpg" data-cap="NIKKE 오케스트라 콘서트 일정 안내">
+            <img src="assets/concert_info.jpg" alt="오케스트라 콘서트 안내" />
+          </button>
+        </article>
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/concert_goods.jpg" data-cap="관람객 특전 — 코스터 · 티켓 스타일 카드 · 쇼핑백 · 보상 코드">
+            <img src="assets/concert_goods.jpg" alt="오케스트라 콘서트 특전" />
+          </button>
+        </article>
+      </div>
+
+      <div class="concert-row">
+        <div>
+          <div class="place">한국 · 고양아람누리 아람극장</div>
+          <div class="time">3/20 19:00 · 3/21 14:00 / 18:00</div>
+        </div>
+        <button class="mini-toggle" type="button" data-toggle="nikke_wish_conc_kr">☆ 관심</button>
+      </div>
+      <div class="concert-row">
+        <div>
+          <div class="place">일본 · 파시피코 요코하마 국립대홀</div>
+          <div class="time">1/9 14:00 / 18:30</div>
+        </div>
+        <button class="mini-toggle" type="button" data-toggle="nikke_wish_conc_jp">☆ 관심</button>
+      </div>
+    </section>
+
+    <!-- TAB 05: 유레 · 솔레 랭킹 & 서버별 유저 분포도 -->
+    <section class="panel-view" id="tab-4" role="tabpanel">
+      <div class="kpi-3">
+        <div class="kpi-box">
+          <div class="k-lbl">추적 유니온</div>
+          <div class="k-val">986개</div>
+          <div class="k-sub">Enikk 평균 싱크 806</div>
+        </div>
+        <div class="kpi-box">
+          <div class="k-lbl">S44 3% 컷 (KR)</div>
+          <div class="k-val pink">342.3억</div>
+          <div class="k-sub">10% 컷 252.4억</div>
+        </div>
+        <div class="kpi-box">
+          <div class="k-lbl">S44 1위 딜</div>
+          <div class="k-val gold">666.3억</div>
+          <div class="k-sub">노스텔지어 · 풍압</div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">서버별 3% · 10% 커트라인 (S44 노스텔지어)</h2>
+        <span class="sec-meta">단위: 억</span>
+      </div>
+
+      <div class="card card-pad" style="padding:7px 8px;">
+        <div class="cut-head">
+          <span>서버</span>
+          <span>3% 상대 비교</span>
+          <span style="text-align:right;">상위 3%</span>
+          <span style="text-align:right;">상위 10%</span>
+        </div>
+        <div class="cut-row">
+          <span class="cut-srv">KR 한국</span>
+          <div class="cut-bar-wrap"><div class="cut-bar seg-kr" style="width:100%;"></div></div>
+          <span class="cut-num c3">342.3</span>
+          <span class="cut-num c10">252.4</span>
+        </div>
+        <div class="cut-row">
+          <span class="cut-srv">JP 일본</span>
+          <div class="cut-bar-wrap"><div class="cut-bar seg-jp" style="width:89.3%;"></div></div>
+          <span class="cut-num c3">305.6</span>
+          <span class="cut-num c10">약 200</span>
+        </div>
+        <div class="cut-row">
+          <span class="cut-srv">TW-HK</span>
+          <div class="cut-bar-wrap"><div class="cut-bar seg-tw" style="width:87.0%;"></div></div>
+          <span class="cut-num c3">297.8</span>
+          <span class="cut-num na">미집계</span>
+        </div>
+        <div class="cut-row">
+          <span class="cut-srv">NA 북미</span>
+          <div class="cut-bar-wrap"><div class="cut-bar seg-na" style="width:81.1%;"></div></div>
+          <span class="cut-num c3">277.5</span>
+          <span class="cut-num na">미집계</span>
+        </div>
+        <div class="cut-row">
+          <span class="cut-srv">SEA 동남아</span>
+          <div class="cut-bar-wrap"><div class="cut-bar seg-jp" style="width:79.9%;"></div></div>
+          <span class="cut-num c3">273.4</span>
+          <span class="cut-num na">미집계</span>
+        </div>
+        <div class="cut-row">
+          <span class="cut-srv">Global</span>
+          <div class="cut-bar-wrap"><div class="cut-bar seg-gl" style="width:78.0%;"></div></div>
+          <span class="cut-num c3">267.0</span>
+          <span class="cut-num na">미집계</span>
+        </div>
+
+        <div class="s43-grid">
+          <div class="s43-box">
+            <div class="s-h">참고 · S43 승리의 여신 (KR)</div>
+            <div class="s-v">3% <strong>419.6억</strong> · 10% <strong class="c10">296.1억</strong></div>
+          </div>
+          <div class="s43-box">
+            <div class="s-h">참고 · S43 승리의 여신 (JP)</div>
+            <div class="s-v">3% <strong>233.5억</strong> · 10% <strong class="c10">약 119억</strong></div>
+          </div>
+        </div>
+        <div class="src-note">※ S44 3% 전 서버: einkk.app 결산 보고(KR·SEA 추정). S44 10%: KR kakao.gg(252.38억) · JP wiki3.jp(약 200억). TW-HK·NA·SEA·Global 10%는 공개 집계 미확인으로 추정치를 넣지 않았습니다. S43: 아카라이브 · wiki3.jp.</div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">유니온 레이드 월드 TOP 25 서버 분포</h2>
+        <span class="sec-meta">Enikk 집계</span>
+      </div>
+
+      <div class="card card-pad">
+        <div class="stacked-bar" role="img" aria-label="JP 56%, KR 28%, NA 12%, TW-HK 4%">
+          <div class="seg-jp" style="width:56%;"></div>
+          <div class="seg-kr" style="width:28%;"></div>
+          <div class="seg-na" style="width:12%;"></div>
+          <div class="seg-tw" style="width:4%;"></div>
+        </div>
+        <div class="dist-list">
+          <div class="dist-row">
+            <span>JP 일본</span>
+            <div class="dist-track"><div class="dist-fill seg-jp" style="width:56%;"></div></div>
+            <span class="dist-val">14곳 (56%)</span>
+          </div>
+          <div class="dist-row">
+            <span>KR 한국</span>
+            <div class="dist-track"><div class="dist-fill seg-kr" style="width:28%;"></div></div>
+            <span class="dist-val">7곳 (28%)</span>
+          </div>
+          <div class="dist-row">
+            <span>NA 북미</span>
+            <div class="dist-track"><div class="dist-fill seg-na" style="width:12%;"></div></div>
+            <span class="dist-val">3곳 (12%)</span>
+          </div>
+          <div class="dist-row">
+            <span>TW-HK</span>
+            <div class="dist-track"><div class="dist-fill seg-tw" style="width:4%;"></div></div>
+            <span class="dist-val">1곳 (4%)</span>
+          </div>
+        </div>
+        <div class="src-note">※ 출처: Enikk Union Directory 상위 25개 유니온 기준 실측.</div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">유니온 레이드 월드 TOP 10</h2>
+        <span class="sec-meta">서버별 필터</span>
+      </div>
+
+      <div class="card card-pad">
+        <div class="filter-pills" id="urFilter">
+          <button class="f-pill active" type="button" data-srv="ALL">전체</button>
+          <button class="f-pill" type="button" data-srv="JP">JP</button>
+          <button class="f-pill" type="button" data-srv="KR">KR</button>
+          <button class="f-pill" type="button" data-srv="NA">NA</button>
+        </div>
+        <div class="ur-table" id="urTable"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">서버별 추정 유저 분포 · 경쟁도</h2>
+        <span class="sec-meta">한·일·글 비교</span>
+      </div>
+
+      <div class="card card-pad">
+        <div class="stacked-bar" role="img" aria-label="JP 56.8%, Global 23.3%, KR 19.9%">
+          <div class="seg-jp" style="width:56.8%;"></div>
+          <div class="seg-gl" style="width:23.3%;"></div>
+          <div class="seg-kr" style="width:19.9%;"></div>
+        </div>
+        <div class="dist-list">
+          <div class="dist-row">
+            <span>JP 일본</span>
+            <div class="dist-track"><div class="dist-fill seg-jp" style="width:100%;"></div></div>
+            <span class="dist-val">약 440k</span>
+          </div>
+          <div class="dist-row">
+            <span>Global</span>
+            <div class="dist-track"><div class="dist-fill seg-gl" style="width:40.9%;"></div></div>
+            <span class="dist-val">약 180k</span>
+          </div>
+          <div class="dist-row">
+            <span>KR 한국</span>
+            <div class="dist-track"><div class="dist-fill seg-kr" style="width:35%;"></div></div>
+            <span class="dist-val">약 154k</span>
+          </div>
+        </div>
+        <div class="note-strip" style="margin-top:8px;">
+          <strong>경쟁 체감 요약</strong> · 한섭은 <strong>in3%·in10% 컷</strong> 최상위 난이도 / 일섭은 <strong>in50 최상위권</strong> 경쟁 최강 / 글섭은 <strong>3%·10% 컷</strong> 비교적 여유
+        </div>
+        <div class="src-note">※ 공식 API 미제공. 아카라이브 커뮤니티 집계(퀸 솔로 레이드 기준 추정치)이며 SEA·NA·TW-HK 세부 인원은 미포함입니다.</div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">솔로 레이드 최근 6시즌 1위 최고 딜</h2>
+        <span class="sec-meta">단위: 억 (Enikk)</span>
+      </div>
+
+      <div class="card card-pad">
+        <div class="sr-bars" id="srBars"></div>
+        <div class="src-note">※ S39 철갑 · S40 작열 · S41 수냉 · S42 전격 · S43 작열 · S44 풍압 (2026-12-18 기준).</div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">실시간 랭킹 · 컷 예측 원본 보기</h2>
+      </div>
+      <div class="links-grid">
+        <a class="guide-link" href="https://enikk.app/unions">
+          <div class="g-top"><span class="g-name">Enikk 유니온 랭킹 ↗</span><span class="g-badge gold">실측</span></div>
+          <span class="g-desc">전 서버 986개 유니온 · 싱크</span>
+        </a>
+        <a class="guide-link" href="https://enikk.app/soloraid">
+          <div class="g-top"><span class="g-name">Enikk 솔로 레이드 ↗</span><span class="g-badge ok">덱</span></div>
+          <span class="g-desc">시즌별 1위 대미지 · 조합</span>
+        </a>
+        <a class="guide-link" href="https://enikk.app/soloraid/ranker">
+          <div class="g-top"><span class="g-name">Enikk Elo 랭커 ↗</span><span class="g-badge pink">랭커</span></div>
+          <span class="g-desc">1,991명 시즌 누적 Elo</span>
+        </a>
+        <a class="guide-link" href="https://www.kakao.gg/games/nikke">
+          <div class="g-top"><span class="g-name">kakao.gg 컷 집계 ↗</span><span class="g-badge">KR</span></div>
+          <span class="g-desc">한국 솔레 3%·10% 컷 복기</span>
+        </a>
+        <a class="guide-link" href="https://einkk.app/">
+          <div class="g-top"><span class="g-name">einkk.app 컷 예측 ↗</span><span class="g-badge gold">전서버</span></div>
+          <span class="g-desc">시즌별 3%·10% 실시간 예측</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="links-panel" aria-label="공식 및 공략 사이트 바로가기">
+      <div class="sec-head">
+        <h2 class="sec-title">공식 · 공략 사이트 바로가기</h2>
+        <span class="sec-meta">탭하면 외부 이동</span>
+      </div>
+
+      <div class="links-sublabel">공식 · 쿠폰 입력</div>
+      <div class="links-grid">
+        <a class="guide-link" href="https://www.blablalink.com/">
+          <div class="g-top"><span class="g-name">Blablalink ↗</span><span class="g-badge ok">쿠폰</span></div>
+          <span class="g-desc">CDK 웹 입력 · 시프티패드</span>
+        </a>
+        <a class="guide-link" href="https://game.naver.com/lounge/nikke/home">
+          <div class="g-top"><span class="g-name">네이버 라운지 ↗</span><span class="g-badge">공식</span></div>
+          <span class="g-desc">국내 공지 · 이벤트</span>
+        </a>
+        <a class="guide-link" href="https://nikke-kr.com/">
+          <div class="g-top"><span class="g-name">공식 홈페이지 ↗</span><span class="g-badge">공식</span></div>
+          <span class="g-desc">업데이트 · 점검 공지</span>
+        </a>
+        <a class="guide-link" href="https://x.com/NIKKE_kr">
+          <div class="g-top"><span class="g-name">공식 X (@NIKKE_kr) ↗</span><span class="g-badge gold">속보</span></div>
+          <span class="g-desc">신규 코드 · 방송 최속</span>
+        </a>
+      </div>
+
+      <div class="links-sublabel">공략 · 티어표 · 커뮤니티</div>
+      <div class="links-grid">
+        <a class="guide-link" href="https://nikke.inven.co.kr/">
+          <div class="g-top"><span class="g-name">니케 인벤 ↗</span><span class="g-badge">공략</span></div>
+          <span class="g-desc">뉴스 · 스킬 · 정보 모음</span>
+        </a>
+        <a class="guide-link" href="https://arca.live/b/nikketgv">
+          <div class="g-top"><span class="g-name">아카라이브 채널 ↗</span><span class="g-badge">공략</span></div>
+          <span class="g-desc">통합 공략 · 유실물 · 픽업</span>
+        </a>
+        <a class="guide-link" href="https://gall.dcinside.com/mgallery/board/lists/?id=gov">
+          <div class="g-top"><span class="g-name">니케 마이너 갤러리 ↗</span><span class="g-badge">정보</span></div>
+          <span class="g-desc">최신 공략 · 툴 모음</span>
+        </a>
+        <a class="guide-link" href="https://www.prydwen.gg/nikke/tier-list">
+          <div class="g-top"><span class="g-name">Prydwen 티어표 ↗</span><span class="g-badge pink">티어</span></div>
+          <span class="g-desc">스토리 티어 · 캐릭터 분석</span>
+        </a>
+        <a class="guide-link" href="https://nikke.gg/tier-list/">
+          <div class="g-top"><span class="g-name">NIKKE.gg 티어표 ↗</span><span class="g-badge pink">티어</span></div>
+          <span class="g-desc">보스 · 캠페인 · PvP 평가</span>
+        </a>
+        <a class="guide-link" href="https://www.prydwen.gg/nikke/codes">
+          <div class="g-top"><span class="g-name">Prydwen 쿠폰 목록 ↗</span><span class="g-badge ok">쿠폰</span></div>
+          <span class="g-desc">만료일 · 보상 실시간 확인</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a class="prompt-cta" href="https://www.blablalink.com/">↗ Blablalink 쿠폰 입력 열기</a>
+      <div class="footer-row">
+        <span>버전 v1.1.0 · 2026-12-28 기준</span>
+        <span>제작: 김호마 · 이미지 출처: 인벤 · 참고: 버밍</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 고화질 보기">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
+    <button class="lightbox-close" type="button" id="lightboxClose">닫기</button>
+  </div>
+
+  <script>
+    (function () {
+      const COUPONS = [
+        "DOROTHY2027GIFT",
+        "MATIS2027GIFT",
+        "EDEN2027GIFT",
+        "COUNTERS2027GIFT",
+        "GODDESS2027GIFT"
+      ];
+      const COUPON_REWARDS = {
+        "DOROTHY2027GIFT": "고급 티켓×2 · 그로우 세트 24H×1",
+        "MATIS2027GIFT": "고급 티켓×2 · 스킬 매뉴얼 상자×2",
+        "EDEN2027GIFT": "고급 티켓×2 · 모듈 하이 부스트×50",
+        "COUNTERS2027GIFT": "고급 티켓×2 · 버스트 매뉴얼 상자×2",
+        "GODDESS2027GIFT": "고급 티켓×2 · 코드 매뉴얼 선택 상자×20 · 자유 이용권×3"
+      };
+      const SELECT_POOL = [
+        "라피:RH", "홍련:흑영", "모더니아",
+        "홍련", "라푼젤", "스노우화이트",
+        "노아", "이사벨", "하란"
+      ];
+      const STEPS = [
+        { key: "nikke_step_1", label: "1단계", jewels: 100 },
+        { key: "nikke_step_2", label: "2단계", jewels: 1500 },
+        { key: "nikke_step_3", label: "3단계", jewels: 2000 },
+        { key: "nikke_step_4", label: "4단계(SSR)", jewels: 3000 }
+      ];
+      const RERUN_COSTUMES = ["아인", "츠바이", "퀸시:이스케이프", "엠마:택티컬업", "헬름", "도라"];
+      const TREASURES = ["티아", "D", "리타", "율하"];
+
+      function getFlag(k) { try { return localStorage.getItem(k) === "1"; } catch (_) { return false; } }
+      function setFlag(k, on) {
+        try { if (on) localStorage.setItem(k, "1"); else localStorage.removeItem(k); } catch (_) {}
+      }
+
+      let toastTimer = null;
+      const toastEl = document.getElementById("toast");
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
+      }
+
+      // KST D-days
+      function renderDdays() {
+        const kstNow = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+        const today = new Date(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
+        const d = (y, m, day) => Math.round((new Date(y, m - 1, day) - today) / 86400000);
+        const items = [];
+        const pStart = d(2027, 1, 1), pEnd = d(2027, 1, 22);
+        if (pStart > 0) items.push({ l: "도로시", b: `D-${pStart}`, c: "soon" });
+        else if (pEnd >= 0) items.push({ l: "도로시", b: pEnd === 0 ? "마감" : `진행 D-${pEnd}`, c: "live" });
+        const cEnd = d(2027, 1, 27);
+        if (cEnd >= 0) items.push({ l: "쿠폰", b: cEnd === 0 ? "D-DAY" : `D-${cEnd}`, c: cEnd <= 3 ? "" : "soon" });
+        const adEnd = d(2027, 1, 10);
+        if (adEnd >= 0) items.push({ l: "옥외광고", b: `D-${adEnd}`, c: "live" });
+        const conc = d(2027, 3, 20);
+        if (conc >= 0) items.push({ l: "고양 콘서트", b: `D-${conc}`, c: "" });
+        document.getElementById("ddayStrip").innerHTML = items.map(it =>
+          `<span class="dday-pill ${it.c}">${it.l} <strong>${it.b}</strong></span>`
+        ).join("");
+      }
+
+      // Tabs
+      const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+      const panels = Array.from(document.querySelectorAll(".panel-view"));
+      function selectTab(idx) {
+        tabBtns.forEach((b, i) => b.setAttribute("aria-selected", i === idx ? "true" : "false"));
+        panels.forEach((p, i) => p.classList.toggle("active", i === idx));
+        const b = tabBtns[idx];
+        document.getElementById("pageNo").textContent = b.dataset.no;
+        document.getElementById("heroTitle").textContent = b.dataset.title;
+        document.getElementById("heroSub").textContent = b.dataset.sub;
+        try { sessionStorage.setItem("nikke_active_tab", String(idx)); } catch (_) {}
+      }
+      tabBtns.forEach(b => b.addEventListener("click", () => selectTab(Number(b.dataset.tab))));
+      try {
+        const saved = Number(sessionStorage.getItem("nikke_active_tab"));
+        if (saved >= 0 && saved < tabBtns.length) selectTab(saved);
+      } catch (_) {}
+
+      // Pulls
+      const pullBtns = Array.from(document.querySelectorAll("#pullList .pull-btn"));
+      function syncPulls() {
+        let cnt = 0, sum = 0;
+        pullBtns.forEach(btn => {
+          const on = getFlag(btn.dataset.store);
+          btn.classList.toggle("done", on);
+          btn.querySelector(".p-chk").textContent = on ? "✓" : "";
+          if (on) { cnt += 1; sum += Number(btn.dataset.pulls || 0); }
+        });
+        document.getElementById("pullProgressText").textContent = `수령 ${cnt} / ${pullBtns.length}`;
+        document.getElementById("pullGotCount").textContent = `${sum}회+`;
+        document.getElementById("pullBar").style.width = `${Math.round((cnt / pullBtns.length) * 100)}%`;
+      }
+      pullBtns.forEach(btn => btn.addEventListener("click", () => {
+        setFlag(btn.dataset.store, !getFlag(btn.dataset.store));
+        syncPulls();
+      }));
+
+      // Coupons (selectable text — no clipboard API!)
+      const couponListEl = document.getElementById("couponList");
+      const couponAllBox = document.getElementById("couponAllBox");
+      const toggleAllBtn = document.getElementById("toggleAllUnused");
+      function syncAllBox() {
+        const unused = COUPONS.filter(c => !getFlag(`nikke_cpn_${c}`));
+        couponAllBox.textContent = unused.length ? unused.join("\n") : "모든 쿠폰을 다 쓰셨어요!";
+      }
+      function renderCoupons() {
+        let used = 0;
+        couponListEl.innerHTML = "";
+        COUPONS.forEach((code, idx) => {
+          const key = `nikke_cpn_${code}`;
+          const isUsed = getFlag(key);
+          if (isUsed) used += 1;
+          const row = document.createElement("div");
+          row.className = "coupon-item" + (isUsed ? " used" : "");
+          row.innerHTML = `<div class="coupon-left"><span class="coupon-idx">0${idx + 1}</span><div class="coupon-text"><span class="coupon-code">${code}</span><span class="coupon-reward">${COUPON_REWARDS[code] || ""}</span></div></div>`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "coupon-done-btn";
+          btn.textContent = isUsed ? "✓ 완료" : "사용";
+          btn.addEventListener("click", () => {
+            setFlag(key, !getFlag(key));
+            renderCoupons();
+            if (!isUsed) toast("사용 완료!");
+          });
+          row.appendChild(btn);
+          couponListEl.appendChild(row);
+        });
+        document.getElementById("couponUsedCount").textContent = `${used} / ${COUPONS.length}`;
+        syncAllBox();
+      }
+      toggleAllBtn.addEventListener("click", () => {
+        const opened = couponAllBox.classList.toggle("open");
+        toggleAllBtn.textContent = opened ? "닫기" : "모아보기";
+        if (opened) toast("길게 눌러 전체 선택하세요");
+      });
+
+      // Chips
+      function buildChips(id, items, prefix, cls, icon) {
+        const el = document.getElementById(id);
+        function draw() {
+          el.innerHTML = "";
+          items.forEach((name, i) => {
+            const key = `${prefix}_${i}`;
+            const on = getFlag(key);
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip-btn" + (on ? ` ${cls}` : "");
+            b.textContent = on ? `${icon}${name}` : name;
+            b.addEventListener("click", () => {
+              setFlag(key, !getFlag(key));
+              draw();
+              if (prefix === "nikke_rerun") syncWishCount();
+            });
+            el.appendChild(b);
+          });
+        }
+        draw();
+      }
+
+      // STEP UP
+      const stepGridEl = document.getElementById("stepGrid");
+      function renderSteps() {
+        let spent = 0;
+        stepGridEl.innerHTML = "";
+        STEPS.forEach(st => {
+          const on = getFlag(st.key);
+          if (on) spent += st.jewels;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "step-btn" + (on ? " done" : "");
+          b.innerHTML = `<span class="s-num">${on ? "✓ " : ""}${st.label}</span><span class="s-val">${st.jewels.toLocaleString()}</span>`;
+          b.addEventListener("click", () => { setFlag(st.key, !getFlag(st.key)); renderSteps(); });
+          stepGridEl.appendChild(b);
+        });
+        document.getElementById("jewelSpent").textContent = spent.toLocaleString();
+        document.getElementById("jewelLeft").textContent = Math.max(0, 6600 - spent).toLocaleString();
+      }
+
+      // Wishes
+      const wishBtns = Array.from(document.querySelectorAll(".wish-btn"));
+      function syncWishCount() {
+        let n = 0;
+        ["nikke_wish_c_dorothy", "nikke_wish_c_drake", "nikke_wish_c_baekhak"].forEach(k => { if (getFlag(k)) n += 1; });
+        RERUN_COSTUMES.forEach((_, i) => { if (getFlag(`nikke_rerun_${i}`)) n += 1; });
+        document.getElementById("costumeWishMeta").textContent = `찜 ${n}`;
+      }
+      function syncWishBtns() {
+        wishBtns.forEach(btn => {
+          const k = btn.dataset.wish;
+          const on = getFlag(k);
+          btn.classList.toggle("picked", on);
+          btn.textContent = k === "nikke_wish_offline_ad"
+            ? (on ? "★ 담음" : "☆ 보러가기")
+            : (on ? "♥ 찜됨" : "♡ 찜");
+        });
+        syncWishCount();
+      }
+      wishBtns.forEach(btn => btn.addEventListener("click", () => {
+        setFlag(btn.dataset.wish, !getFlag(btn.dataset.wish));
+        syncWishBtns();
+      }));
+
+      // Concerts
+      const miniToggles = Array.from(document.querySelectorAll(".mini-toggle"));
+      function syncMiniToggles() {
+        miniToggles.forEach(btn => {
+          const on = getFlag(btn.dataset.toggle);
+          btn.classList.toggle("picked", on);
+          btn.textContent = on ? "★ 관심" : "☆ 관심";
+        });
+      }
+      miniToggles.forEach(btn => btn.addEventListener("click", () => {
+        setFlag(btn.dataset.toggle, !getFlag(btn.dataset.toggle));
+        syncMiniToggles();
+      }));
+
+      // HD Lightbox
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbCap = document.getElementById("lightboxCap");
+      document.querySelectorAll("[data-zoom]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          lbImg.src = btn.dataset.zoom;
+          lbImg.alt = btn.dataset.cap || "";
+          lbCap.textContent = btn.dataset.cap || "";
+          lb.classList.add("open");
+        });
+      });
+      const closeLb = () => lb.classList.remove("open");
+      document.getElementById("lightboxClose").addEventListener("click", closeLb);
+      lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+
+      // Theme toggle (yellow default for comparison, navy switchable live)
+      const themeBtn = document.getElementById("themeSwitch");
+      function applyTheme(t) {
+        if (t === "navy") {
+          document.documentElement.setAttribute("data-theme", "navy");
+          themeBtn.textContent = "연노랑으로 비교";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeBtn.textContent = "네이비로 비교";
+        }
+      }
+      let currentTheme = "yellow";
+      try {
+        const savedTheme = localStorage.getItem("nikke_theme");
+        if (savedTheme === "navy" || savedTheme === "yellow") currentTheme = savedTheme;
+      } catch (_) {}
+      applyTheme(currentTheme);
+      themeBtn.addEventListener("click", () => {
+        currentTheme = currentTheme === "navy" ? "yellow" : "navy";
+        try { localStorage.setItem("nikke_theme", currentTheme); } catch (_) {}
+        applyTheme(currentTheme);
+      });
+
+      // Tab 05: Union Raid Top 10 (Enikk) + Solo Raid S39-S44 Peak Damage
+      const UR_TOP10 = [
+        { rank: 1, name: "OMEN", srv: "JP", srvRank: "JP #1", dmg: "12.89T", sync: "1,098", mem: "32/32" },
+        { rank: 2, name: "ペンタゴン", srv: "JP", srvRank: "JP #2", dmg: "10.96T", sync: "1,034", mem: "32/32" },
+        { rank: 3, name: "D1VISION", srv: "JP", srvRank: "JP #3", dmg: "10.81T", sync: "1,040", mem: "31/32" },
+        { rank: 4, name: "별이", srv: "KR", srvRank: "KR #1", dmg: "10.25T", sync: "1,007", mem: "31/32" },
+        { rank: 5, name: "REBELLI0", srv: "JP", srvRank: "JP #4", dmg: "10.15T", sync: "1,000", mem: "32/32" },
+        { rank: 6, name: "極楽浄土", srv: "NA", srvRank: "NA #1", dmg: "10.08T", sync: "1,014", mem: "32/32" },
+        { rank: 7, name: "72NDS", srv: "JP", srvRank: "JP #5", dmg: "9.61T", sync: "974", mem: "31/32" },
+        { rank: 8, name: "吉伊卡哇", srv: "JP", srvRank: "JP #6", dmg: "9.47T", sync: "1,001", mem: "31/32" },
+        { rank: 9, name: "HERETICS", srv: "KR", srvRank: "KR #2", dmg: "9.19T", sync: "948", mem: "32/32" },
+        { rank: 10, name: "릴리스", srv: "KR", srvRank: "KR #3", dmg: "9.09T", sync: "970", mem: "32/32" }
+      ];
+
+      const urTableEl = document.getElementById("urTable");
+      function renderUR(srv) {
+        const rows = srv === "ALL" ? UR_TOP10 : UR_TOP10.filter(u => u.srv === srv);
+        urTableEl.innerHTML = "";
+        rows.forEach(u => {
+          const cls = u.srv === "KR" ? "kr" : (u.srv === "NA" ? "na" : "");
+          const el = document.createElement("div");
+          el.className = "ur-row";
+          el.innerHTML =
+            `<span class="ur-rank">#${u.rank}</span>` +
+            `<div style="min-width:0;"><div class="ur-name">${u.name}</div><div class="ur-meta">싱크 ${u.sync} · ${u.mem}</div></div>` +
+            `<span class="ur-srv ${cls}">${u.srvRank}</span>` +
+            `<span class="ur-dmg">${u.dmg}</span>`;
+          urTableEl.appendChild(el);
+        });
+      }
+      document.querySelectorAll("#urFilter .f-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#urFilter .f-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderUR(btn.dataset.srv);
+        });
+      });
+
+      const SR_TREND = [
+        { s: "S39", v: 558.6, el: "iron" },
+        { s: "S40", v: 515.1, el: "fire" },
+        { s: "S41", v: 468.9, el: "water" },
+        { s: "S42", v: 544.7, el: "elec" },
+        { s: "S43", v: 693.8, el: "fire" },
+        { s: "S44", v: 666.3, el: "wind" }
+      ];
+      const srBarsEl = document.getElementById("srBars");
+      const maxSR = Math.max(...SR_TREND.map(x => x.v));
+      SR_TREND.forEach(item => {
+        const col = document.createElement("div");
+        col.className = "sr-col";
+        const pct = Math.max(18, Math.round((item.v / maxSR) * 100));
+        col.innerHTML =
+          `<span class="sr-amt">${Math.round(item.v)}</span>` +
+          `<div class="sr-bar ${item.el}" style="height:${Math.round(pct * 0.56)}px;"></div>` +
+          `<span class="sr-lbl">${item.s}</span>`;
+        srBarsEl.appendChild(col);
+      });
+
+      renderUR("ALL");
+      renderDdays();
+      syncPulls();
+      renderCoupons();
+      buildChips("selectPool", SELECT_POOL, "nikke_sel", "picked", "★");
+      renderSteps();
+      buildChips("rerunCostumes", RERUN_COSTUMES, "nikke_rerun", "picked-pink", "♥");
+      buildChips("treasurePool", TREASURES, "nikke_tr", "picked-cyan", "✓");
+      syncWishBtns();
+      syncMiniToggles();
+    })();
+  </script>
+  <script>
+    /* APK 자동 업데이트 상태 칩 + 진단 모달 (window.NikkeUpdater 브릿지가 있을 때만 표시) */
+    (function () {
+      var bridge = window.NikkeUpdater;
+      if (!bridge || typeof bridge.getStatusJson !== "function") return;
+
+      var current = null;
+      var confirmReset = false;
+      var confirmTimer = null;
+
+      document.body.classList.add("nu-has-chip");
+
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "nu-chip";
+      chip.setAttribute("aria-label", "업데이트 상태와 진단 열기");
+      document.body.appendChild(chip);
+
+      var modal = document.createElement("div");
+      modal.className = "nu-modal";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-label", "업데이트 진단");
+      modal.innerHTML =
+        '<div class="nu-sheet">' +
+          '<div class="nu-head"><strong>업데이트 · 진단</strong><button type="button" class="nu-x" id="nuClose" aria-label="닫기">✕</button></div>' +
+          '<div class="nu-banner" id="nuBanner" hidden></div>' +
+          '<div class="nu-grid" id="nuGrid"></div>' +
+          '<div class="nu-actions">' +
+            '<button type="button" class="nu-btn primary" id="nuCheck">지금 다시 확인</button>' +
+            '<button type="button" class="nu-btn" id="nuReset">내장 버전으로 복구</button>' +
+          '</div>' +
+          '<div class="nu-sub">최근 로그 (최대 10건)</div>' +
+          '<ul class="nu-logs" id="nuLogs"></ul>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      var bannerEl = document.getElementById("nuBanner");
+      var gridEl = document.getElementById("nuGrid");
+      var logsEl = document.getElementById("nuLogs");
+      var checkBtn = document.getElementById("nuCheck");
+      var resetBtn = document.getElementById("nuReset");
+      var closeBtn = document.getElementById("nuClose");
+
+      function stateClass(s) {
+        switch (s.state) {
+          case "checking": return "checking";
+          case "up_to_date": return "ok";
+          case "update_ready": return "update_ready";
+          case "offline": return "offline";
+          case "error": case "apk_required": return "error";
+          case "skipped_bad": case "rolled_back": return "warn";
+          default: return "idle";
+        }
+      }
+
+      function makeRow(label, value) {
+        var r = document.createElement("div");
+        r.className = "nu-row";
+        var k = document.createElement("span");
+        k.className = "nu-k";
+        k.textContent = label;
+        var v = document.createElement("span");
+        v.className = "nu-v";
+        v.textContent = (value === undefined || value === null || value === "") ? "—" : String(value);
+        r.appendChild(k);
+        r.appendChild(v);
+        return r;
+      }
+
+      function renderBanner(s) {
+        bannerEl.innerHTML = "";
+        bannerEl.classList.remove("error");
+        if (s.state === "update_ready") {
+          bannerEl.hidden = false;
+          var msg = document.createElement("span");
+          msg.textContent = "업데이트 완료! 새 버전 v" + (s.active_version_name || "") + " 준비됨 — 새로고침하면 바로 적용됩니다.";
+          var apply = document.createElement("button");
+          apply.type = "button";
+          apply.className = "nu-btn primary";
+          apply.id = "nuApply";
+          apply.textContent = "새로고침하여 적용";
+          apply.addEventListener("click", function () { location.reload(); });
+          bannerEl.appendChild(msg);
+          bannerEl.appendChild(apply);
+        } else if (s.state === "apk_required") {
+          bannerEl.hidden = false;
+          bannerEl.classList.add("error");
+          var m2 = document.createElement("span");
+          m2.textContent = "새 APK를 설치해야 최신 데이터를 받을 수 있어요.";
+          bannerEl.appendChild(m2);
+        } else if (s.state === "error" && s.last_error) {
+          bannerEl.hidden = false;
+          bannerEl.classList.add("error");
+          var m3 = document.createElement("span");
+          m3.textContent = "마지막 오류: " + s.last_error;
+          bannerEl.appendChild(m3);
+        } else if (s.state === "rolled_back" || s.state === "reset") {
+          bannerEl.hidden = false;
+          var m4 = document.createElement("span");
+          m4.textContent = "안전한 내장 버전(v" + (s.bundled_version_name || "") + ")으로 동작 중입니다.";
+          bannerEl.appendChild(m4);
+        } else {
+          bannerEl.hidden = true;
+        }
+      }
+
+      function renderModal(s) {
+        if (!s) return;
+        renderBanner(s);
+        gridEl.innerHTML = "";
+        gridEl.appendChild(makeRow("적용 버전", "v" + (s.active_version_name || "") + " (콘텐츠 " + s.active_version + ")"));
+        gridEl.appendChild(makeRow("소스", s.source_label || (s.source === "cache" ? "자동 업데이트" : "내장 APK")));
+        gridEl.appendChild(makeRow("마지막 확인", s.last_check_at));
+        gridEl.appendChild(makeRow("마지막 성공", s.last_success));
+        gridEl.appendChild(makeRow("마지막 실패 사유", s.last_error));
+        gridEl.appendChild(makeRow("앱 / 내장 버전", "앱 v" + (s.app_version_name || "") + " (코드 " + s.app_version_code + ") · 내장 콘텐츠 v" + (s.bundled_version_name || "") + " (" + s.bundled_version + ")"));
+        if (s.bad_version > 0) gridEl.appendChild(makeRow("차단된 오류 버전", "콘텐츠 " + s.bad_version));
+
+        logsEl.innerHTML = "";
+        var logs = s.logs || [];
+        if (!logs.length) {
+          var empty = document.createElement("li");
+          empty.className = "nu-empty";
+          empty.textContent = "아직 기록된 로그가 없어요.";
+          logsEl.appendChild(empty);
+        } else {
+          logs.forEach(function (entry) {
+            var li = document.createElement("li");
+            li.className = "nu-log " + (entry.level || "info");
+            var t = document.createElement("span");
+            t.className = "nu-log-t";
+            t.textContent = entry.time || "";
+            var m = document.createElement("span");
+            m.className = "nu-log-m";
+            m.textContent = entry.msg || "";
+            li.appendChild(t);
+            li.appendChild(m);
+            logsEl.appendChild(li);
+          });
+        }
+
+        var checking = s.state === "checking";
+        checkBtn.disabled = checking;
+        checkBtn.textContent = checking ? "확인 중…" : "지금 다시 확인";
+        resetBtn.disabled = false;
+        resetBtn.classList.toggle("danger", confirmReset);
+        resetBtn.textContent = confirmReset ? "정말 복구할까요? 한 번 더 탭" : "내장 버전으로 복구";
+      }
+
+      function render(s) {
+        if (!s) return;
+        current = s;
+        var label = s.message || "업데이트";
+        if (s.state === "update_ready") label = "업데이트 완료! 탭하여 적용";
+        chip.textContent = label;
+        chip.dataset.state = stateClass(s);
+        chip.style.display = "inline-flex";
+        if (modal.classList.contains("open")) renderModal(s);
+      }
+
+      function refresh() {
+        try {
+          var raw = bridge.getStatusJson();
+          if (raw) render(JSON.parse(raw));
+        } catch (_) {}
+      }
+
+      function openModal() {
+        modal.classList.add("open");
+        refresh();
+        if (current) renderModal(current);
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        confirmReset = false;
+        clearTimeout(confirmTimer);
+      }
+
+      chip.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+
+      checkBtn.addEventListener("click", function () {
+        checkBtn.disabled = true;
+        checkBtn.textContent = "확인 중…";
+        try { bridge.checkNow(); } catch (_) {}
+        setTimeout(function () { refresh(); }, 450);
+      });
+
+      resetBtn.addEventListener("click", function () {
+        if (!confirmReset) {
+          confirmReset = true;
+          resetBtn.classList.add("danger");
+          resetBtn.textContent = "정말 복구할까요? 한 번 더 탭";
+          clearTimeout(confirmTimer);
+          confirmTimer = setTimeout(function () {
+            confirmReset = false;
+            if (current) renderModal(current);
+          }, 4000);
+          return;
+        }
+        confirmReset = false;
+        clearTimeout(confirmTimer);
+        resetBtn.disabled = true;
+        resetBtn.textContent = "복구 중…";
+        try { bridge.resetToBundled(); } catch (_) {}
+      });
+
+      window.__onNikkeUpdateStatus = function (payload) {
+        try {
+          var s = typeof payload === "string" ? JSON.parse(payload) : payload;
+          if (s && typeof s === "object") render(s);
+        } catch (_) {}
+      };
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) refresh();
+      });
+
+      // Boot-ok handshake for automatic rollback guard: call only after the dashboard rendered normally.
+      function notifyBootOk() {
+        try {
+          var ur = document.getElementById("urTable");
+          var dd = document.getElementById("ddayStrip");
+          if (!ur || ur.children.length === 0) return;
+          if (!dd || dd.children.length === 0) return;
+          if (typeof bridge.markBootOk === "function") bridge.markBootOk();
+        } catch (_) {}
+      }
+      if (document.readyState === "complete") notifyBootOk();
+      else window.addEventListener("load", notifyBootOk, { once: true });
+
+      refresh();
+    })();
+  </script>
+</body>
+</html>
