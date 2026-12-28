@@ -1596,6 +1596,126 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* Paired Tab 03 visual info poster (matches Tab 01 16:9 card rhythm) */
+    .info-poster {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      aspect-ratio: 16 / 9;
+      padding: 8px 9px;
+      background: linear-gradient(155deg, #16243d 0%, #0f1b2e 100%);
+      color: #f4f7fb;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      overflow: hidden;
+    }
+    .info-poster.rr {
+      background: linear-gradient(155deg, #172b36 0%, #101e27 100%);
+    }
+    .info-poster.rr .el-chip { font-size: 8.4px; padding: 1px 4px; }
+    .info-poster.rr .info-poster-title { font-size: 11px; }
+    .info-poster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .info-poster-lbl {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #8ee0f5;
+      background: rgba(142, 224, 245, 0.14);
+      border: 1px solid rgba(142, 224, 245, 0.35);
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+    .info-poster-lbl.fire { color: #ffb3a1; background: rgba(235, 98, 70, 0.2); border-color: rgba(255, 149, 125, 0.45); }
+    .info-poster-lbl.water { color: #9ce6ff; background: rgba(41, 169, 225, 0.22); border-color: rgba(120, 214, 255, 0.45); }
+    .info-poster-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: auto;
+    }
+    .el-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .el-water { background: rgba(56, 178, 232, 0.25); color: #cdefff; border: 1px solid rgba(114, 209, 248, 0.45); }
+    .el-fire  { background: rgba(229, 93, 66, 0.26); color: #ffd6cc; border: 1px solid rgba(255, 148, 124, 0.45); }
+    .el-wind  { background: rgba(50, 196, 141, 0.25); color: #c8f9e4; border: 1px solid rgba(105, 226, 178, 0.45); }
+    .el-elec  { background: rgba(169, 118, 255, 0.26); color: #e6d7ff; border: 1px solid rgba(196, 162, 255, 0.45); }
+    .el-iron  { background: rgba(235, 178, 60, 0.24); color: #ffe7b3; border: 1px solid rgba(246, 205, 118, 0.45); }
+    .el-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .el-pill.water { background: #dff4fc; color: #064f6e; border: 1px solid #9cd6ec; }
+    .el-pill.fire  { background: #fde6e1; color: #8c2817; border: 1px solid #f0b5a8; }
+    .el-pill.wind  { background: #e0f5ec; color: #0a5a3d; border: 1px solid #9bd8bf; }
+    .el-pill.elec  { background: #efe8fd; color: #4d2889; border: 1px solid #cbb6f3; }
+    .el-pill.iron  { background: #fbf1da; color: #754a00; border: 1px solid #e6cb8e; }
+    .rr-row {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(21, 18, 12, 0.1);
+      font-size: 11px;
+    }
+    .rr-season { font-weight: 800; color: var(--cyan); font-variant-numeric: tabular-nums; }
+    .rr-boss { font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .info-poster-title {
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+    .info-poster-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #d6e2f0;
+    }
+    .treasure-h {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 9px;
+      align-items: center;
+      padding: 8px;
+    }
+    .treasure-h .art-btn {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+    .treasure-h .art-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   </style>
 </head>
 <body>
@@ -1872,31 +1992,110 @@
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title" data-i18n="secRaidRush">레이드 러시 · 애장품</h2>
+        <h2 class="sec-title" data-i18n="secCoop">협동작전 · 토커티브</h2>
+        <span class="sec-meta" data-i18n="coopDateMeta">1/1 12:00 ~ 1/3 23:59</span>
       </div>
 
       <div class="grid-2m">
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/raid_rush.jpg" data-zoom-en="assets/en_raid_rush.jpg" data-cap="신규 콘텐츠 — 레이드 러시 (2026 솔로 레이드 보스 전원 등장)" data-cap-en="New content — Raid Rush (all 2026 Solo Raid bosses)">
-            <img src="assets/raid_rush.jpg" data-src-en="assets/en_raid_rush.jpg" alt="레이드 러시" data-i18n-alt="altRaidRush" />
+          <button class="art-btn" type="button" data-zoom="assets/boss_chatterbox.jpg" data-cap="협동작전 보스 — 토커티브 (작열 코드 · 약점 수냉)" data-cap-en="Co-op Operation Boss — Chatterbox (Fire · Weak to Water)">
+            <img src="assets/boss_chatterbox.jpg" alt="협동작전 보스 토커티브" data-i18n-alt="altCoopBoss" />
+            <span class="badge-tl" data-i18n="badgeWeakWater">약점: 수냉</span>
           </button>
           <div class="card-body">
-            <h3 class="card-title" data-i18n="titleRaidRush">레이드 러시</h3>
-            <p class="card-sub" data-i18n-html="raidRushSub"><strong>12/31~1/28 04:59</strong><br/><strong>개인</strong> 속성별 합산 · <strong>유니온</strong> 상위 15명</p>
+            <h3 class="card-title" data-i18n="titleCoopBoss">토커티브 (Chatterbox)</h3>
+            <p class="card-sub" data-i18n="subCoopBoss">타일런트 · 작열 → 약점 수냉</p>
+            <button class="tiny-link-btn" type="button" data-zoom="assets/boss_chatterbox.jpg" data-cap="협동작전 보스 — 토커티브 (작열 코드 · 약점 수냉)" data-cap-en="Co-op Operation Boss — Chatterbox (Fire · Weak to Water)" data-i18n="linkZoomBoss">보스 크게 보기 →</button>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/treasure.jpg" data-zoom-en="assets/en_treasure.jpg" data-cap="애장품 업데이트 (1월 말 출시 예정 — 티아·D·리타·율하)" data-cap-en="Treasure update (late January — Tia · D · Liter · Yulha)">
-            <img src="assets/treasure.jpg" data-src-en="assets/en_treasure.jpg" alt="애장품 업데이트" data-i18n-alt="altTreasure" />
-            <span class="badge-tl gold" data-i18n="badgeTreasure">1월 말</span>
+          <button class="info-poster" type="button" id="openCoopModalTop">
+            <div class="info-poster-top">
+              <span class="info-poster-lbl water" data-i18n="coopGuideBadge">수냉 추천</span>
+              <span class="info-poster-lbl fire" data-i18n="coopBossEl">5인 협동</span>
+            </div>
+            <div>
+              <div class="info-poster-title" data-i18n="coopPosterTitle">미사일 포트 우선 · 코어 X</div>
+              <div class="info-poster-sub" data-i18n="coopPosterSub">스화 · 크라운 · 리틀 머메이드 · 일레그</div>
+            </div>
+            <div class="info-poster-grid">
+              <span class="el-chip el-water" data-i18n="coopChip1">수냉 딜러</span>
+              <span class="el-chip el-iron" data-i18n="coopChip2">보호막</span>
+              <span class="el-chip el-fire" data-i18n="coopChip3">저지 원</span>
+            </div>
           </button>
           <div class="card-body">
-            <h3 class="card-title" data-i18n="titleTreasure">애장품 업데이트</h3>
-            <div class="chip-grid" id="treasurePool"></div>
+            <h3 class="card-title" data-i18n="titleCoopGuide">공략 · 추천 니케</h3>
+            <p class="card-sub" data-i18n="subCoopGuide">도로시:갓데스 1/1 신규 합류</p>
+            <button class="tiny-link-btn" type="button" id="openCoopModalBtn" data-i18n="linkCoopGuide">기믹 · 조합 보기 →</button>
           </div>
         </article>
       </div>
+
+      <div class="ribbon">
+        <span class="k" data-i18n="ribbonCoopPeriod">협동작전 기간</span>
+        <span class="v">1/1 12:00 ~ 1/3 23:59</span>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="secRaidRush">레이드 러시 · 2026 보스 12종</h2>
+        <span class="sec-meta">12/31 ~ 1/28</span>
+      </div>
+
+      <div class="grid-2m">
+        <article class="card">
+          <button class="art-btn" type="button" data-zoom="assets/raid_rush.jpg" data-zoom-en="assets/en_raid_rush.jpg" data-cap="신규 콘텐츠 — 레이드 러시 (2026 솔로 레이드 보스 12종 전원 등장)" data-cap-en="New content — Raid Rush (all 12 Solo Raid bosses from 2026)">
+            <img src="assets/raid_rush.jpg" data-src-en="assets/en_raid_rush.jpg" alt="레이드 러시" data-i18n-alt="altRaidRush" />
+            <span class="badge-tl gold">12/31~1/28</span>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title" data-i18n="titleRaidRush">레이드 러시</h3>
+            <p class="card-sub" data-i18n-html="raidRushSub"><strong>개인</strong> 속성별 5개 합산 · <strong>유니온</strong> 상위 15명</p>
+            <button class="tiny-link-btn" type="button" data-zoom="assets/raid_rush.jpg" data-zoom-en="assets/en_raid_rush.jpg" data-cap="신규 콘텐츠 — 레이드 러시 (2026 솔로 레이드 보스 12종 전원 등장)" data-cap-en="New content — Raid Rush (all 12 Solo Raid bosses from 2026)" data-i18n="linkZoomBanner">배너 크게 보기 →</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="info-poster rr" type="button" id="openRaidRushModalTop">
+            <div class="info-poster-top">
+              <span class="info-poster-lbl" data-i18n="rrBadge">2026 결산</span>
+              <span class="info-poster-lbl" style="color:#ffe7b3;border-color:rgba(246,205,118,0.45);background:rgba(235,178,60,0.2);" data-i18n="rrCount">12종</span>
+            </div>
+            <div>
+              <div class="info-poster-title" data-i18n="rrPosterTitle">S44 노스텔지어 ~ S33 온리 원</div>
+              <div class="info-poster-sub" data-i18n="rrPosterSub">기존 솔레 기록 자동 반영 · 휴식기 4주</div>
+            </div>
+            <div class="info-poster-grid">
+              <span class="el-chip el-fire" data-i18n="rrElFire">작열 3</span>
+              <span class="el-chip el-water" data-i18n="rrElWater">수냉 3</span>
+              <span class="el-chip el-wind" data-i18n="rrElWind">풍압 2</span>
+              <span class="el-chip el-elec" data-i18n="rrElElec">전격 2</span>
+              <span class="el-chip el-iron" data-i18n="rrElIron">철갑 2</span>
+            </div>
+          </button>
+          <div class="card-body">
+            <h3 class="card-title" data-i18n="titleRrRoster">보스 · 약점 속성</h3>
+            <p class="card-sub" data-i18n="subRrRoster">5속성 최고점 1개씩 자동 합산</p>
+            <button class="tiny-link-btn" type="button" id="openRaidRushModalBtn" data-i18n="linkRrAll">보스 12종 보기 →</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="titleTreasure">애장품 업데이트</h2>
+        <span class="sec-meta" data-i18n="badgeTreasure">1월 말</span>
+      </div>
+
+      <article class="card treasure-h">
+        <button class="art-btn" type="button" data-zoom="assets/treasure.jpg" data-zoom-en="assets/en_treasure.jpg" data-cap="애장품 업데이트 (1월 말 출시 예정 — 티아·D·리타·율하)" data-cap-en="Treasure update (late January — Tia · D · Liter · Yulha)">
+          <img src="assets/treasure.jpg" data-src-en="assets/en_treasure.jpg" alt="애장품 업데이트" data-i18n-alt="altTreasure" />
+        </button>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--text-sub);margin-bottom:4px;" data-i18n="subTreasure">관심 니케 탭해서 체크</div>
+          <div class="chip-grid" id="treasurePool" style="margin-top:0;"></div>
+        </div>
+      </article>
 
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="secSeason2">시즌 2 · 신규 콜라보 · GS25</h2>
@@ -2371,6 +2570,63 @@
     </div>
   </div>
 
+  <div class="cmodal-backdrop" id="coopModal" role="dialog" aria-modal="true" aria-labelledby="coopModalTitle">
+    <div class="cmodal">
+      <div class="cmodal-head">
+        <div>
+          <h3 class="cmodal-title" id="coopModalTitle" data-i18n="coopModalTitle">협동작전 · 토커티브 공략</h3>
+          <p class="cmodal-sub" data-i18n="coopModalSub">2027-01-01 12:00 ~ 01-03 23:59 · 타일런트 · 작열(약점 수냉)</p>
+        </div>
+        <button class="cmodal-x" type="button" id="closeCoopModalX" aria-label="닫기">×</button>
+      </div>
+      <div class="cmodal-body">
+        <div class="coupon-item" style="flex-direction:column;align-items:flex-start;gap:4px;padding:9px 10px;">
+          <div style="display:flex;align-items:center;gap:6px;"><span class="cmodal-tag" data-i18n="coopG1Tag">핵심 기믹</span><strong style="font-size:12px;color:var(--text);" data-i18n="coopG1Title">미사일 포트 우선 · 코어 파괴 금지</strong></div>
+          <p style="margin:0;font-size:11px;line-height:1.45;color:var(--text-sub);font-weight:600;" data-i18n="coopG1Desc">어깨 미사일 포트 피격 시 방어력 감소가 중첩되어 즉사할 수 있어요. 포트를 먼저 부수거나 광역으로 지우고, 코어는 마지막까지 남기세요(파괴 시 전멸급 화염 내려찍기).</p>
+        </div>
+        <div class="coupon-item" style="flex-direction:column;align-items:flex-start;gap:4px;padding:9px 10px;">
+          <div style="display:flex;align-items:center;gap:6px;"><span class="cmodal-tag" style="background:rgba(143,29,78,0.12);color:var(--pink);" data-i18n="coopG2Tag">패턴 대응</span><strong style="font-size:12px;color:var(--text);" data-i18n="coopG2Title">내려찍기 엄폐 · 양팔 저지 원</strong></div>
+          <p style="margin:0;font-size:11px;line-height:1.45;color:var(--text-sub);font-weight:600;" data-i18n="coopG2Desc">첫 점프 내려찍기는 보통 중앙 자리 우선(엄폐 또는 보호막으로 방어). 도발 니케는 디버프가 몰리니 비추천하며, 저지 원 실패 시 전체 레이저는 엄폐로 버티세요.</p>
+        </div>
+        <div class="coupon-item" style="flex-direction:column;align-items:flex-start;gap:4px;padding:9px 10px;">
+          <div style="display:flex;align-items:center;gap:6px;"><span class="cmodal-tag" style="background:#dff4fc;color:#064f6e;" data-i18n="coopTeamTag">수냉 추천</span><strong style="font-size:12px;color:var(--text);" data-i18n="coopTeamTitle">레이저/관통 · 보호막 조합</strong></div>
+          <p style="margin:0;font-size:11px;line-height:1.45;color:var(--text-sub);font-weight:600;" data-i18n-html="coopTeamDesc"><strong>스노우 화이트 : 헤비암즈</strong> · <strong>리틀 머메이드</strong> · <strong>크라운</strong> · <strong>프리바티(애장품)</strong> · <strong>일레그 : 붐 앤 쇼크</strong> (대체: 마스트:로망틱 메이드 · 헬름 · 루드밀라:윈터 오너).</p>
+        </div>
+        <div class="cmodal-note" data-i18n-html="coopNewNote">💡 <strong>도로시 : 갓데스</strong>(수냉 · 2버 지원)는 1/1 00:00 출시 직후 협동작전(12:00)이 열려 유니온 사격장 체험·실전 투입 테스트 타이밍으로 좋아요! (성능 평가는 출시 후 확정)</div>
+        <div class="cmodal-links">
+          <a class="cmodal-link primary" href="https://nikkehub.com/bosses/chatterbox" data-i18n="coopLinkHub">니케허브 보스 공략 ↗</a>
+          <a class="cmodal-link" href="https://www.prydwen.gg/nikke/teams-database" data-i18n="coopLinkPrydwen">Prydwen 조합 DB ↗</a>
+        </div>
+      </div>
+      <div class="cmodal-foot">
+        <button class="btn-mini" type="button" id="closeCoopModalBtn" data-i18n="lightboxClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmodal-backdrop" id="raidRushModal" role="dialog" aria-modal="true" aria-labelledby="rrModalTitle">
+    <div class="cmodal">
+      <div class="cmodal-head">
+        <div>
+          <h3 class="cmodal-title" id="rrModalTitle" data-i18n="rrModalTitle">레이드 러시 · 2026 보스 12종</h3>
+          <p class="cmodal-sub" data-i18n="rrModalSub">12/31 점검 후 ~ 1/28 04:59 · 기간 중 솔레/유레 휴식</p>
+        </div>
+        <button class="cmodal-x" type="button" id="closeRrModalX" aria-label="닫기">×</button>
+      </div>
+      <div class="cmodal-body">
+        <div class="cmodal-note" data-i18n-html="rrNoteTop"><strong>개인 점수</strong>는 5개 속성 코드별 최고 점수 1개씩 합산(2026 솔레 기록 자동 반영). <strong>유니온 랭킹</strong>은 보스 1종 · 상위 15명 합산입니다.</div>
+        <div id="rrBossList" style="display:flex;flex-direction:column;gap:4px;"></div>
+        <div class="cmodal-links">
+          <a class="cmodal-link primary" href="https://enikk.app/soloraid" data-i18n="rrLinkEnikk">Enikk 시즌 기록 ↗</a>
+          <a class="cmodal-link" href="https://nikkehub.com/raids/solo" data-i18n="rrLinkHub">니케허브 보스 도감 ↗</a>
+        </div>
+      </div>
+      <div class="cmodal-foot">
+        <button class="btn-mini" type="button" id="closeRrModalBtn" data-i18n="lightboxClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       // ---------------- KR / EN language ----------------
@@ -2483,13 +2739,63 @@
         badgeStoryAnim: "Special Animation",
         titleStoryAnim: "Goddess Returns Animation",
         subStoryAnim: "Ark welcome banquet & Season 2 hint",
-        secRaidRush: "Raid Rush · Treasures",
+        secCoop: "Co-op · Chatterbox",
+        coopDateMeta: "1/1 12:00 – 1/3 23:59 KST",
+        altCoopBoss: "Co-op boss Chatterbox",
+        badgeWeakWater: "Weak: Water",
+        titleCoopBoss: "Chatterbox",
+        subCoopBoss: "Tyrant · Fire → Weak to Water",
+        linkZoomBoss: "Zoom boss →",
+        coopGuideBadge: "Water Picks",
+        coopBossEl: "5P Co-op",
+        coopPosterTitle: "Missile pods first · No core",
+        coopPosterSub: "SW · Crown · Siren · Elegg",
+        coopChip1: "Water DPS",
+        coopChip2: "Shields",
+        coopChip3: "QTE Circles",
+        titleCoopGuide: "Guide · Recommended Nikkes",
+        subCoopGuide: "Dorothy: Goddess joins 1/1",
+        linkCoopGuide: "Mechanics & team →",
+        ribbonCoopPeriod: "Co-op Operation period",
+        coopModalTitle: "Co-op · Chatterbox Guide",
+        coopModalSub: "2027-01-01 12:00–01-03 23:59 KST · Tyrant · Fire (Weak: Water)",
+        coopG1Tag: "Core Mechanic",
+        coopG1Title: "Break missile pods · Save the core",
+        coopG1Desc: "Shoulder missiles stack DEF-down and can one-shot you. Break pods early or clear with AoE. Avoid breaking the core until the end (enraged slam pierces cover).",
+        coopG2Tag: "Patterns",
+        coopG2Title: "Cover slam · Arm QTE circles",
+        coopG2Desc: "First jump slam usually targets the center slot (block with cover/shields). Avoid taunters so stacks don't pile up. Cover the beam if arm circles are missed.",
+        coopTeamTag: "Water Team",
+        coopTeamTitle: "Pierce / Water / Shield core",
+        coopTeamDesc: "<strong>Snow White: Heavy Arms</strong> · <strong>Little Mermaid</strong> · <strong>Crown</strong> · <strong>Privaty (Treasure)</strong> · <strong>Elegg: Boom &amp; Shock</strong> (alts: Maid Mast · Helm · Winter Ludmilla).",
+        coopNewNote: "💡 <strong>Dorothy: Goddess</strong> (Water · B2 Support) launches 12h before Co-op opens—great window to test her in Union Shooting Range &amp; Co-op! (Tier pending launch.)",
+        coopLinkHub: "NikkeHub Boss Guide ↗",
+        coopLinkPrydwen: "Prydwen Teams DB ↗",
+        secRaidRush: "Raid Rush · 12 Bosses (2026)",
         altRaidRush: "Raid Rush",
         titleRaidRush: "Raid Rush",
-        raidRushSub: "<strong>12/31–1/28 04:59</strong><br/><strong>Solo</strong> best per element · <strong>Union</strong> top 15",
+        raidRushSub: "<strong>Solo</strong> 5 elements · <strong>Union</strong> top 15",
+        rrBadge: "2026 Recap",
+        rrCount: "12 Bosses",
+        rrPosterTitle: "S44 Nostalgia – S33 Only One",
+        rrPosterSub: "2026 records auto-count · 4 wks",
+        rrElFire: "Fire 3",
+        rrElWater: "Water 3",
+        rrElWind: "Wind 2",
+        rrElElec: "Electric 2",
+        rrElIron: "Iron 2",
+        titleRrRoster: "Bosses · Weak Elements",
+        subRrRoster: "Best score per element sums up",
+        linkRrAll: "All 12 bosses →",
+        rrModalTitle: "Raid Rush · 2026 Bosses (12)",
+        rrModalSub: "12/31 post-maint. – 1/28 04:59 KST · Solo/Union paused",
+        rrNoteTop: "<strong>Solo score</strong> sums your best record for each of the 5 element codes (2026 Solo Raid records auto-applied). <strong>Union ranking</strong> uses 1 chosen boss · top 15 members.",
+        rrLinkEnikk: "Enikk Season Logs ↗",
+        rrLinkHub: "NikkeHub Boss Index ↗",
         altTreasure: "Treasure update",
         badgeTreasure: "Late Jan",
         titleTreasure: "Treasure Update",
+        subTreasure: "Tap to track favorites",
         secSeason2: "Season 2 · New Collab · GS25",
         altCollabTeaser: "New collab teaser",
         badgeCollab: "New Collab",
@@ -2497,7 +2803,7 @@
         altGs25: "GS25 2nd collab",
         badgeGs25: "Spring 2027",
         titleGs25: "GS25 2nd Collab",
-        noteMaint: "<strong style=\"color:var(--cyan);\">12/31 Maint. 11:00–18:00 KST</strong> (18GB+ free / 25GB+ new)<br/>Full Burst &amp; Daily <strong>1/1–1/8</strong> · Co-op (Talkative) <strong>1/1–1/3</strong> · NY Bonus <strong>~1/16</strong> · Archive <strong>TERMINUS TICKET</strong>",
+        noteMaint: "<strong style=\"color:var(--cyan);\">12/31 Maint. 11:00–18:00 KST</strong> (18GB+ free / 25GB+ new)<br/>Full Burst &amp; Daily <strong>1/1–1/8</strong> · Co-op (Chatterbox) <strong>1/1–1/3</strong> · NY Bonus <strong>~1/16</strong> · Archive <strong>TERMINUS TICKET</strong>",
         noteBlablalink: "<strong>Blablalink New Year Event</strong> · “Goddess's Message” easter egg — limited decoration · gems · LiPass coins, etc.",
         // Tab 04
         secSystem: "In-Game System Updates",
@@ -2910,10 +3216,54 @@
       if (closeSwX) closeSwX.addEventListener("click", closeSwModal);
       if (closeSwB) closeSwB.addEventListener("click", closeSwModal);
       if (swModalEl) swModalEl.addEventListener("click", (e) => { if (e.target === swModalEl) closeSwModal(); });
+      // Co-op Chatterbox & Raid Rush 12-boss modals
+      const RAID_RUSH_BOSSES = [
+        { s: "S44", ko: "노스텔지어", en: "Nostalgia", el: "wind", elKo: "풍압 약점", elEn: "Wind" },
+        { s: "S43", ko: "승리의 여신", en: "Goddess of Victory", el: "fire", elKo: "작열 약점", elEn: "Fire" },
+        { s: "S42", ko: "앨트루이아", en: "Altruia", el: "elec", elKo: "전격 약점", elEn: "Electric" },
+        { s: "S41", ko: "리버렐리오 바디", en: "Liberalio Body", el: "water", elKo: "수냉 약점", elEn: "Water" },
+        { s: "S40", ko: "사치스러운 거미", en: "Luxurious Spider", el: "fire", elKo: "작열 약점", elEn: "Fire" },
+        { s: "S39", ko: "아일랜드 이터", en: "Island Eater", el: "iron", elKo: "철갑 약점", elEn: "Iron" },
+        { s: "S38", ko: "애니힐리오", en: "Annihilio", el: "wind", elKo: "풍압 약점", elEn: "Wind" },
+        { s: "S37", ko: "울트라", en: "Ultra", el: "water", elKo: "수냉 약점", elEn: "Water" },
+        { s: "S36", ko: "에고비스타", en: "Egovista", el: "elec", elKo: "전격 약점", elEn: "Electric" },
+        { s: "S35", ko: "크리스탈 체임버", en: "Crystal Chamber", el: "fire", elKo: "작열 약점", elEn: "Fire" },
+        { s: "S34", ko: "앨트루이아", en: "Altruia", el: "iron", elKo: "철갑 약점", elEn: "Iron" },
+        { s: "S33", ko: "온리 원", en: "Only One", el: "water", elKo: "수냉 약점", elEn: "Water" }
+      ];
+      function renderRrBossList() {
+        const listEl = document.getElementById("rrBossList");
+        if (!listEl) return;
+        listEl.innerHTML = "";
+        RAID_RUSH_BOSSES.forEach(b => {
+          const row = document.createElement("div");
+          row.className = "rr-row";
+          row.innerHTML =
+            `<span class="rr-season">${b.s}</span>` +
+            `<span class="rr-boss">${lang === "en" ? b.en : b.ko}</span>` +
+            `<span class="el-pill ${b.el}">${lang === "en" ? b.elEn : b.elKo}</span>`;
+          listEl.appendChild(row);
+        });
+      }
+      const coopModalEl = document.getElementById("coopModal");
+      const rrModalEl = document.getElementById("raidRushModal");
+      function openCoopModal() { if (coopModalEl) coopModalEl.classList.add("open"); }
+      function closeCoopModal() { if (coopModalEl) coopModalEl.classList.remove("open"); }
+      function openRrModal() { renderRrBossList(); if (rrModalEl) rrModalEl.classList.add("open"); }
+      function closeRrModal() { if (rrModalEl) rrModalEl.classList.remove("open"); }
+      ["openCoopModalTop", "openCoopModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openCoopModal); });
+      ["closeCoopModalX", "closeCoopModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", closeCoopModal); });
+      if (coopModalEl) coopModalEl.addEventListener("click", (e) => { if (e.target === coopModalEl) closeCoopModal(); });
+      ["openRaidRushModalTop", "openRaidRushModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openRrModal); });
+      ["closeRrModalX", "closeRrModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", closeRrModal); });
+      if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
+
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           if (couponModalEl && couponModalEl.classList.contains("open")) closeCouponModal();
           if (swModalEl && swModalEl.classList.contains("open")) closeSwModal();
+          if (coopModalEl && coopModalEl.classList.contains("open")) closeCoopModal();
+          if (rrModalEl && rrModalEl.classList.contains("open")) closeRrModal();
         }
       });
 
@@ -3186,6 +3536,7 @@
         syncMiniToggles();
         renderUR(currentSrv);
         renderSR();
+        renderRrBossList();
         if (persist) {
           try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
         }

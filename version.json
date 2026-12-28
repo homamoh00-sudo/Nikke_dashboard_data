@@ -1,15 +1,20 @@
 {
   "schema": 1,
-  "version": 20,
-  "version_name": "1.2.13",
-  "updated_at": "2026-12-28 19:04 KST",
+  "version": 21,
+  "version_name": "1.2.14",
+  "updated_at": "2026-12-28 19:16 KST",
   "min_app_code": 2,
   "html": {
     "path": "index.html",
-    "sha256": "27314017ee39ad72db10ee6ee2c49b0b85dc615be281e6bebd13aea6ee970ddb",
-    "size": 163540
+    "sha256": "589d9d4791fe0cbbcd5d49f8a1756f5e43686afad00dfc91656af38b15348fef",
+    "size": 184665
   },
   "assets": [
+    {
+      "path": "assets/boss_chatterbox.jpg",
+      "sha256": "88490344c140b0c596676d24be3e64b85dbd16c49d9836e344af6b93a0ffa261",
+      "size": 139969
+    },
     {
       "path": "assets/collab_gs25.jpg",
       "sha256": "8c781d5840cd239f796f4b0173ae745f60b2d91961051ad3eb427fc29abe5373",
