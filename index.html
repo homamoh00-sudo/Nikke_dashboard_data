@@ -705,7 +705,7 @@
       max-height: 84vh;
       display: flex;
       flex-direction: column;
-      background: var(--bg);
+      background: var(--bg-mid);
       border: 1px solid var(--line-strong);
       border-radius: 14px;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
@@ -752,17 +752,19 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      background: var(--bg-mid);
     }
     .cmodal-note {
       font-size: 11px;
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.45;
       color: var(--text-sub);
-      background: var(--cyan-soft);
-      border: 1px solid var(--line);
+      background: #ebf3f6;
+      border: 1px solid rgba(6, 79, 110, 0.25);
       border-radius: 8px;
-      padding: 7px 9px;
+      padding: 8px 10px;
     }
+    .cmodal .coupon-item.used { background: #e8f1ec; }
     .cmodal-meta {
       display: flex;
       align-items: center;
@@ -805,7 +807,7 @@
     .cmodal-link.primary {
       grid-column: 1 / -1;
       border-color: var(--cyan);
-      background: var(--cyan-soft);
+      background: #e2eff4;
     }
     .cmodal-foot {
       padding: 9px 14px calc(10px + env(safe-area-inset-bottom));
