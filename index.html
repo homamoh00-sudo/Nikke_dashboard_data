@@ -374,6 +374,29 @@
       .grid-3m { gap: 10px; }
     }
 
+    /* Compact Horizontal Rerun Pickup Card */
+    .rerun-card {
+      margin-top: 7px;
+      display: grid;
+      grid-template-columns: 146px minmax(0, 1fr);
+      overflow: hidden;
+      align-items: stretch;
+    }
+    .rerun-card .art-btn { height: 100%; }
+    .rerun-card .art-btn img { aspect-ratio: 16 / 9; height: 100%; object-fit: cover; }
+    .rerun-card .card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 10px;
+    }
+    .rerun-card .tiny-link-btn { align-self: flex-start; text-align: left; }
+    @media (min-width: 680px) {
+      .rerun-card { margin-top: 10px; grid-template-columns: 220px minmax(0, 1fr); }
+      .rerun-card .card-body { padding: 10px 14px; }
+    }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -1599,19 +1622,19 @@
           <div class="card-body">
             <h2 class="card-title" data-i18n="titleDorothy">도로시 : 갓데스</h2>
             <p class="card-sub" data-i18n="subDorothy">필그림 · SMG · 수냉 · 2버 지원</p>
-            <button class="tiny-link-btn" type="button" data-zoom="assets/skill_dorothy.jpg" data-zoom-en="assets/en_skill_dorothy.jpg" data-cap="도로시 : 갓데스 스킬 정보 (고화질)" data-cap-en="Dorothy: Goddess skill info (HD)" data-i18n="linkSkill">스킬표 보기 →</button>
+            <button class="tiny-link-btn" type="button" data-zoom="assets/pickup_dorothy.jpg" data-zoom-en="assets/en_pickup_dorothy.jpg" data-cap="도로시 : 갓데스 — SSR 필그림 · SMG 그레이트풀 오즈 · 수냉 · 2버스트 · 지원형" data-cap-en="Dorothy: Goddess — SSR Pilgrim · SMG Grateful Oz · Water · Burst 2 · Supporter" data-i18n="linkZoomBanner">배너 크게 보기 →</button>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/pickup_snowwhite.jpg" data-zoom-en="assets/en_pickup_snowwhite.jpg" data-cap="스노우 화이트 : 헤비암즈 — 신년 스페셜 재등장" data-cap-en="Snow White: Heavy Arms — New Year special rerun">
-            <img src="assets/pickup_snowwhite.jpg" data-src-en="assets/en_pickup_snowwhite.jpg" alt="스노우 화이트 : 헤비암즈 재픽업" data-i18n-alt="altPickupSnowWhite" />
-            <span class="badge-tl" data-i18n="badgeRerun">재픽업</span>
+          <button class="art-btn" type="button" data-zoom="assets/skill_dorothy.jpg" data-zoom-en="assets/en_skill_dorothy.jpg" data-cap="도로시 : 갓데스 스킬 정보 (고화질)" data-cap-en="Dorothy: Goddess skill info (HD)">
+            <img src="assets/skill_dorothy.jpg" data-src-en="assets/en_skill_dorothy.jpg" alt="도로시 : 갓데스 스킬 설명" data-i18n-alt="altDorothySkill" />
+            <span class="badge-tl" data-i18n="badgeSkill">스킬 설명</span>
           </button>
           <div class="card-body">
-            <h2 class="card-title" data-i18n="titleSnowWhite">스노우 화이트 : 헤비암즈</h2>
-            <p class="card-sub" data-i18n="subSnowWhite">신년 스페셜 재등장 (3버 화력)</p>
-            <button class="tiny-link-btn" type="button" data-zoom="assets/free_pulls.jpg" data-zoom-en="assets/en_free_pulls.jpg" data-cap="새해 버전 무료 모집 혜택 안내 (고화질)" data-cap-en="New Year version free recruit rewards (HD)" data-i18n="linkAllRewards">혜택 전체 보기 →</button>
+            <h2 class="card-title" data-i18n="titleDorothySkill">도로시 스킬 정보</h2>
+            <p class="card-sub" data-i18n="subDorothySkill">그레이트풀 오즈 · 2버 지원형</p>
+            <button class="tiny-link-btn" type="button" data-zoom="assets/skill_dorothy.jpg" data-zoom-en="assets/en_skill_dorothy.jpg" data-cap="도로시 : 갓데스 스킬 정보 (고화질)" data-cap-en="Dorothy: Goddess skill info (HD)" data-i18n="linkSkill">스킬표 크게 보기 →</button>
           </div>
         </article>
       </div>
@@ -1620,6 +1643,18 @@
         <span class="k" data-i18n="ribbonPickupPeriod">도로시 픽업 기간</span>
         <span class="v">1/1 00:00 ~ 1/22 04:59</span>
       </div>
+
+      <article class="card rerun-card">
+        <button class="art-btn" type="button" data-zoom="assets/pickup_snowwhite.jpg" data-zoom-en="assets/en_pickup_snowwhite.jpg" data-cap="스노우 화이트 : 헤비암즈 — 신년 스페셜 재등장" data-cap-en="Snow White: Heavy Arms — New Year special rerun">
+          <img src="assets/pickup_snowwhite.jpg" data-src-en="assets/en_pickup_snowwhite.jpg" alt="스노우 화이트 : 헤비암즈 재픽업" data-i18n-alt="altPickupSnowWhite" />
+          <span class="badge-tl" data-i18n="badgeRerun">재픽업</span>
+        </button>
+        <div class="card-body">
+          <h2 class="card-title" data-i18n="titleSnowWhite">스노우 화이트 : 헤비암즈</h2>
+          <p class="card-sub" data-i18n="subSnowWhite">신년 스페셜 재등장 (3버 화력)</p>
+          <button class="tiny-link-btn" type="button" data-zoom="assets/free_pulls.jpg" data-zoom-en="assets/en_free_pulls.jpg" data-cap="새해 버전 무료 모집 혜택 안내 (고화질)" data-cap-en="New Year version free recruit rewards (HD)" data-i18n="linkAllRewards">혜택 전체 보기 →</button>
+        </div>
+      </article>
 
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="secFreePulls">무료 모집 체크</h2>
@@ -2281,7 +2316,12 @@
         badgeNewPickup: "New Pickup",
         titleDorothy: "Dorothy: Goddess",
         subDorothy: "Pilgrim · SMG · Water · Burst 2 Support",
-        linkSkill: "View skill chart →",
+        linkZoomBanner: "Zoom banner →",
+        altDorothySkill: "Dorothy: Goddess skill info",
+        badgeSkill: "Skills",
+        titleDorothySkill: "Dorothy Skill Chart",
+        subDorothySkill: "Grateful Oz · Burst 2 Supporter",
+        linkSkill: "Zoom skill chart →",
         altPickupSnowWhite: "Snow White: Heavy Arms rerun",
         badgeRerun: "Rerun",
         titleSnowWhite: "Snow White: Heavy Arms",
