@@ -258,6 +258,38 @@
 
     .topbar-right { display: flex; align-items: center; gap: 6px; }
 
+    .lang-chip {
+      appearance: none;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--text);
+      font-family: var(--font-num);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-card);
+    }
+    .lang-chip:active { transform: scale(0.94); }
+    html[lang="en"] .tab-btn .lbl {
+      letter-spacing: -0.02em;
+      white-space: normal;
+      line-height: 1.1;
+      overflow: visible;
+      text-overflow: clip;
+      word-break: break-word;
+    }
+    @media (max-width: 560px) {
+      html[lang="en"] .tab-btn .lbl { font-size: 9px; }
+    }
+    .guide-link.guide-en-only { display: none; }
+    html[lang="en"] .guide-link.guide-en-only { display: flex; }
+
     /* View & Section Headers */
     .panel-view { display: none; }
     .panel-view.active { display: block; animation: fadeIn 0.18s ease; }
@@ -868,6 +900,18 @@
       border-color: var(--line-strong);
     }
 
+    .ur-head {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) 54px 52px;
+      align-items: center;
+      gap: 6px;
+      padding: 0 8px 3px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .ur-head span:nth-child(3) { text-align: center; }
+    .ur-head span:nth-child(4) { text-align: right; }
     .ur-table { display: flex; flex-direction: column; gap: 4px; }
     .ur-row {
       display: grid;
@@ -1326,6 +1370,7 @@
         <span>NIKKE · 2027 NEW YEAR</span>
       </div>
       <div class="topbar-right">
+        <button class="lang-chip" type="button" id="langBtn" aria-label="영어로 전환">EN</button>
         <div class="page-no" id="pageNo">01 / 05</div>
       </div>
     </header>
@@ -1338,21 +1383,21 @@
       <div class="dday-strip" id="ddayStrip"></div>
     </div>
 
-    <nav class="tabs" role="tablist" aria-label="니케 업데이트 대시보드 탭">
-      <button class="tab-btn" role="tab" aria-selected="true" data-tab="0" data-no="01 / 05" data-title="신규 니케 · 무료 모집 · 쿠폰" data-sub="신년 픽업 일정과 무료 모집 보상 한눈에 보기 (이미지 탭→고화질)">
-        <span class="num">01</span><span class="lbl">픽업·쿠폰</span>
+    <nav class="tabs" role="tablist" aria-label="니케 업데이트 대시보드 탭" data-i18n-aria="navAria">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="0" data-no="01 / 05" data-title="신규 니케 · 무료 모집 · 쿠폰" data-sub="신년 픽업 일정과 무료 모집 보상 한눈에 보기 (이미지 탭→고화질)" data-title-en="New Nikke · Free Pulls · Codes" data-sub-en="New Year pickup schedule and free pull rewards at a glance (tap an image for HD)">
+        <span class="num">01</span><span class="lbl" data-i18n="tab0Lbl">픽업·쿠폰</span>
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="1" data-no="02 / 05" data-title="특별 모집 · 코스튬" data-sub="선택 확정 · STEP UP 모집과 신규·복각 코스튬">
-        <span class="num">02</span><span class="lbl">모집·코스튬</span>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="1" data-no="02 / 05" data-title="특별 모집 · 코스튬" data-sub="선택 확정 · STEP UP 모집과 신규·복각 코스튬" data-title-en="Special Recruit · Skins" data-sub-en="Selective Recruitment · STEP UP recruit and new / rerun skins">
+        <span class="num">02</span><span class="lbl" data-i18n="tab1Lbl">모집·코스튬</span>
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="2" data-no="03 / 05" data-title="레이드 러시 · 신규 콘텐츠" data-sub="스토리 · 애장품 · 시즌 2 및 콜라보 소식">
-        <span class="num">03</span><span class="lbl">레이드·정보</span>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="2" data-no="03 / 05" data-title="레이드 러시 · 신규 콘텐츠" data-sub="스토리 · 애장품 · 시즌 2 및 콜라보 소식" data-title-en="Raid Rush · New Content" data-sub-en="Story · Treasures · Season 2 & collab news">
+        <span class="num">03</span><span class="lbl" data-i18n="tab2Lbl">레이드·정보</span>
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="3" data-no="04 / 05" data-title="편의성 개선 · 오프라인 행사" data-sub="지휘관 생일 · 프로필 · 옥외광고 · 오케스트라 콘서트">
-        <span class="num">04</span><span class="lbl">편의성·행사</span>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="3" data-no="04 / 05" data-title="편의성 개선 · 오프라인 행사" data-sub="지휘관 생일 · 프로필 · 옥외광고 · 오케스트라 콘서트" data-title-en="QoL Updates · Offline Events" data-sub-en="Commander Birthday · Profile · Outdoor Ads · Orchestra Concert">
+        <span class="num">04</span><span class="lbl" data-i18n="tab3Lbl">편의성·행사</span>
       </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="4" data-no="05 / 05" data-title="유레 · 솔레 랭킹 &amp; 서버 분포" data-sub="Enikk · einkk.app · kakao.gg · wiki3.jp 공개 통계 (2026-12)">
-        <span class="num">05</span><span class="lbl">랭킹·분포</span>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="4" data-no="05 / 05" data-title="유레 · 솔레 랭킹 &amp; 서버 분포" data-sub="Enikk · einkk.app · kakao.gg · wiki3.jp 공개 통계 (2026-12)" data-title-en="Union Raid · Solo Raid Rankings &amp; Server Distribution" data-sub-en="Public stats from Enikk · einkk.app · kakao.gg · wiki3.jp (Dec 2026)">
+        <span class="num">05</span><span class="lbl" data-i18n="tab4Lbl">랭킹·분포</span>
       </button>
     </nav>
 
@@ -1360,79 +1405,79 @@
     <section class="panel-view active" id="tab-0" role="tabpanel">
       <div class="grid-2m">
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/pickup_dorothy.jpg" data-cap="도로시 : 갓데스 — SSR 필그림 · SMG 그레이트풀 오즈 · 수냉 · 2버스트 · 지원형">
-            <img src="assets/pickup_dorothy.jpg" alt="도로시 : 갓데스 픽업" />
-            <span class="badge-tl pink">신규 픽업</span>
+          <button class="art-btn" type="button" data-zoom="assets/pickup_dorothy.jpg" data-cap="도로시 : 갓데스 — SSR 필그림 · SMG 그레이트풀 오즈 · 수냉 · 2버스트 · 지원형" data-cap-en="Dorothy: Goddess — SSR Pilgrim · SMG Grateful Oz · Water · Burst 2 · Supporter">
+            <img src="assets/pickup_dorothy.jpg" alt="도로시 : 갓데스 픽업" data-i18n-alt="altPickupDorothy" />
+            <span class="badge-tl pink" data-i18n="badgeNewPickup">신규 픽업</span>
           </button>
           <div class="card-body">
-            <h2 class="card-title">도로시 : 갓데스</h2>
-            <p class="card-sub">필그림 · SMG · 수냉 · 2버 지원</p>
-            <button class="tiny-link-btn" type="button" data-zoom="assets/skill_dorothy.jpg" data-cap="도로시 : 갓데스 스킬 정보 (고화질)">스킬표 보기 →</button>
+            <h2 class="card-title" data-i18n="titleDorothy">도로시 : 갓데스</h2>
+            <p class="card-sub" data-i18n="subDorothy">필그림 · SMG · 수냉 · 2버 지원</p>
+            <button class="tiny-link-btn" type="button" data-zoom="assets/skill_dorothy.jpg" data-cap="도로시 : 갓데스 스킬 정보 (고화질)" data-cap-en="Dorothy: Goddess skill info (HD)" data-i18n="linkSkill">스킬표 보기 →</button>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/pickup_snowwhite.jpg" data-cap="스노우 화이트 : 헤비암즈 — 신년 스페셜 재등장">
-            <img src="assets/pickup_snowwhite.jpg" alt="스노우 화이트 : 헤비암즈 재픽업" />
-            <span class="badge-tl">재픽업</span>
+          <button class="art-btn" type="button" data-zoom="assets/pickup_snowwhite.jpg" data-cap="스노우 화이트 : 헤비암즈 — 신년 스페셜 재등장" data-cap-en="Snow White: Heavy Arms — New Year special rerun">
+            <img src="assets/pickup_snowwhite.jpg" alt="스노우 화이트 : 헤비암즈 재픽업" data-i18n-alt="altPickupSnowWhite" />
+            <span class="badge-tl" data-i18n="badgeRerun">재픽업</span>
           </button>
           <div class="card-body">
-            <h2 class="card-title">스노우 화이트 : 헤비암즈</h2>
-            <p class="card-sub">신년 스페셜 재등장 (3버 화력)</p>
-            <button class="tiny-link-btn" type="button" data-zoom="assets/free_pulls.jpg" data-cap="새해 버전 무료 모집 혜택 안내 (고화질)">혜택 전체 보기 →</button>
+            <h2 class="card-title" data-i18n="titleSnowWhite">스노우 화이트 : 헤비암즈</h2>
+            <p class="card-sub" data-i18n="subSnowWhite">신년 스페셜 재등장 (3버 화력)</p>
+            <button class="tiny-link-btn" type="button" data-zoom="assets/free_pulls.jpg" data-cap="새해 버전 무료 모집 혜택 안내 (고화질)" data-cap-en="New Year version free recruit rewards (HD)" data-i18n="linkAllRewards">혜택 전체 보기 →</button>
           </div>
         </article>
       </div>
 
       <div class="ribbon">
-        <span class="k">도로시 픽업 기간</span>
+        <span class="k" data-i18n="ribbonPickupPeriod">도로시 픽업 기간</span>
         <span class="v">1/1 00:00 ~ 1/22 04:59</span>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">무료 모집 체크</h2>
+        <h2 class="sec-title" data-i18n="secFreePulls">무료 모집 체크</h2>
         <span class="sec-meta ok" id="pullProgressText">수령 0 / 4</span>
       </div>
 
       <div class="card pulls-wrap">
         <div class="pulls-stat">
-          <span class="lbl">총 무료 모집</span>
-          <span class="big">115회+</span>
+          <span class="lbl" data-i18n="pullsTotalLbl">총 무료 모집</span>
+          <span class="big" data-i18n-auto="pulls">115회+</span>
           <span class="got" id="pullGotCount">0회+</span>
           <div class="p-track"><div class="p-fill" id="pullBar" style="width:0%;"></div></div>
         </div>
         <div class="pulls-grid" id="pullList">
           <button class="pull-btn" type="button" data-store="nikke_pull_mail" data-pulls="35">
-            <span class="p-top"><span class="p-num">35회+</span><span class="p-chk"></span></span>
-            <span class="p-dt">12/28~1/3 · 메일</span>
+            <span class="p-top"><span class="p-num" data-i18n-auto="pulls">35회+</span><span class="p-chk"></span></span>
+            <span class="p-dt" data-i18n="pull1dt">12/28~1/3 · 메일</span>
           </button>
           <button class="pull-btn" type="button" data-store="nikke_pull_event" data-pulls="55">
-            <span class="p-top"><span class="p-num">55회+</span><span class="p-chk"></span></span>
-            <span class="p-dt">12/31~ · 이벤트</span>
+            <span class="p-top"><span class="p-num" data-i18n-auto="pulls">55회+</span><span class="p-chk"></span></span>
+            <span class="p-dt" data-i18n="pull2dt">12/31~ · 이벤트</span>
           </button>
           <button class="pull-btn" type="button" data-store="nikke_pull_tba" data-pulls="25">
-            <span class="p-top"><span class="p-num">25회+</span><span class="p-chk"></span></span>
-            <span class="p-dt">추후 공지</span>
+            <span class="p-top"><span class="p-num" data-i18n-auto="pulls">25회+</span><span class="p-chk"></span></span>
+            <span class="p-dt" data-i18n="pull3dt">추후 공지</span>
           </button>
           <button class="pull-btn" type="button" data-store="nikke_pull_jan1" data-pulls="10">
-            <span class="p-top"><span class="p-num">10장</span><span class="p-chk"></span></span>
-            <span class="p-dt">1/1 · 고급티켓</span>
+            <span class="p-top"><span class="p-num" data-i18n-auto="pulls">10장</span><span class="p-chk"></span></span>
+            <span class="p-dt" data-i18n="pull4dt">1/1 · 고급티켓</span>
           </button>
         </div>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">신년 쿠폰 5종</h2>
+        <h2 class="sec-title" data-i18n="secCoupons">신년 쿠폰 5종</h2>
         <span class="sec-meta gold">~ 1/27 23:59</span>
       </div>
 
       <div class="card card-pad">
         <div class="coupon-toolbar">
-          <span class="coupon-count">사용 <strong id="couponUsedCount">0 / 5</strong> · 코드 길게 눌러 복사</span>
+          <span class="coupon-count"><span data-i18n="couponUsedLbl">사용</span> <strong id="couponUsedCount">0 / 5</strong> · <span id="couponCountHint" data-i18n="couponHint">코드 길게 눌러 복사</span></span>
           <button class="btn-mini" type="button" id="toggleAllUnused">모아보기</button>
         </div>
         <div class="coupon-list" id="couponList"></div>
-        <div class="coupon-all-box" id="couponAllBox" aria-label="미사용 쿠폰 전체 목록"></div>
+        <div class="coupon-all-box" id="couponAllBox" aria-label="미사용 쿠폰 전체 목록" data-i18n-aria="couponAllAria"></div>
       </div>
     </section>
 
@@ -1440,27 +1485,27 @@
     <section class="panel-view" id="tab-1" role="tabpanel">
       <div class="grid-2m">
         <div class="card">
-          <button class="art-btn" type="button" data-zoom="assets/special_select.jpg" data-cap="새해 특별 모집 — 선택 확정 9명 중 1명 (유료)">
-            <img src="assets/special_select.jpg" alt="선택 확정 특별 모집" />
-            <span class="badge-tl gold">선택 확정·유료</span>
+          <button class="art-btn" type="button" data-zoom="assets/special_select.jpg" data-cap="새해 특별 모집 — 선택 확정 9명 중 1명 (유료)" data-cap-en="New Year Special Recruit — pick 1 of 9 (paid)">
+            <img src="assets/special_select.jpg" alt="선택 확정 특별 모집" data-i18n-alt="altSpecialSelect" />
+            <span class="badge-tl gold" data-i18n="badgeSelectPaid">선택 확정·유료</span>
           </button>
           <div class="card-body">
-            <h3 class="card-title">9명 중 1명 선택</h3>
+            <h3 class="card-title" data-i18n="titleSelectOne">9명 중 1명 선택</h3>
             <div class="chip-grid" id="selectPool"></div>
           </div>
         </div>
 
         <div class="card">
-          <button class="art-btn" type="button" data-zoom="assets/special_stepup.jpg" data-cap="2027 새해 STEP UP 모집 — 총 6,600 쥬얼 (SSR 선택 상자)">
-            <img src="assets/special_stepup.jpg" alt="STEP UP 모집" />
+          <button class="art-btn" type="button" data-zoom="assets/special_stepup.jpg" data-cap="2027 새해 STEP UP 모집 — 총 6,600 쥬얼 (SSR 선택 상자)" data-cap-en="2027 New Year STEP UP Recruit — 6,600 Gems total (SSR Selector)">
+            <img src="assets/special_stepup.jpg" alt="STEP UP 모집" data-i18n-alt="altStepUp" />
             <span class="badge-tl">STEP UP</span>
           </button>
           <div class="card-body">
-            <h3 class="card-title">총 6,600 쥬얼</h3>
+            <h3 class="card-title" data-i18n="titleStepUp">총 6,600 쥬얼</h3>
             <div class="step-grid" id="stepGrid"></div>
             <div class="jewel-summary">
-              <span>진행 <strong id="jewelSpent">0</strong></span>
-              <span>남음 <strong id="jewelLeft">6,600</strong></span>
+              <span><span data-i18n="stepSpentLbl">진행</span> <strong id="jewelSpent">0</strong></span>
+              <span><span data-i18n="stepLeftLbl">남음</span> <strong id="jewelLeft">6,600</strong></span>
             </div>
           </div>
         </div>
@@ -1468,60 +1513,60 @@
 
       <div class="ribbon">
         <div>
-          <span class="k" style="color:var(--cyan);">일반 모집 BONUS RECRUIT 교환</span>
-          <div style="font-size:12.5px; font-weight:800; color:var(--text);">목단 · 마스트 : 로망틱 메이드 추가</div>
+          <span class="k" style="color:var(--cyan);" data-i18n="bonusK">일반 모집 BONUS RECRUIT 교환</span>
+          <div style="font-size:12.5px; font-weight:800; color:var(--text);" data-i18n="bonusNames">목단 · 마스트 : 로망틱 메이드 추가</div>
         </div>
-        <button class="btn-mini" type="button" data-zoom="assets/special_bonus.jpg" data-cap="일반 모집 BONUS RECRUIT 교환 (+4회 / 최대 14회)">+4회 / 14회</button>
+        <button class="btn-mini" type="button" data-zoom="assets/special_bonus.jpg" data-cap="일반 모집 BONUS RECRUIT 교환 (+4회 / 최대 14회)" data-cap-en="Standard Recruit BONUS RECRUIT exchange (+4 / up to 14)" data-i18n="bonusBtn">+4회 / 14회</button>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">신규 코스튬 3종</h2>
+        <h2 class="sec-title" data-i18n="secNewSkins">신규 코스튬 3종</h2>
         <span class="sec-meta" id="costumeWishMeta">찜 0</span>
       </div>
 
       <div class="grid-3m">
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/costume_dorothy.jpg" data-cap="도로시 : 갓데스 — 승리의 여신 (코스튬 픽)">
-            <img src="assets/costume_dorothy.jpg" alt="도로시 승리의 여신 코스튬" />
+          <button class="art-btn" type="button" data-zoom="assets/costume_dorothy.jpg" data-cap="도로시 : 갓데스 — 승리의 여신 (코스튬 픽)" data-cap-en="Dorothy: Goddess — Goddess of Victory (skin)">
+            <img src="assets/costume_dorothy.jpg" alt="도로시 승리의 여신 코스튬" data-i18n-alt="altSkinDorothy" />
           </button>
           <div class="card-body" style="padding:5px 6px 6px;">
-            <div style="font-size:9.5px; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">도로시 : 갓데스</div>
-            <div style="font-size:11.5px; font-weight:800; color:var(--cyan);">승리의 여신</div>
+            <div style="font-size:9.5px; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" data-i18n="skinDorothyName">도로시 : 갓데스</div>
+            <div style="font-size:11.5px; font-weight:800; color:var(--cyan);" data-i18n="skinDorothyCostume">승리의 여신</div>
             <button class="wish-btn" type="button" data-wish="nikke_wish_c_dorothy">♡ 찜</button>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/costume_drake.jpg" data-cap="드레이크 : 그레이트 빌런 — 데몬 로드">
-            <img src="assets/costume_drake.jpg" alt="드레이크 데몬 로드 코스튬" />
+          <button class="art-btn" type="button" data-zoom="assets/costume_drake.jpg" data-cap="드레이크 : 그레이트 빌런 — 데몬 로드" data-cap-en="Drake: Great Villain — Demon Lord">
+            <img src="assets/costume_drake.jpg" alt="드레이크 데몬 로드 코스튬" data-i18n-alt="altSkinDrake" />
           </button>
           <div class="card-body" style="padding:5px 6px 6px;">
-            <div style="font-size:9.5px; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">드레이크 : 빌런</div>
-            <div style="font-size:11.5px; font-weight:800; color:var(--cyan);">데몬 로드</div>
+            <div style="font-size:9.5px; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" data-i18n="skinDrakeName">드레이크 : 빌런</div>
+            <div style="font-size:11.5px; font-weight:800; color:var(--cyan);" data-i18n="skinDrakeCostume">데몬 로드</div>
             <button class="wish-btn" type="button" data-wish="nikke_wish_c_drake">♡ 찜</button>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/costume_baekhak.jpg" data-cap="백학 — 화이트 모먼트">
-            <img src="assets/costume_baekhak.jpg" alt="백학 화이트 모먼트 코스튬" />
+          <button class="art-btn" type="button" data-zoom="assets/costume_baekhak.jpg" data-cap="백학 — 화이트 모먼트" data-cap-en="Snow Crane — White Moment">
+            <img src="assets/costume_baekhak.jpg" alt="백학 화이트 모먼트 코스튬" data-i18n-alt="altSkinBaekhak" />
           </button>
           <div class="card-body" style="padding:5px 6px 6px;">
-            <div style="font-size:9.5px; color:var(--text-sub);">백학</div>
-            <div style="font-size:11.5px; font-weight:800; color:var(--cyan);">화이트 모먼트</div>
+            <div style="font-size:9.5px; color:var(--text-sub);" data-i18n="skinBaekhakName">백학</div>
+            <div style="font-size:11.5px; font-weight:800; color:var(--cyan);" data-i18n="skinBaekhakCostume">화이트 모먼트</div>
             <button class="wish-btn" type="button" data-wish="nikke_wish_c_baekhak">♡ 찜</button>
           </div>
         </article>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">재등장 코스튬 6종</h2>
-        <span class="sec-meta">탭해서 찜</span>
+        <h2 class="sec-title" data-i18n="secRerunSkins">재등장 코스튬 6종</h2>
+        <span class="sec-meta" data-i18n="rerunMeta">탭해서 찜</span>
       </div>
 
       <div class="card">
-        <button class="art-btn wide-rerun" type="button" data-zoom="assets/costume_rerun6.jpg" data-cap="새해 한정 코스튬 6종 재등장 (아인·츠바이·퀸시·엠마·헬름·도라)">
-          <img src="assets/costume_rerun6.jpg" alt="재등장 코스튬 6종" />
+        <button class="art-btn wide-rerun" type="button" data-zoom="assets/costume_rerun6.jpg" data-cap="새해 한정 코스튬 6종 재등장 (아인·츠바이·퀸시·엠마·헬름·도라)" data-cap-en="6 New Year limited skins return (Ein · Zwei · Quency · Emma · Helm · Dora)">
+          <img src="assets/costume_rerun6.jpg" alt="재등장 코스튬 6종" data-i18n-alt="altRerunSkins" />
         </button>
         <div class="card-pad">
           <div class="chip-grid" id="rerunCostumes" style="margin-top:0;"></div>
@@ -1533,84 +1578,84 @@
     <section class="panel-view" id="tab-2" role="tabpanel">
       <div class="grid-2m">
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/hero_fte.jpg" data-cap="12/31 신규 풀 보이스 스토리 — FAIRY TALE'S END">
-            <img src="assets/hero_fte.jpg" alt="FAIRY TALE'S END 키비주얼" />
-            <span class="badge-tl">12/31 스토리</span>
+          <button class="art-btn" type="button" data-zoom="assets/hero_fte.jpg" data-cap="12/31 신규 풀 보이스 스토리 — FAIRY TALE'S END" data-cap-en="12/31 new full-voice story — FAIRY TALE'S END">
+            <img src="assets/hero_fte.jpg" alt="FAIRY TALE'S END 키비주얼" data-i18n-alt="altFte" />
+            <span class="badge-tl" data-i18n="badgeFteStory">12/31 스토리</span>
           </button>
           <div class="card-body">
             <h3 class="card-title">FAIRY TALE'S END</h3>
-            <p class="card-sub">풀 보이스 · ~1/21 04:59</p>
+            <p class="card-sub" data-i18n="subFte">풀 보이스 · ~1/21 04:59</p>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/story_anim.jpg" data-cap="FAIRY TALE'S END 스페셜 애니메이션 공개 예정">
-            <img src="assets/story_anim.jpg" alt="스페셜 애니메이션" />
-            <span class="badge-tl pink">스페셜 애니</span>
+          <button class="art-btn" type="button" data-zoom="assets/story_anim.jpg" data-cap="FAIRY TALE'S END 스페셜 애니메이션 공개 예정" data-cap-en="FAIRY TALE'S END special animation coming soon">
+            <img src="assets/story_anim.jpg" alt="스페셜 애니메이션" data-i18n-alt="altStoryAnim" />
+            <span class="badge-tl pink" data-i18n="badgeStoryAnim">스페셜 애니</span>
           </button>
           <div class="card-body">
-            <h3 class="card-title">갓데스 귀환 애니</h3>
-            <p class="card-sub">방주 환영회 &amp; 시즌 2 힌트</p>
+            <h3 class="card-title" data-i18n="titleStoryAnim">갓데스 귀환 애니</h3>
+            <p class="card-sub" data-i18n="subStoryAnim">방주 환영회 &amp; 시즌 2 힌트</p>
           </div>
         </article>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">레이드 러시 · 애장품</h2>
+        <h2 class="sec-title" data-i18n="secRaidRush">레이드 러시 · 애장품</h2>
       </div>
 
       <div class="grid-2m">
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/raid_rush.jpg" data-cap="신규 콘텐츠 — 레이드 러시 (2026 솔로 레이드 보스 전원 등장)">
-            <img src="assets/raid_rush.jpg" alt="레이드 러시" />
+          <button class="art-btn" type="button" data-zoom="assets/raid_rush.jpg" data-cap="신규 콘텐츠 — 레이드 러시 (2026 솔로 레이드 보스 전원 등장)" data-cap-en="New content — Raid Rush (all 2026 Solo Raid bosses)">
+            <img src="assets/raid_rush.jpg" alt="레이드 러시" data-i18n-alt="altRaidRush" />
           </button>
           <div class="card-body">
-            <h3 class="card-title">레이드 러시</h3>
-            <p class="card-sub"><strong>개인</strong> 속성별 최고기록 합산<br/><strong>유니온</strong> 보스 1종 · 상위 15명</p>
+            <h3 class="card-title" data-i18n="titleRaidRush">레이드 러시</h3>
+            <p class="card-sub" data-i18n-html="raidRushSub"><strong>개인</strong> 속성별 최고기록 합산<br/><strong>유니온</strong> 보스 1종 · 상위 15명</p>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/treasure.jpg" data-cap="애장품 업데이트 (1월 말 출시 예정 — 티아·D·리타·율하)">
-            <img src="assets/treasure.jpg" alt="애장품 업데이트" />
-            <span class="badge-tl gold">1월 말</span>
+          <button class="art-btn" type="button" data-zoom="assets/treasure.jpg" data-cap="애장품 업데이트 (1월 말 출시 예정 — 티아·D·리타·율하)" data-cap-en="Treasure update (late January — Tia · D · Liter · Yulha)">
+            <img src="assets/treasure.jpg" alt="애장품 업데이트" data-i18n-alt="altTreasure" />
+            <span class="badge-tl gold" data-i18n="badgeTreasure">1월 말</span>
           </button>
           <div class="card-body">
-            <h3 class="card-title">애장품 업데이트</h3>
+            <h3 class="card-title" data-i18n="titleTreasure">애장품 업데이트</h3>
             <div class="chip-grid" id="treasurePool"></div>
           </div>
         </article>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">시즌 2 · 신규 콜라보 · GS25</h2>
+        <h2 class="sec-title" data-i18n="secSeason2">시즌 2 · 신규 콜라보 · GS25</h2>
       </div>
 
       <div class="grid-2m">
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/collab_teaser.jpg" data-cap="신규 콜라보 예고 — NIKKE × ?">
-            <img src="assets/collab_teaser.jpg" alt="신규 콜라보 티저" />
-            <span class="badge-tl pink">신규 콜라보</span>
+          <button class="art-btn" type="button" data-zoom="assets/collab_teaser.jpg" data-cap="신규 콜라보 예고 — NIKKE × ?" data-cap-en="New collab teaser — NIKKE × ?">
+            <img src="assets/collab_teaser.jpg" alt="신규 콜라보 티저" data-i18n-alt="altCollabTeaser" />
+            <span class="badge-tl pink" data-i18n="badgeCollab">신규 콜라보</span>
           </button>
           <div class="card-body">
             <h3 class="card-title">NIKKE × ?</h3>
-            <p class="card-sub">시즌 2 새 무대 · “첫사랑 친구 업그레이드”</p>
+            <p class="card-sub" data-i18n="subCollab">시즌 2 새 무대 · “첫사랑 친구 업그레이드”</p>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/collab_gs25.jpg" data-cap="니케 × GS25 2차 콜라보 — 2027년 봄 예고">
-            <img src="assets/collab_gs25.jpg" alt="GS25 2차 콜라보" />
-            <span class="badge-tl gold">2027 봄</span>
+          <button class="art-btn" type="button" data-zoom="assets/collab_gs25.jpg" data-cap="니케 × GS25 2차 콜라보 — 2027년 봄 예고" data-cap-en="NIKKE × GS25 2nd collab — spring 2027">
+            <img src="assets/collab_gs25.jpg" alt="GS25 2차 콜라보" data-i18n-alt="altGs25" />
+            <span class="badge-tl gold" data-i18n="badgeGs25">2027 봄</span>
           </button>
           <div class="card-body">
-            <h3 class="card-title">GS25 2차 콜라보</h3>
+            <h3 class="card-title" data-i18n="titleGs25">GS25 2차 콜라보</h3>
             <p class="card-sub">COMING SOON</p>
           </div>
         </article>
       </div>
 
-      <div class="note-strip">
+      <div class="note-strip" data-i18n-html="noteBlablalink">
         <strong style="color:var(--cyan);">Blablalink 새해 이벤트</strong> · 「갓데스의 메시지」 이스터에그 — 한정 장식 · 쥬얼 · LiPass 코인 등
       </div>
     </section>
@@ -1618,88 +1663,88 @@
     <!-- TAB 04: 편의성 개선 · 오프라인 행사 -->
     <section class="panel-view" id="tab-3" role="tabpanel">
       <div class="sec-head">
-        <h2 class="sec-title">인게임 시스템 개선</h2>
+        <h2 class="sec-title" data-i18n="secSystem">인게임 시스템 개선</h2>
       </div>
 
       <div class="grid-2m">
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/sys_birthday.jpg" data-cap="지휘관 생일 축하 시스템 (1/1 05:00 이후 시작)">
-            <img src="assets/sys_birthday.jpg" alt="지휘관 생일 축하 시스템" />
+          <button class="art-btn" type="button" data-zoom="assets/sys_birthday.jpg" data-cap="지휘관 생일 축하 시스템 (1/1 05:00 이후 시작)" data-cap-en="Commander birthday system (starts after 1/1 05:00)">
+            <img src="assets/sys_birthday.jpg" alt="지휘관 생일 축하 시스템" data-i18n-alt="altBirthday" />
             <span class="badge-tl gold">1/1 05:00~</span>
           </button>
           <div class="card-body">
-            <h3 class="card-title">지휘관 생일 시스템</h3>
-            <p class="card-sub">사전 등록 → 전용 스토리·선물</p>
+            <h3 class="card-title" data-i18n="titleBirthday">지휘관 생일 시스템</h3>
+            <p class="card-sub" data-i18n="subBirthday">사전 등록 → 전용 스토리·선물</p>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/sys_profile.jpg" data-cap="프로필 카드 꾸미기 기능 개선">
-            <img src="assets/sys_profile.jpg" alt="프로필 카드 기능 개선" />
+          <button class="art-btn" type="button" data-zoom="assets/sys_profile.jpg" data-cap="프로필 카드 꾸미기 기능 개선" data-cap-en="Profile card customization improved">
+            <img src="assets/sys_profile.jpg" alt="프로필 카드 기능 개선" data-i18n-alt="altProfile" />
           </button>
           <div class="card-body">
-            <h3 class="card-title">프로필 카드 개선</h3>
-            <p class="card-sub">스티커 10→20개 · 5개 저장·공유</p>
+            <h3 class="card-title" data-i18n="titleProfile">프로필 카드 개선</h3>
+            <p class="card-sub" data-i18n="subProfile">스티커 10→20개 · 5개 저장·공유</p>
           </div>
         </article>
       </div>
 
       <div class="grid-2m" style="margin-top:7px;">
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/sys_tracing.jpg" data-cap="TRACING THE STARS — 신규 스킨 / 유료 앨범 10곡(1곡 무료) / 캐릭터 4명">
-            <img src="assets/sys_tracing.jpg" alt="TRACING THE STARS" />
+          <button class="art-btn" type="button" data-zoom="assets/sys_tracing.jpg" data-cap="TRACING THE STARS — 신규 스킨 / 유료 앨범 10곡(1곡 무료) / 캐릭터 4명" data-cap-en="TRACING THE STARS — new skin / 10-song paid album (1 free) / 4 characters">
+            <img src="assets/sys_tracing.jpg" alt="TRACING THE STARS" data-i18n-alt="altTracing" />
           </button>
           <div class="card-body">
             <h3 class="card-title">TRACING THE STARS</h3>
-            <p class="card-sub">스킨 · 앨범 10곡(1무료) · 4명</p>
+            <p class="card-sub" data-i18n="subTracing">스킨 · 앨범 10곡(1무료) · 4명</p>
           </div>
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/offline_ad.jpg" data-cap="도로시 : 갓데스 스테인드글라스 옥외광고 (강남대로 · 홍대 인근)">
-            <img src="assets/offline_ad.jpg" alt="도로시 스테인드글라스 옥외광고" />
+          <button class="art-btn" type="button" data-zoom="assets/offline_ad.jpg" data-cap="도로시 : 갓데스 스테인드글라스 옥외광고 (강남대로 · 홍대 인근)" data-cap-en="Dorothy: Goddess stained-glass outdoor ad (Gangnam-daero · near Hongdae)">
+            <img src="assets/offline_ad.jpg" alt="도로시 스테인드글라스 옥외광고" data-i18n-alt="altOfflineAd" />
             <span class="badge-tl gold">12/28~1/10*</span>
           </button>
           <div class="card-body">
-            <h3 class="card-title">강남·홍대 옥외광고</h3>
-            <p class="card-sub">12/28~1/3 네이버 거리뷰</p>
+            <h3 class="card-title" data-i18n="titleOfflineAd">강남·홍대 옥외광고</h3>
+            <p class="card-sub" data-i18n="subOfflineAd">12/28~1/3 네이버 거리뷰</p>
             <button class="wish-btn" type="button" data-wish="nikke_wish_offline_ad">☆ 보러가기 체크</button>
           </div>
         </article>
       </div>
 
-      <div class="note-strip">
+      <div class="note-strip" data-i18n-html="noteEmblem">
         <strong style="color:var(--cyan);">유니온 엠블럼</strong> · 프로필 · 협동작전 · 방주 랭킹 · 레이드 러시 · 챔피언 아레나 표시
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">오케스트라 콘서트 · 특전</h2>
+        <h2 class="sec-title" data-i18n="secConcert">오케스트라 콘서트 · 특전</h2>
         <span class="sec-meta">ECHOES OF ETERNITY</span>
       </div>
 
       <div class="grid-2m">
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/concert_info.jpg" data-cap="NIKKE 오케스트라 콘서트 일정 안내">
-            <img src="assets/concert_info.jpg" alt="오케스트라 콘서트 안내" />
+          <button class="art-btn" type="button" data-zoom="assets/concert_info.jpg" data-cap="NIKKE 오케스트라 콘서트 일정 안내" data-cap-en="NIKKE Orchestra Concert schedule">
+            <img src="assets/concert_info.jpg" alt="오케스트라 콘서트 안내" data-i18n-alt="altConcertInfo" />
           </button>
         </article>
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/concert_goods.jpg" data-cap="관람객 특전 — 코스터 · 티켓 스타일 카드 · 쇼핑백 · 보상 코드">
-            <img src="assets/concert_goods.jpg" alt="오케스트라 콘서트 특전" />
+          <button class="art-btn" type="button" data-zoom="assets/concert_goods.jpg" data-cap="관람객 특전 — 코스터 · 티켓 스타일 카드 · 쇼핑백 · 보상 코드" data-cap-en="Attendee perks — coaster · ticket-style card · tote bag · reward code">
+            <img src="assets/concert_goods.jpg" alt="오케스트라 콘서트 특전" data-i18n-alt="altConcertGoods" />
           </button>
         </article>
       </div>
 
       <div class="concert-row">
         <div>
-          <div class="place">한국 · 고양아람누리 아람극장</div>
+          <div class="place" data-i18n="concKrPlace">한국 · 고양아람누리 아람극장</div>
           <div class="time">3/20 19:00 · 3/21 14:00 / 18:00</div>
         </div>
         <button class="mini-toggle" type="button" data-toggle="nikke_wish_conc_kr">☆ 관심</button>
       </div>
       <div class="concert-row">
         <div>
-          <div class="place">일본 · 파시피코 요코하마 국립대홀</div>
+          <div class="place" data-i18n="concJpPlace">일본 · 파시피코 요코하마 국립대홀</div>
           <div class="time">1/9 14:00 / 18:30</div>
         </div>
         <button class="mini-toggle" type="button" data-toggle="nikke_wish_conc_jp">☆ 관심</button>
@@ -1710,87 +1755,87 @@
     <section class="panel-view" id="tab-4" role="tabpanel">
       <div class="kpi-3">
         <div class="kpi-box">
-          <div class="k-lbl">추적 유니온</div>
-          <div class="k-val">986개</div>
-          <div class="k-sub">Enikk 평균 싱크 806</div>
+          <div class="k-lbl" data-i18n="kpi1Lbl">추적 유니온</div>
+          <div class="k-val" data-i18n-auto="count">986개</div>
+          <div class="k-sub" data-i18n="kpi1Sub">Enikk 평균 싱크 806</div>
         </div>
         <div class="kpi-box">
-          <div class="k-lbl">S44 3% 컷 (KR)</div>
-          <div class="k-val pink">342.3억</div>
-          <div class="k-sub">10% 컷 252.4억</div>
+          <div class="k-lbl" data-i18n="kpi2Lbl">S44 3% 컷 (KR)</div>
+          <div class="k-val pink" data-eok>342.3억</div>
+          <div class="k-sub"><span data-i18n="kpi2SubLbl">10% 컷</span> <span data-eok>252.4억</span></div>
         </div>
         <div class="kpi-box">
-          <div class="k-lbl">S44 1위 딜</div>
-          <div class="k-val gold">666.3억</div>
-          <div class="k-sub">노스텔지어 · 풍압</div>
+          <div class="k-lbl" data-i18n="kpi3Lbl">S44 1위 딜</div>
+          <div class="k-val gold" data-eok>666.3억</div>
+          <div class="k-sub" data-i18n="kpi3Sub">노스텔지어 · 풍압</div>
         </div>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">서버별 3% · 10% 커트라인 (S44 노스텔지어)</h2>
-        <span class="sec-meta">단위: 억</span>
+        <h2 class="sec-title" data-i18n="secCut">서버별 3% · 10% 커트라인 (S44 노스텔지어)</h2>
+        <span class="sec-meta" data-i18n="unitEok">단위: 억</span>
       </div>
 
       <div class="card card-pad" style="padding:7px 8px;">
         <div class="cut-head">
-          <span>서버</span>
-          <span>3% 상대 비교</span>
-          <span style="text-align:right;">상위 3%</span>
-          <span style="text-align:right;">상위 10%</span>
+          <span data-i18n="cutH1">서버</span>
+          <span data-i18n="cutH2">3% 상대 비교</span>
+          <span style="text-align:right;" data-i18n="cutH3">상위 3%</span>
+          <span style="text-align:right;" data-i18n="cutH4">상위 10%</span>
         </div>
         <div class="cut-row">
-          <span class="cut-srv">KR 한국</span>
+          <span class="cut-srv" data-i18n="srvKR">KR 한국</span>
           <div class="cut-bar-wrap"><div class="cut-bar seg-kr" style="width:100%;"></div></div>
-          <span class="cut-num c3">342.3</span>
-          <span class="cut-num c10">252.4</span>
+          <span class="cut-num c3" data-eok>342.3</span>
+          <span class="cut-num c10" data-eok>252.4</span>
         </div>
         <div class="cut-row">
-          <span class="cut-srv">JP 일본</span>
+          <span class="cut-srv" data-i18n="srvJP">JP 일본</span>
           <div class="cut-bar-wrap"><div class="cut-bar seg-jp" style="width:89.3%;"></div></div>
-          <span class="cut-num c3">305.6</span>
-          <span class="cut-num c10">약 200</span>
+          <span class="cut-num c3" data-eok>305.6</span>
+          <span class="cut-num c10" data-eok>약 200</span>
         </div>
         <div class="cut-row">
           <span class="cut-srv">TW-HK</span>
           <div class="cut-bar-wrap"><div class="cut-bar seg-tw" style="width:87.0%;"></div></div>
-          <span class="cut-num c3">297.8</span>
-          <span class="cut-num na">미집계</span>
+          <span class="cut-num c3" data-eok>297.8</span>
+          <span class="cut-num na" data-eok>미집계</span>
         </div>
         <div class="cut-row">
-          <span class="cut-srv">NA 북미</span>
+          <span class="cut-srv" data-i18n="srvNA">NA 북미</span>
           <div class="cut-bar-wrap"><div class="cut-bar seg-na" style="width:81.1%;"></div></div>
-          <span class="cut-num c3">277.5</span>
-          <span class="cut-num na">미집계</span>
+          <span class="cut-num c3" data-eok>277.5</span>
+          <span class="cut-num na" data-eok>미집계</span>
         </div>
         <div class="cut-row">
-          <span class="cut-srv">SEA 동남아</span>
+          <span class="cut-srv" data-i18n="srvSEA">SEA 동남아</span>
           <div class="cut-bar-wrap"><div class="cut-bar seg-jp" style="width:79.9%;"></div></div>
-          <span class="cut-num c3">273.4</span>
-          <span class="cut-num na">미집계</span>
+          <span class="cut-num c3" data-eok>273.4</span>
+          <span class="cut-num na" data-eok>미집계</span>
         </div>
         <div class="cut-row">
           <span class="cut-srv">Global</span>
           <div class="cut-bar-wrap"><div class="cut-bar seg-gl" style="width:78.0%;"></div></div>
-          <span class="cut-num c3">267.0</span>
-          <span class="cut-num na">미집계</span>
+          <span class="cut-num c3" data-eok>267.0</span>
+          <span class="cut-num na" data-eok>미집계</span>
         </div>
 
         <div class="s43-grid">
           <div class="s43-box">
-            <div class="s-h">참고 · S43 승리의 여신 (KR)</div>
-            <div class="s-v">3% <strong>419.6억</strong> · 10% <strong class="c10">296.1억</strong></div>
+            <div class="s-h" data-i18n="s43Kr">참고 · S43 승리의 여신 (KR)</div>
+            <div class="s-v">3% <strong data-eok>419.6억</strong> · 10% <strong class="c10" data-eok>296.1억</strong></div>
           </div>
           <div class="s43-box">
-            <div class="s-h">참고 · S43 승리의 여신 (JP)</div>
-            <div class="s-v">3% <strong>233.5억</strong> · 10% <strong class="c10">약 119억</strong></div>
+            <div class="s-h" data-i18n="s43Jp">참고 · S43 승리의 여신 (JP)</div>
+            <div class="s-v">3% <strong data-eok>233.5억</strong> · 10% <strong class="c10" data-eok>약 119억</strong></div>
           </div>
         </div>
-        <div class="src-note">※ S44 3% 전 서버: einkk.app 결산 보고(KR·SEA 추정). S44 10%: KR kakao.gg(252.38억) · JP wiki3.jp(약 200억). TW-HK·NA·SEA·Global 10%는 공개 집계 미확인으로 추정치를 넣지 않았습니다. S43: 아카라이브 · wiki3.jp.</div>
+        <div class="src-note" data-i18n="srcCutNote">※ S44 3% 전 서버: einkk.app 결산 보고(KR·SEA 추정). S44 10%: KR kakao.gg(252.38억) · JP wiki3.jp(약 200억). TW-HK·NA·SEA·Global 10%는 공개 집계 미확인으로 추정치를 넣지 않았습니다. S43: 아카라이브 · wiki3.jp.</div>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">유니온 레이드 월드 TOP 25 서버 분포</h2>
-        <span class="sec-meta">Enikk 집계</span>
+        <h2 class="sec-title" data-i18n="secDist">유니온 레이드 월드 TOP 25 서버 분포</h2>
+        <span class="sec-meta" data-i18n="distMeta">Enikk 집계</span>
       </div>
 
       <div class="card card-pad">
@@ -1802,47 +1847,50 @@
         </div>
         <div class="dist-list">
           <div class="dist-row">
-            <span>JP 일본</span>
+            <span data-i18n="srvJP">JP 일본</span>
             <div class="dist-track"><div class="dist-fill seg-jp" style="width:56%;"></div></div>
-            <span class="dist-val">14곳 (56%)</span>
+            <span class="dist-val" data-i18n-auto="count">14곳 (56%)</span>
           </div>
           <div class="dist-row">
-            <span>KR 한국</span>
+            <span data-i18n="srvKR">KR 한국</span>
             <div class="dist-track"><div class="dist-fill seg-kr" style="width:28%;"></div></div>
-            <span class="dist-val">7곳 (28%)</span>
+            <span class="dist-val" data-i18n-auto="count">7곳 (28%)</span>
           </div>
           <div class="dist-row">
-            <span>NA 북미</span>
+            <span data-i18n="srvNA">NA 북미</span>
             <div class="dist-track"><div class="dist-fill seg-na" style="width:12%;"></div></div>
-            <span class="dist-val">3곳 (12%)</span>
+            <span class="dist-val" data-i18n-auto="count">3곳 (12%)</span>
           </div>
           <div class="dist-row">
             <span>TW-HK</span>
             <div class="dist-track"><div class="dist-fill seg-tw" style="width:4%;"></div></div>
-            <span class="dist-val">1곳 (4%)</span>
+            <span class="dist-val" data-i18n-auto="count">1곳 (4%)</span>
           </div>
         </div>
-        <div class="src-note">※ 출처: Enikk Union Directory 상위 25개 유니온 기준 실측.</div>
+        <div class="src-note" data-i18n="srcDist25">※ 출처: Enikk Union Directory 상위 25개 유니온 기준 실측.</div>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">유니온 레이드 월드 TOP 10</h2>
-        <span class="sec-meta">서버별 필터</span>
+        <h2 class="sec-title" data-i18n="secTop10">유니온 레이드 월드 TOP 10</h2>
+        <span class="sec-meta" data-i18n="top10Meta">서버별 필터</span>
       </div>
 
       <div class="card card-pad">
         <div class="filter-pills" id="urFilter">
-          <button class="f-pill active" type="button" data-srv="ALL">전체</button>
+          <button class="f-pill active" type="button" data-srv="ALL" data-i18n="filterAll">전체</button>
           <button class="f-pill" type="button" data-srv="JP">JP</button>
           <button class="f-pill" type="button" data-srv="KR">KR</button>
           <button class="f-pill" type="button" data-srv="NA">NA</button>
+        </div>
+        <div class="ur-head">
+          <span data-i18n="urhRank">순위</span><span data-i18n="urhUnion">유니온 · 싱크 · 인원</span><span data-i18n="urhServer">서버</span><span data-i18n="urhDamage">딜</span>
         </div>
         <div class="ur-table" id="urTable"></div>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">서버별 추정 유저 분포 · 경쟁도</h2>
-        <span class="sec-meta">한·일·글 비교</span>
+        <h2 class="sec-title" data-i18n="secPop">서버별 추정 유저 분포 · 경쟁도</h2>
+        <span class="sec-meta" data-i18n="popMeta">한·일·글 비교</span>
       </div>
 
       <div class="card card-pad">
@@ -1853,138 +1901,420 @@
         </div>
         <div class="dist-list">
           <div class="dist-row">
-            <span>JP 일본</span>
+            <span data-i18n="srvJP">JP 일본</span>
             <div class="dist-track"><div class="dist-fill seg-jp" style="width:100%;"></div></div>
-            <span class="dist-val">약 440k</span>
+            <span class="dist-val" data-i18n-auto="count">약 440k</span>
           </div>
           <div class="dist-row">
             <span>Global</span>
             <div class="dist-track"><div class="dist-fill seg-gl" style="width:40.9%;"></div></div>
-            <span class="dist-val">약 180k</span>
+            <span class="dist-val" data-i18n-auto="count">약 180k</span>
           </div>
           <div class="dist-row">
-            <span>KR 한국</span>
+            <span data-i18n="srvKR">KR 한국</span>
             <div class="dist-track"><div class="dist-fill seg-kr" style="width:35%;"></div></div>
-            <span class="dist-val">약 154k</span>
+            <span class="dist-val" data-i18n-auto="count">약 154k</span>
           </div>
         </div>
-        <div class="note-strip" style="margin-top:8px;">
+        <div class="note-strip" style="margin-top:8px;" data-i18n-html="noteComp">
           <strong>경쟁 체감 요약</strong> · 한섭은 <strong>in3%·in10% 컷</strong> 최상위 난이도 / 일섭은 <strong>in50 최상위권</strong> 경쟁 최강 / 글섭은 <strong>3%·10% 컷</strong> 비교적 여유
         </div>
-        <div class="src-note">※ 공식 API 미제공. 아카라이브 커뮤니티 집계(퀸 솔로 레이드 기준 추정치)이며 SEA·NA·TW-HK 세부 인원은 미포함입니다.</div>
+        <div class="src-note" data-i18n="srcPopNote">※ 공식 API 미제공. 아카라이브 커뮤니티 집계(퀸 솔로 레이드 기준 추정치)이며 SEA·NA·TW-HK 세부 인원은 미포함입니다.</div>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">솔로 레이드 최근 6시즌 1위 최고 딜</h2>
-        <span class="sec-meta">단위: 억 (Enikk)</span>
+        <h2 class="sec-title" data-i18n="secSR">솔로 레이드 최근 6시즌 1위 최고 딜</h2>
+        <span class="sec-meta" data-i18n="srMeta">단위: 억 (Enikk)</span>
       </div>
 
       <div class="card card-pad">
         <div class="sr-bars" id="srBars"></div>
-        <div class="src-note">※ S39 철갑 · S40 작열 · S41 수냉 · S42 전격 · S43 작열 · S44 풍압 (2026-12-18 기준).</div>
+        <div class="src-note" data-i18n="srcSrNote">※ S39 철갑 · S40 작열 · S41 수냉 · S42 전격 · S43 작열 · S44 풍압 (2026-12-18 기준).</div>
       </div>
 
       <div class="sec-head">
-        <h2 class="sec-title">실시간 랭킹 · 컷 예측 원본 보기</h2>
+        <h2 class="sec-title" data-i18n="secLive">실시간 랭킹 · 컷 예측 원본 보기</h2>
       </div>
       <div class="links-grid">
         <a class="guide-link" href="https://enikk.app/unions">
-          <div class="g-top"><span class="g-name">Enikk 유니온 랭킹 ↗</span><span class="g-badge gold">실측</span></div>
-          <span class="g-desc">전 서버 986개 유니온 · 싱크</span>
+          <div class="g-top"><span class="g-name" data-i18n="live1Name">Enikk 유니온 랭킹 ↗</span><span class="g-badge gold" data-i18n="live1Badge">실측</span></div>
+          <span class="g-desc" data-i18n="live1Desc">전 서버 986개 유니온 · 싱크</span>
         </a>
         <a class="guide-link" href="https://enikk.app/soloraid">
-          <div class="g-top"><span class="g-name">Enikk 솔로 레이드 ↗</span><span class="g-badge ok">덱</span></div>
-          <span class="g-desc">시즌별 1위 대미지 · 조합</span>
+          <div class="g-top"><span class="g-name" data-i18n="live2Name">Enikk 솔로 레이드 ↗</span><span class="g-badge ok" data-i18n="live2Badge">덱</span></div>
+          <span class="g-desc" data-i18n="live2Desc">시즌별 1위 대미지 · 조합</span>
         </a>
         <a class="guide-link" href="https://enikk.app/soloraid/ranker">
-          <div class="g-top"><span class="g-name">Enikk Elo 랭커 ↗</span><span class="g-badge pink">랭커</span></div>
-          <span class="g-desc">1,991명 시즌 누적 Elo</span>
+          <div class="g-top"><span class="g-name" data-i18n="live3Name">Enikk Elo 랭커 ↗</span><span class="g-badge pink" data-i18n="live3Badge">랭커</span></div>
+          <span class="g-desc" data-i18n="live3Desc">1,991명 시즌 누적 Elo</span>
         </a>
         <a class="guide-link" href="https://www.kakao.gg/games/nikke">
-          <div class="g-top"><span class="g-name">kakao.gg 컷 집계 ↗</span><span class="g-badge">KR</span></div>
-          <span class="g-desc">한국 솔레 3%·10% 컷 복기</span>
+          <div class="g-top"><span class="g-name" data-i18n="live4Name">kakao.gg 컷 집계 ↗</span><span class="g-badge">KR</span></div>
+          <span class="g-desc" data-i18n="live4Desc">한국 솔레 3%·10% 컷 복기</span>
         </a>
         <a class="guide-link" href="https://einkk.app/">
-          <div class="g-top"><span class="g-name">einkk.app 컷 예측 ↗</span><span class="g-badge gold">전서버</span></div>
-          <span class="g-desc">시즌별 3%·10% 실시간 예측</span>
+          <div class="g-top"><span class="g-name" data-i18n="live5Name">einkk.app 컷 예측 ↗</span><span class="g-badge gold" data-i18n="live5Badge">전서버</span></div>
+          <span class="g-desc" data-i18n="live5Desc">시즌별 3%·10% 실시간 예측</span>
         </a>
       </div>
     </section>
 
-    <section class="links-panel" aria-label="공식 및 공략 사이트 바로가기">
+    <section class="links-panel" aria-label="공식 및 공략 사이트 바로가기" data-i18n-aria="linksAria">
       <div class="sec-head">
-        <h2 class="sec-title">공식 · 공략 사이트 바로가기</h2>
-        <span class="sec-meta">탭하면 외부 이동</span>
+        <h2 class="sec-title" data-i18n="linksTitle">공식 · 공략 사이트 바로가기</h2>
+        <span class="sec-meta" data-i18n="linksMeta">탭하면 외부 이동</span>
       </div>
 
-      <div class="links-sublabel">공식 · 쿠폰 입력</div>
+      <div class="links-sublabel" data-i18n="subOfficial">공식 · 쿠폰 입력</div>
       <div class="links-grid">
         <a class="guide-link" href="https://www.blablalink.com/">
-          <div class="g-top"><span class="g-name">Blablalink ↗</span><span class="g-badge ok">쿠폰</span></div>
-          <span class="g-desc">CDK 웹 입력 · 시프티패드</span>
+          <div class="g-top"><span class="g-name">Blablalink ↗</span><span class="g-badge ok" data-i18n="off1Badge">쿠폰</span></div>
+          <span class="g-desc" data-i18n="off1Desc">CDK 웹 입력 · 시프티패드</span>
         </a>
         <a class="guide-link" href="https://game.naver.com/lounge/nikke/home">
-          <div class="g-top"><span class="g-name">네이버 라운지 ↗</span><span class="g-badge">공식</span></div>
-          <span class="g-desc">국내 공지 · 이벤트</span>
+          <div class="g-top"><span class="g-name" data-i18n="off2Name">네이버 라운지 ↗</span><span class="g-badge" data-i18n="off2Badge">공식</span></div>
+          <span class="g-desc" data-i18n="off2Desc">국내 공지 · 이벤트</span>
         </a>
         <a class="guide-link" href="https://nikke-kr.com/">
-          <div class="g-top"><span class="g-name">공식 홈페이지 ↗</span><span class="g-badge">공식</span></div>
-          <span class="g-desc">업데이트 · 점검 공지</span>
+          <div class="g-top"><span class="g-name" data-i18n="off3Name">공식 홈페이지 ↗</span><span class="g-badge" data-i18n="off3Badge">공식</span></div>
+          <span class="g-desc" data-i18n="off3Desc">업데이트 · 점검 공지</span>
         </a>
         <a class="guide-link" href="https://x.com/NIKKE_kr">
-          <div class="g-top"><span class="g-name">공식 X (@NIKKE_kr) ↗</span><span class="g-badge gold">속보</span></div>
-          <span class="g-desc">신규 코드 · 방송 최속</span>
+          <div class="g-top"><span class="g-name" data-i18n="off4Name">공식 X (@NIKKE_kr) ↗</span><span class="g-badge gold" data-i18n="off4Badge">속보</span></div>
+          <span class="g-desc" data-i18n="off4Desc">신규 코드 · 방송 최속</span>
+        </a>
+        <a class="guide-link guide-en-only" href="https://x.com/NIKKE_en">
+          <div class="g-top"><span class="g-name">NIKKE Global X (@NIKKE_en) ↗</span><span class="g-badge gold">Global</span></div>
+          <span class="g-desc">EN codes · notices · #NIKKE_EN</span>
         </a>
       </div>
 
-      <div class="links-sublabel">공략 · 티어표 · 커뮤니티</div>
+      <div class="links-sublabel" data-i18n="subGuides">공략 · 티어표 · 커뮤니티</div>
       <div class="links-grid">
         <a class="guide-link" href="https://nikke.inven.co.kr/">
-          <div class="g-top"><span class="g-name">니케 인벤 ↗</span><span class="g-badge">공략</span></div>
-          <span class="g-desc">뉴스 · 스킬 · 정보 모음</span>
+          <div class="g-top"><span class="g-name" data-i18n="gd1Name">니케 인벤 ↗</span><span class="g-badge" data-i18n="gd1Badge">공략</span></div>
+          <span class="g-desc" data-i18n="gd1Desc">뉴스 · 스킬 · 정보 모음</span>
         </a>
         <a class="guide-link" href="https://arca.live/b/nikketgv">
-          <div class="g-top"><span class="g-name">아카라이브 채널 ↗</span><span class="g-badge">공략</span></div>
-          <span class="g-desc">통합 공략 · 유실물 · 픽업</span>
+          <div class="g-top"><span class="g-name" data-i18n="gd2Name">아카라이브 채널 ↗</span><span class="g-badge" data-i18n="gd2Badge">공략</span></div>
+          <span class="g-desc" data-i18n="gd2Desc">통합 공략 · 유실물 · 픽업</span>
         </a>
         <a class="guide-link" href="https://gall.dcinside.com/mgallery/board/lists/?id=gov">
-          <div class="g-top"><span class="g-name">니케 마이너 갤러리 ↗</span><span class="g-badge">정보</span></div>
-          <span class="g-desc">최신 공략 · 툴 모음</span>
+          <div class="g-top"><span class="g-name" data-i18n="gd3Name">니케 마이너 갤러리 ↗</span><span class="g-badge" data-i18n="gd3Badge">정보</span></div>
+          <span class="g-desc" data-i18n="gd3Desc">최신 공략 · 툴 모음</span>
         </a>
         <a class="guide-link" href="https://www.prydwen.gg/nikke/tier-list">
-          <div class="g-top"><span class="g-name">Prydwen 티어표 ↗</span><span class="g-badge pink">티어</span></div>
-          <span class="g-desc">스토리 티어 · 캐릭터 분석</span>
+          <div class="g-top"><span class="g-name" data-i18n="gd4Name">Prydwen 티어표 ↗</span><span class="g-badge pink" data-i18n="gd4Badge">티어</span></div>
+          <span class="g-desc" data-i18n="gd4Desc">스토리 티어 · 캐릭터 분석</span>
         </a>
         <a class="guide-link" href="https://nikke.gg/tier-list/">
-          <div class="g-top"><span class="g-name">NIKKE.gg 티어표 ↗</span><span class="g-badge pink">티어</span></div>
-          <span class="g-desc">보스 · 캠페인 · PvP 평가</span>
+          <div class="g-top"><span class="g-name" data-i18n="gd5Name">NIKKE.gg 티어표 ↗</span><span class="g-badge pink" data-i18n="gd5Badge">티어</span></div>
+          <span class="g-desc" data-i18n="gd5Desc">보스 · 캠페인 · PvP 평가</span>
         </a>
         <a class="guide-link" href="https://www.prydwen.gg/nikke/codes">
-          <div class="g-top"><span class="g-name">Prydwen 쿠폰 목록 ↗</span><span class="g-badge ok">쿠폰</span></div>
-          <span class="g-desc">만료일 · 보상 실시간 확인</span>
+          <div class="g-top"><span class="g-name" data-i18n="gd6Name">Prydwen 쿠폰 목록 ↗</span><span class="g-badge ok" data-i18n="gd6Badge">쿠폰</span></div>
+          <span class="g-desc" data-i18n="gd6Desc">만료일 · 보상 실시간 확인</span>
         </a>
       </div>
     </section>
 
     <footer class="footer">
-      <a class="prompt-cta" href="https://www.blablalink.com/">↗ Blablalink 쿠폰 입력 열기</a>
+      <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
-        <span>버전 v1.1.0 · 2026-12-28 기준</span>
-        <span>제작: 김호마 · 이미지 출처: 인벤 · 참고: 버밍</span>
+        <span data-i18n="footerApkVer">버전 v1.1.0 · 2026-12-28 기준</span>
+        <span data-i18n="footerApkCredit">제작: 김호마 · 이미지 출처: 인벤 · 참고: 버밍</span>
       </div>
     </footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 고화질 보기">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 고화질 보기" data-i18n-aria="lightboxAria">
     <img id="lightboxImg" src="" alt="" />
     <div class="lightbox-cap" id="lightboxCap"></div>
-    <button class="lightbox-close" type="button" id="lightboxClose">닫기</button>
+    <button class="lightbox-close" type="button" id="lightboxClose" data-i18n="lightboxClose">닫기</button>
   </div>
 
   <script>
     (function () {
+      // ---------------- KR / EN language ----------------
+      const LANG_KEY = "nikke_lang";
+      function readLang() {
+        try {
+          const saved = localStorage.getItem(LANG_KEY);
+          if (saved === "en" || saved === "ko") return saved;
+        } catch (_) {}
+        try {
+          if (String(navigator.language || "").toLowerCase().indexOf("en") === 0) return "en";
+        } catch (_) {}
+        return "ko";
+      }
+      let lang = readLang();
+      window.__nikkeLang = lang;
+
+      const I18N_EN = {
+        // Header / tabs
+        navAria: "NIKKE Update Dashboard tabs",
+        tab0Lbl: "Pickup & Codes",
+        tab1Lbl: "Recruit & Skins",
+        tab2Lbl: "Raid & Info",
+        tab3Lbl: "QoL & Events",
+        tab4Lbl: "Rankings & Stats",
+        // Tab 01
+        altPickupDorothy: "Dorothy: Goddess pickup",
+        badgeNewPickup: "New Pickup",
+        titleDorothy: "Dorothy: Goddess",
+        subDorothy: "Pilgrim · SMG · Water · Burst 2 Support",
+        linkSkill: "View skill chart →",
+        altPickupSnowWhite: "Snow White: Heavy Arms rerun",
+        badgeRerun: "Rerun",
+        titleSnowWhite: "Snow White: Heavy Arms",
+        subSnowWhite: "New Year special rerun (Burst 3 Attacker)",
+        linkAllRewards: "View all rewards →",
+        ribbonPickupPeriod: "Dorothy pickup period",
+        secFreePulls: "Free Pulls Checklist",
+        pullsTotalLbl: "Total Free Pulls",
+        pull1dt: "12/28–1/3 · Mail",
+        pull2dt: "12/31– · Event",
+        pull3dt: "TBA",
+        pull4dt: "1/1 · Adv. Ticket",
+        secCoupons: "5 New Year Codes",
+        couponUsedLbl: "Used",
+        couponHint: "Long-press a code to copy",
+        couponAllAria: "All unused codes",
+        // Tab 02
+        altSpecialSelect: "Selective Recruitment",
+        badgeSelectPaid: "Selective · Paid",
+        titleSelectOne: "Pick 1 of 9",
+        altStepUp: "STEP UP Recruit",
+        titleStepUp: "6,600 Gems Total",
+        stepSpentLbl: "Spent",
+        stepLeftLbl: "Left",
+        bonusK: "Standard Recruit BONUS RECRUIT exchange",
+        bonusNames: "Mudan · Mast: Romantic Maid added",
+        bonusBtn: "+4 / 14",
+        secNewSkins: "3 New Skins",
+        altSkinDorothy: "Dorothy Goddess of Victory skin",
+        skinDorothyName: "Dorothy: Goddess",
+        skinDorothyCostume: "Goddess of Victory",
+        altSkinDrake: "Drake Demon Lord skin",
+        skinDrakeName: "Drake: Villain",
+        skinDrakeCostume: "Demon Lord",
+        altSkinBaekhak: "Snow Crane White Moment skin",
+        skinBaekhakName: "Snow Crane",
+        skinBaekhakCostume: "White Moment",
+        secRerunSkins: "6 Rerun Skins",
+        rerunMeta: "Tap to wish",
+        altRerunSkins: "6 rerun skins",
+        // Tab 03
+        altFte: "FAIRY TALE'S END key visual",
+        badgeFteStory: "12/31 Story",
+        subFte: "Full voice · ~1/21 04:59",
+        altStoryAnim: "Special animation",
+        badgeStoryAnim: "Special Animation",
+        titleStoryAnim: "Goddess Returns Animation",
+        subStoryAnim: "Ark welcome banquet & Season 2 hint",
+        secRaidRush: "Raid Rush · Treasures",
+        altRaidRush: "Raid Rush",
+        titleRaidRush: "Raid Rush",
+        raidRushSub: "<strong>Solo</strong> sum of best records per element<br/><strong>Union</strong> 1 boss · top 15 members",
+        altTreasure: "Treasure update",
+        badgeTreasure: "Late Jan",
+        titleTreasure: "Treasure Update",
+        secSeason2: "Season 2 · New Collab · GS25",
+        altCollabTeaser: "New collab teaser",
+        badgeCollab: "New Collab",
+        subCollab: "Season 2 new stage · “First love friend upgrade”",
+        altGs25: "GS25 2nd collab",
+        badgeGs25: "Spring 2027",
+        titleGs25: "GS25 2nd Collab",
+        noteBlablalink: "<strong>Blablalink New Year Event</strong> · “Goddess's Message” easter egg — limited decoration · gems · LiPass coins, etc.",
+        // Tab 04
+        secSystem: "In-Game System Updates",
+        altBirthday: "Commander birthday system",
+        titleBirthday: "Commander Birthday System",
+        subBirthday: "Pre-register → exclusive story & gift",
+        altProfile: "Profile card update",
+        titleProfile: "Profile Card Upgrade",
+        subProfile: "Stickers 10→20 · save & share 5",
+        altTracing: "TRACING THE STARS",
+        subTracing: "Skin · 10-song album (1 free) · 4 characters",
+        altOfflineAd: "Dorothy stained-glass outdoor ad",
+        titleOfflineAd: "Gangnam · Hongdae Outdoor Ad",
+        subOfflineAd: "12/28–1/3 Naver Street View",
+        noteEmblem: "<strong>Union Emblem</strong> · shown in profile · co-op · Ark rankings · Raid Rush · Champion Arena",
+        secConcert: "Orchestra Concert · Perks",
+        altConcertInfo: "Orchestra concert info",
+        altConcertGoods: "Orchestra concert perks",
+        concKrPlace: "Korea · Goyang Aram Nuri Aram Theater",
+        concJpPlace: "Japan · Pacifico Yokohama National Convention Hall",
+        // Tab 05
+        kpi1Lbl: "Unions Tracked",
+        kpi1Sub: "Enikk avg. Sync 806",
+        kpi2Lbl: "S44 3% Cut (KR)",
+        kpi2SubLbl: "10% cut",
+        kpi3Lbl: "S44 Top Damage",
+        kpi3Sub: "Nostalgia · Wind",
+        secCut: "3% · 10% Cutoff by Server (S44 Nostalgia)",
+        unitEok: "Unit: B",
+        cutH1: "Server",
+        cutH2: "3% relative",
+        cutH3: "Top 3%",
+        cutH4: "Top 10%",
+        srvKR: "KR",
+        srvJP: "JP",
+        srvNA: "NA",
+        srvSEA: "SEA",
+        s43Kr: "Ref · S43 Goddess of Victory (KR)",
+        s43Jp: "Ref · S43 Goddess of Victory (JP)",
+        srcCutNote: "※ S44 3% all servers: einkk.app settlement report (KR · SEA estimated). S44 10%: KR kakao.gg (25.238B) · JP wiki3.jp (~20.0B). TW-HK · NA · SEA · Global 10% have no public data, so no estimate is shown. S43: Arca Live · wiki3.jp.",
+        secDist: "Union Raid World TOP 25 Server Distribution",
+        distMeta: "Enikk data",
+        srcDist25: "※ Source: Enikk Union Directory, measured from the top 25 unions.",
+        secTop10: "Union Raid World TOP 10",
+        top10Meta: "Filter by server",
+        filterAll: "All",
+        urhRank: "Rank",
+        urhUnion: "Union · Sync · Members",
+        urhServer: "Server",
+        urhDamage: "Damage",
+        secPop: "Est. Player Pop. by Server · Competition",
+        popMeta: "KR · JP · Global",
+        noteComp: "<strong>Competition summary</strong> · KR has the toughest <strong>top 3% / 10% cuts</strong> / JP is the most competitive <strong>in50 top ranks</strong> / Global has a more relaxed <strong>3% / 10% cut</strong>",
+        srcPopNote: "※ No official API — community estimate from Arca Live (based on Queen Solo Raid); SEA · NA · TW-HK breakdowns not included.",
+        secSR: "Solo Raid Top Damage — Last 6 Seasons",
+        srMeta: "Unit: B (Enikk)",
+        srcSrNote: "※ S39 Iron · S40 Fire · S41 Water · S42 Electric · S43 Fire · S44 Wind (as of 2026-12-18).",
+        secLive: "Live Rankings · Cutoff Predictions",
+        live1Name: "Enikk Union Rankings ↗",
+        live1Badge: "Live",
+        live1Desc: "986 unions across all servers · Sync",
+        live2Name: "Enikk Solo Raid ↗",
+        live2Badge: "Decks",
+        live2Desc: "Top damage · teams by season",
+        live3Name: "Enikk Elo Rankers ↗",
+        live3Badge: "Rankers",
+        live3Desc: "1,991 players · season Elo",
+        live4Name: "kakao.gg Cut Stats ↗",
+        live4Desc: "KR Solo Raid 3% / 10% cut recap",
+        live5Name: "einkk.app Cut Predictions ↗",
+        live5Badge: "All Servers",
+        live5Desc: "Live 3% / 10% predictions by season",
+        // Guide links
+        linksAria: "Official and guide site links",
+        linksTitle: "Official · Guide Site Links",
+        linksMeta: "Opens externally",
+        subOfficial: "Official · Code Entry",
+        subGuides: "Guides · Tier Lists · Community",
+        off1Badge: "Codes",
+        off1Desc: "CDK web entry · ShiftPad",
+        off2Name: "Naver Lounge ↗",
+        off2Badge: "Official",
+        off2Desc: "KR notices · events",
+        off3Name: "Official Site ↗",
+        off3Badge: "Official",
+        off3Desc: "Update · maintenance notices",
+        off4Name: "Official X (@NIKKE_kr) ↗",
+        off4Badge: "Breaking",
+        off4Desc: "New codes · fastest on stream",
+        gd1Name: "NIKKE Inven ↗",
+        gd1Badge: "Guide",
+        gd1Desc: "News · skills · info hub",
+        gd2Name: "Arca Live Channel ↗",
+        gd2Badge: "Guide",
+        gd2Desc: "Combined guides · lost items · pickups",
+        gd3Name: "NIKKE Minor Gallery ↗",
+        gd3Badge: "Info",
+        gd3Desc: "Latest guides · tools",
+        gd4Name: "Prydwen Tier List ↗",
+        gd4Badge: "Tier",
+        gd4Desc: "Story tier · character analysis",
+        gd5Name: "NIKKE.gg Tier List ↗",
+        gd5Badge: "Tier",
+        gd5Desc: "Boss · campaign · PvP ratings",
+        gd6Name: "Prydwen Code List ↗",
+        gd6Badge: "Codes",
+        gd6Desc: "Live expiry · rewards",
+        // Footer / lightbox
+        footerCta: "+ Check new codes · updates now",
+        footerUpdated: "Last updated: 2026-12-28 · Auto-checked daily at 7 PM KST",
+        footerCredit: "Images: Inven · Ref: Buming",
+        footerApkCta: "↗ Open Blablalink code entry",
+        footerApkVer: "v1.1.0 · As of 2026-12-28",
+        footerApkCredit: "By Kimhoma · Images: Inven · Ref: Buming",
+        lightboxAria: "View HD image",
+        lightboxClose: "Close"
+      };
+
+      function t(ko, en) { return lang === "en" ? en : ko; }
+
+      function captureOriginals() {
+        document.querySelectorAll("[data-i18n]").forEach(el => { el.dataset.i18nKo = el.textContent; });
+        document.querySelectorAll("[data-i18n-html]").forEach(el => { el.dataset.i18nKoHtml = el.innerHTML; });
+        document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.dataset.i18nKoAria = el.getAttribute("aria-label") || ""; });
+        document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.dataset.i18nKoAlt = el.getAttribute("alt") || ""; });
+        document.querySelectorAll("[data-eok]").forEach(el => { el.dataset.eokKo = el.textContent; });
+        document.querySelectorAll("[data-i18n-auto]").forEach(el => { el.dataset.autoKo = el.textContent; });
+      }
+
+      // "342.3억" / "342.3" / "약 200" / "미집계" -> billions (B) for English mode
+      function eokToEn(raw) {
+        const s = (raw || "").trim();
+        if (s === "미집계") return "Unconfirmed";
+        const m = s.match(/^(약\s*)?([\d,]+(?:\.\d+)?)\s*(억)?$/);
+        if (!m) return s;
+        const n = parseFloat(m[2].replace(/,/g, "")) / 10;
+        let num;
+        if (m[1]) num = "~" + n.toFixed(1);
+        else num = n.toFixed(2).replace(/0+$/, "").replace(/\.$/, ".0");
+        return num + (m[3] ? "B" : "");
+      }
+
+      function autoToEn(kind, raw) {
+        const s = (raw || "").trim();
+        if (kind === "pulls") {
+          if (/^\d+회\+$/.test(s)) return s.replace("회+", "+");
+          const m = s.match(/^(\d+)장$/);
+          if (m) return m[1] + " Tix";
+          return s;
+        }
+        if (kind === "count") {
+          return s.replace(/(\d[\d,.]*)\s*(?:개|곳)/g, "$1").replace(/약\s*/g, "~");
+        }
+        return s;
+      }
+
+      function applyStaticI18n() {
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          if (el.dataset.i18nSkip === "1") return;
+          const key = el.dataset.i18n;
+          if (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) el.textContent = I18N_EN[key];
+          else el.textContent = el.dataset.i18nKo;
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(el => {
+          const key = el.dataset.i18nHtml;
+          if (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) el.innerHTML = I18N_EN[key];
+          else el.innerHTML = el.dataset.i18nKoHtml;
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+          const key = el.dataset.i18nAria;
+          const val = (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) ? I18N_EN[key] : el.dataset.i18nKoAria;
+          el.setAttribute("aria-label", val);
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+          const key = el.dataset.i18nAlt;
+          const val = (lang === "en" && Object.prototype.hasOwnProperty.call(I18N_EN, key)) ? I18N_EN[key] : el.dataset.i18nKoAlt;
+          el.setAttribute("alt", val);
+        });
+        document.querySelectorAll("[data-eok]").forEach(el => {
+          el.textContent = lang === "en" ? eokToEn(el.dataset.eokKo) : el.dataset.eokKo;
+        });
+        document.querySelectorAll("[data-i18n-auto]").forEach(el => {
+          const kind = el.dataset.i18nAuto;
+          el.textContent = lang === "en" ? autoToEn(kind, el.dataset.autoKo) : el.dataset.autoKo;
+        });
+      }
+
       const COUPONS = [
         "DOROTHY2027GIFT",
         "MATIS2027GIFT",
@@ -1999,19 +2329,33 @@
         "COUNTERS2027GIFT": "고급 티켓×2 · 버스트 매뉴얼 상자×2",
         "GODDESS2027GIFT": "고급 티켓×2 · 코드 매뉴얼 선택 상자×20 · 자유 이용권×3"
       };
+      const COUPON_REWARDS_EN = {
+        "DOROTHY2027GIFT": "Adv. Recruit Voucher×2 · Grow Set 24H×1",
+        "MATIS2027GIFT": "Adv. Recruit Voucher×2 · Skill Manual Box×2",
+        "EDEN2027GIFT": "Adv. Recruit Voucher×2 · Module High Boost×50",
+        "COUNTERS2027GIFT": "Adv. Recruit Voucher×2 · Burst Manual Box×2",
+        "GODDESS2027GIFT": "Adv. Recruit Voucher×2 · Code Manual Select Box×20 · Free Pass×3"
+      };
       const SELECT_POOL = [
         "라피:RH", "홍련:흑영", "모더니아",
         "홍련", "라푼젤", "스노우화이트",
         "노아", "이사벨", "하란"
       ];
+      const SELECT_POOL_EN = [
+        "Rapi: RH", "Scarlet: Black Shadow", "Modernia",
+        "Scarlet", "Rapunzel", "Snow White",
+        "Noah", "Isabel", "Harran"
+      ];
       const STEPS = [
-        { key: "nikke_step_1", label: "1단계", jewels: 100 },
-        { key: "nikke_step_2", label: "2단계", jewels: 1500 },
-        { key: "nikke_step_3", label: "3단계", jewels: 2000 },
-        { key: "nikke_step_4", label: "4단계(SSR)", jewels: 3000 }
+        { key: "nikke_step_1", ko: "1단계", en: "Step 1", jewels: 100 },
+        { key: "nikke_step_2", ko: "2단계", en: "Step 2", jewels: 1500 },
+        { key: "nikke_step_3", ko: "3단계", en: "Step 3", jewels: 2000 },
+        { key: "nikke_step_4", ko: "4단계(SSR)", en: "Step 4 (SSR)", jewels: 3000 }
       ];
       const RERUN_COSTUMES = ["아인", "츠바이", "퀸시:이스케이프", "엠마:택티컬업", "헬름", "도라"];
+      const RERUN_COSTUMES_EN = ["Ein", "Zwei", "Quency: Escape Queen", "Emma: Tactical Up", "Helm", "Dora"];
       const TREASURES = ["티아", "D", "리타", "율하"];
+      const TREASURES_EN = ["Tia", "D", "Liter", "Yulha"];
 
       function getFlag(k) { try { return localStorage.getItem(k) === "1"; } catch (_) { return false; } }
       function setFlag(k, on) {
@@ -2034,35 +2378,42 @@
         const d = (y, m, day) => Math.round((new Date(y, m - 1, day) - today) / 86400000);
         const items = [];
         const pStart = d(2027, 1, 1), pEnd = d(2027, 1, 22);
-        if (pStart > 0) items.push({ l: "도로시", b: `D-${pStart}`, c: "soon" });
-        else if (pEnd >= 0) items.push({ l: "도로시", b: pEnd === 0 ? "마감" : `진행 D-${pEnd}`, c: "live" });
+        if (pStart > 0) items.push({ l: t("도로시", "Dorothy"), b: `D-${pStart}`, c: "soon" });
+        else if (pEnd >= 0) items.push({ l: t("도로시", "Dorothy"), b: pEnd === 0 ? t("마감", "Ends today") : t(`진행 D-${pEnd}`, `D-${pEnd} left`), c: "live" });
         const cEnd = d(2027, 1, 27);
-        if (cEnd >= 0) items.push({ l: "쿠폰", b: cEnd === 0 ? "D-DAY" : `D-${cEnd}`, c: cEnd <= 3 ? "" : "soon" });
+        if (cEnd >= 0) items.push({ l: t("쿠폰", "Codes"), b: cEnd === 0 ? "D-DAY" : `D-${cEnd}`, c: cEnd <= 3 ? "" : "soon" });
         const adEnd = d(2027, 1, 10);
-        if (adEnd >= 0) items.push({ l: "옥외광고", b: `D-${adEnd}`, c: "live" });
+        if (adEnd >= 0) items.push({ l: t("옥외광고", "Ads"), b: `D-${adEnd}`, c: "live" });
         const conc = d(2027, 3, 20);
-        if (conc >= 0) items.push({ l: "고양 콘서트", b: `D-${conc}`, c: "" });
+        if (conc >= 0) items.push({ l: t("고양 콘서트", "Goyang Concert"), b: `D-${conc}`, c: "" });
         document.getElementById("ddayStrip").innerHTML = items.map(it =>
           `<span class="dday-pill ${it.c}">${it.l} <strong>${it.b}</strong></span>`
         ).join("");
       }
 
       // Tabs
+      let activeTab = 0;
       const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
       const panels = Array.from(document.querySelectorAll(".panel-view"));
-      function selectTab(idx) {
+      function selectTab(idx, persist) {
+        activeTab = idx;
         tabBtns.forEach((b, i) => b.setAttribute("aria-selected", i === idx ? "true" : "false"));
         panels.forEach((p, i) => p.classList.toggle("active", i === idx));
         const b = tabBtns[idx];
         document.getElementById("pageNo").textContent = b.dataset.no;
-        document.getElementById("heroTitle").textContent = b.dataset.title;
-        document.getElementById("heroSub").textContent = b.dataset.sub;
-        try { sessionStorage.setItem("nikke_active_tab", String(idx)); } catch (_) {}
+        document.getElementById("heroTitle").textContent = lang === "en" ? (b.dataset.titleEn || b.dataset.title) : b.dataset.title;
+        document.getElementById("heroSub").textContent = lang === "en" ? (b.dataset.subEn || b.dataset.sub) : b.dataset.sub;
+        if (persist !== false) {
+          try { sessionStorage.setItem("nikke_active_tab", String(idx)); } catch (_) {}
+        }
       }
       tabBtns.forEach(b => b.addEventListener("click", () => selectTab(Number(b.dataset.tab))));
       try {
-        const saved = Number(sessionStorage.getItem("nikke_active_tab"));
-        if (saved >= 0 && saved < tabBtns.length) selectTab(saved);
+        const saved = sessionStorage.getItem("nikke_active_tab");
+        if (saved !== null && saved !== "") {
+          const n = Number(saved);
+          if (Number.isInteger(n) && n >= 0 && n < tabBtns.length) activeTab = n;
+        }
       } catch (_) {}
 
       // Pulls
@@ -2075,8 +2426,8 @@
           btn.querySelector(".p-chk").textContent = on ? "✓" : "";
           if (on) { cnt += 1; sum += Number(btn.dataset.pulls || 0); }
         });
-        document.getElementById("pullProgressText").textContent = `수령 ${cnt} / ${pullBtns.length}`;
-        document.getElementById("pullGotCount").textContent = `${sum}회+`;
+        document.getElementById("pullProgressText").textContent = t(`수령 ${cnt} / ${pullBtns.length}`, `Claimed ${cnt} / ${pullBtns.length}`);
+        document.getElementById("pullGotCount").textContent = t(`${sum}회+`, `${sum}+`);
         document.getElementById("pullBar").style.width = `${Math.round((cnt / pullBtns.length) * 100)}%`;
       }
       pullBtns.forEach(btn => btn.addEventListener("click", () => {
@@ -2090,7 +2441,7 @@
       const toggleAllBtn = document.getElementById("toggleAllUnused");
       function syncAllBox() {
         const unused = COUPONS.filter(c => !getFlag(`nikke_cpn_${c}`));
-        couponAllBox.textContent = unused.length ? unused.join("\n") : "모든 쿠폰을 다 쓰셨어요!";
+        couponAllBox.textContent = unused.length ? unused.join("\n") : t("모든 쿠폰을 다 쓰셨어요!", "All codes used!");
       }
       function renderCoupons() {
         let used = 0;
@@ -2101,49 +2452,59 @@
           if (isUsed) used += 1;
           const row = document.createElement("div");
           row.className = "coupon-item" + (isUsed ? " used" : "");
-          row.innerHTML = `<div class="coupon-left"><span class="coupon-idx">0${idx + 1}</span><div class="coupon-text"><span class="coupon-code">${code}</span><span class="coupon-reward">${COUPON_REWARDS[code] || ""}</span></div></div>`;
+          const reward = (lang === "en" && COUPON_REWARDS_EN[code]) ? COUPON_REWARDS_EN[code] : (COUPON_REWARDS[code] || "");
+          row.innerHTML = `<div class="coupon-left"><span class="coupon-idx">0${idx + 1}</span><div class="coupon-text"><span class="coupon-code">${code}</span><span class="coupon-reward">${reward}</span></div></div>`;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "coupon-done-btn";
-          btn.textContent = isUsed ? "✓ 완료" : "사용";
+          btn.textContent = isUsed ? t("✓ 완료", "✓ Done") : t("사용", "Mark");
           btn.addEventListener("click", () => {
             setFlag(key, !getFlag(key));
             renderCoupons();
-            if (!isUsed) toast("사용 완료!");
+            if (!isUsed) toast(t("사용 완료!", "Marked as used!"));
           });
           row.appendChild(btn);
           couponListEl.appendChild(row);
         });
         document.getElementById("couponUsedCount").textContent = `${used} / ${COUPONS.length}`;
+        toggleAllBtn.textContent = couponAllBox.classList.contains("open") ? t("닫기", "Close") : t("모아보기", "View All");
         syncAllBox();
       }
       toggleAllBtn.addEventListener("click", () => {
         const opened = couponAllBox.classList.toggle("open");
-        toggleAllBtn.textContent = opened ? "닫기" : "모아보기";
-        if (opened) toast("길게 눌러 전체 선택하세요");
+        toggleAllBtn.textContent = opened ? t("닫기", "Close") : t("모아보기", "View All");
+        if (opened) toast(t("길게 눌러 전체 선택하세요", "Long-press to select all"));
       });
 
-      // Chips
-      function buildChips(id, items, prefix, cls, icon) {
+      // Chips (select pool / rerun costumes / treasures)
+      const CHIP_SETS = {
+        selectPool: { ko: SELECT_POOL, en: SELECT_POOL_EN, prefix: "nikke_sel", cls: "picked", icon: "★" },
+        rerunCostumes: { ko: RERUN_COSTUMES, en: RERUN_COSTUMES_EN, prefix: "nikke_rerun", cls: "picked-pink", icon: "♥" },
+        treasurePool: { ko: TREASURES, en: TREASURES_EN, prefix: "nikke_tr", cls: "picked-cyan", icon: "✓" }
+      };
+      function renderChips(id) {
+        const cfg = CHIP_SETS[id];
         const el = document.getElementById(id);
-        function draw() {
-          el.innerHTML = "";
-          items.forEach((name, i) => {
-            const key = `${prefix}_${i}`;
-            const on = getFlag(key);
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "chip-btn" + (on ? ` ${cls}` : "");
-            b.textContent = on ? `${icon}${name}` : name;
-            b.addEventListener("click", () => {
-              setFlag(key, !getFlag(key));
-              draw();
-              if (prefix === "nikke_rerun") syncWishCount();
-            });
-            el.appendChild(b);
+        const items = lang === "en" ? cfg.en : cfg.ko;
+        el.innerHTML = "";
+        items.forEach((name, i) => {
+          const key = `${cfg.prefix}_${i}`;
+          const on = getFlag(key);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip-btn" + (on ? ` ${cfg.cls}` : "");
+          b.textContent = on ? `${cfg.icon}${name}` : name;
+          b.addEventListener("click", () => {
+            setFlag(key, !getFlag(key));
+            renderChips(id);
+            if (cfg.prefix === "nikke_rerun") syncWishCount();
           });
-        }
-        draw();
+          el.appendChild(b);
+        });
+      }
+      function renderAllChips() {
+        Object.keys(CHIP_SETS).forEach(renderChips);
+        syncWishCount();
       }
 
       // STEP UP
@@ -2157,7 +2518,7 @@
           const b = document.createElement("button");
           b.type = "button";
           b.className = "step-btn" + (on ? " done" : "");
-          b.innerHTML = `<span class="s-num">${on ? "✓ " : ""}${st.label}</span><span class="s-val">${st.jewels.toLocaleString()}</span>`;
+          b.innerHTML = `<span class="s-num">${on ? "✓ " : ""}${lang === "en" ? st.en : st.ko}</span><span class="s-val">${st.jewels.toLocaleString()}</span>`;
           b.addEventListener("click", () => { setFlag(st.key, !getFlag(st.key)); renderSteps(); });
           stepGridEl.appendChild(b);
         });
@@ -2171,7 +2532,7 @@
         let n = 0;
         ["nikke_wish_c_dorothy", "nikke_wish_c_drake", "nikke_wish_c_baekhak"].forEach(k => { if (getFlag(k)) n += 1; });
         RERUN_COSTUMES.forEach((_, i) => { if (getFlag(`nikke_rerun_${i}`)) n += 1; });
-        document.getElementById("costumeWishMeta").textContent = `찜 ${n}`;
+        document.getElementById("costumeWishMeta").textContent = t(`찜 ${n}`, `Wishlisted ${n}`);
       }
       function syncWishBtns() {
         wishBtns.forEach(btn => {
@@ -2179,8 +2540,8 @@
           const on = getFlag(k);
           btn.classList.toggle("picked", on);
           btn.textContent = k === "nikke_wish_offline_ad"
-            ? (on ? "★ 담음" : "☆ 보러가기")
-            : (on ? "♥ 찜됨" : "♡ 찜");
+            ? (on ? t("★ 담음", "★ Added") : t("☆ 보러가기", "☆ Plan to visit"))
+            : (on ? t("♥ 찜됨", "♥ Wished") : t("♡ 찜", "♡ Wish"));
         });
         syncWishCount();
       }
@@ -2195,7 +2556,7 @@
         miniToggles.forEach(btn => {
           const on = getFlag(btn.dataset.toggle);
           btn.classList.toggle("picked", on);
-          btn.textContent = on ? "★ 관심" : "☆ 관심";
+          btn.textContent = on ? t("★ 관심", "★ Interested") : t("☆ 관심", "☆ Interested");
         });
       }
       miniToggles.forEach(btn => btn.addEventListener("click", () => {
@@ -2209,9 +2570,10 @@
       const lbCap = document.getElementById("lightboxCap");
       document.querySelectorAll("[data-zoom]").forEach(btn => {
         btn.addEventListener("click", () => {
+          const cap = (lang === "en" ? (btn.dataset.capEn || btn.dataset.cap) : btn.dataset.cap) || "";
           lbImg.src = btn.dataset.zoom;
-          lbImg.alt = btn.dataset.cap || "";
-          lbCap.textContent = btn.dataset.cap || "";
+          lbImg.alt = cap;
+          lbCap.textContent = cap;
           lb.classList.add("open");
         });
       });
@@ -2237,6 +2599,7 @@
         { rank: 10, name: "릴리스", srv: "KR", srvRank: "KR #3", dmg: "9.09T", sync: "970", mem: "32/32" }
       ];
 
+      let currentSrv = "ALL";
       const urTableEl = document.getElementById("urTable");
       function renderUR(srv) {
         const rows = srv === "ALL" ? UR_TOP10 : UR_TOP10.filter(u => u.srv === srv);
@@ -2247,7 +2610,7 @@
           el.className = "ur-row";
           el.innerHTML =
             `<span class="ur-rank">#${u.rank}</span>` +
-            `<div style="min-width:0;"><div class="ur-name">${u.name}</div><div class="ur-meta">싱크 ${u.sync} · ${u.mem}</div></div>` +
+            `<div style="min-width:0;"><div class="ur-name">${u.name}</div><div class="ur-meta">${t(`싱크 ${u.sync} · ${u.mem}`, `Sync ${u.sync} · ${u.mem}`)}</div></div>` +
             `<span class="ur-srv ${cls}">${u.srvRank}</span>` +
             `<span class="ur-dmg">${u.dmg}</span>`;
           urTableEl.appendChild(el);
@@ -2257,7 +2620,8 @@
         btn.addEventListener("click", () => {
           document.querySelectorAll("#urFilter .f-pill").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
-          renderUR(btn.dataset.srv);
+          currentSrv = btn.dataset.srv;
+          renderUR(currentSrv);
         });
       });
 
@@ -2271,30 +2635,63 @@
       ];
       const srBarsEl = document.getElementById("srBars");
       const maxSR = Math.max(...SR_TREND.map(x => x.v));
-      SR_TREND.forEach(item => {
-        const col = document.createElement("div");
-        col.className = "sr-col";
-        const pct = Math.max(18, Math.round((item.v / maxSR) * 100));
-        col.innerHTML =
-          `<span class="sr-amt">${Math.round(item.v)}</span>` +
-          `<div class="sr-bar ${item.el}" style="height:${Math.round(pct * 0.56)}px;"></div>` +
-          `<span class="sr-lbl">${item.s}</span>`;
-        srBarsEl.appendChild(col);
+      function renderSR() {
+        srBarsEl.innerHTML = "";
+        SR_TREND.forEach(item => {
+          const col = document.createElement("div");
+          col.className = "sr-col";
+          const pct = Math.max(18, Math.round((item.v / maxSR) * 100));
+          const amt = lang === "en" ? `${(item.v / 10).toFixed(1)}B` : `${Math.round(item.v)}`;
+          col.innerHTML =
+            `<span class="sr-amt">${amt}</span>` +
+            `<div class="sr-bar ${item.el}" style="height:${Math.round(pct * 0.56)}px;"></div>` +
+            `<span class="sr-lbl">${item.s}</span>`;
+          srBarsEl.appendChild(col);
+        });
+      }
+
+      // Apply language everywhere (static DOM + dynamic renderers)
+      function applyLang(next, persist) {
+        lang = next;
+        window.__nikkeLang = lang;
+        try { document.documentElement.lang = lang; } catch (_) {}
+        document.title = t("니케 업데이트 대시보드", "NIKKE Update Dashboard");
+        const langBtn = document.getElementById("langBtn");
+        langBtn.textContent = lang === "en" ? "KR" : "EN";
+        langBtn.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
+        langBtn.dataset.lang = lang;
+        applyStaticI18n();
+        selectTab(activeTab, false);
+        renderDdays();
+        syncPulls();
+        renderCoupons();
+        renderAllChips();
+        renderSteps();
+        syncWishBtns();
+        syncMiniToggles();
+        renderUR(currentSrv);
+        renderSR();
+        if (persist) {
+          try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+        }
+        try { document.dispatchEvent(new CustomEvent("nikke:langchange", { detail: lang })); } catch (_) {}
+      }
+      document.getElementById("langBtn").addEventListener("click", () => {
+        applyLang(lang === "en" ? "ko" : "en", true);
       });
 
-      renderUR("ALL");
-      renderDdays();
-      syncPulls();
-      renderCoupons();
-      buildChips("selectPool", SELECT_POOL, "nikke_sel", "picked", "★");
-      renderSteps();
-      buildChips("rerunCostumes", RERUN_COSTUMES, "nikke_rerun", "picked-pink", "♥");
-      buildChips("treasurePool", TREASURES, "nikke_tr", "picked-cyan", "✓");
-      syncWishBtns();
-      syncMiniToggles();
+      captureOriginals();
+      applyLang(lang, false);
     })();
   </script>
   <script>
+    /* KR/EN helpers shared by the APK updater + one-click copy scripts */
+    var __nikkeLangNow = (window.__nikkeLang === "en") ? "en" : "ko";
+    function __nt(ko, en) { return __nikkeLangNow === "en" ? en : ko; }
+    document.addEventListener("nikke:langchange", function (e) {
+      __nikkeLangNow = (e && e.detail === "en") ? "en" : "ko";
+    });
+
     /* APK 자동 업데이트 상태 칩 + 진단 모달 (window.NikkeUpdater 브릿지가 있을 때만 표시) */
     (function () {
       var bridge = window.NikkeUpdater;
@@ -2309,7 +2706,7 @@
       var chip = document.createElement("button");
       chip.type = "button";
       chip.className = "nu-chip";
-      chip.setAttribute("aria-label", "업데이트 상태와 진단 열기");
+      chip.setAttribute("aria-label", __nt("업데이트 상태와 진단 열기", "Open update status and diagnostics"));
       var footerEl = document.querySelector("footer");
       (footerEl || document.body).appendChild(chip);
 
@@ -2317,17 +2714,17 @@
       modal.className = "nu-modal";
       modal.setAttribute("role", "dialog");
       modal.setAttribute("aria-modal", "true");
-      modal.setAttribute("aria-label", "업데이트 진단");
+      modal.setAttribute("aria-label", __nt("업데이트 진단", "Update diagnostics"));
       modal.innerHTML =
         '<div class="nu-sheet">' +
-          '<div class="nu-head"><strong>업데이트 · 진단</strong><button type="button" class="nu-x" id="nuClose" aria-label="닫기">✕</button></div>' +
+          '<div class="nu-head"><strong id="nuTitle"></strong><button type="button" class="nu-x" id="nuClose" aria-label="' + __nt("닫기", "Close") + '">✕</button></div>' +
           '<div class="nu-banner" id="nuBanner" hidden></div>' +
           '<div class="nu-grid" id="nuGrid"></div>' +
           '<div class="nu-actions">' +
-            '<button type="button" class="nu-btn primary" id="nuCheck">지금 다시 확인</button>' +
-            '<button type="button" class="nu-btn" id="nuReset">내장 버전으로 복구</button>' +
+            '<button type="button" class="nu-btn primary" id="nuCheck"></button>' +
+            '<button type="button" class="nu-btn" id="nuReset"></button>' +
           '</div>' +
-          '<div class="nu-sub">최근 로그 (최대 10건)</div>' +
+          '<div class="nu-sub" id="nuSub"></div>' +
           '<ul class="nu-logs" id="nuLogs"></ul>' +
         '</div>';
       document.body.appendChild(modal);
@@ -2338,6 +2735,24 @@
       var checkBtn = document.getElementById("nuCheck");
       var resetBtn = document.getElementById("nuReset");
       var closeBtn = document.getElementById("nuClose");
+      var titleEl = document.getElementById("nuTitle");
+      var subEl = document.getElementById("nuSub");
+
+      function syncStaticLabels(s) {
+        titleEl.textContent = __nt("업데이트 · 진단", "Update · Diagnostics");
+        subEl.textContent = __nt("최근 로그 (최대 10건)", "Recent log (latest 10)");
+        closeBtn.setAttribute("aria-label", __nt("닫기", "Close"));
+        modal.setAttribute("aria-label", __nt("업데이트 진단", "Update diagnostics"));
+        chip.setAttribute("aria-label", __nt("업데이트 상태와 진단 열기", "Open update status and diagnostics"));
+        if (s) {
+          var checking = s.state === "checking";
+          checkBtn.disabled = checking;
+          checkBtn.textContent = checking ? __nt("확인 중…", "Checking…") : __nt("지금 다시 확인", "Check now");
+          resetBtn.disabled = false;
+          resetBtn.classList.toggle("danger", confirmReset);
+          resetBtn.textContent = confirmReset ? __nt("정말 복구할까요? 한 번 더 탭", "Really restore? Tap again") : __nt("내장 버전으로 복구", "Restore bundled");
+        }
+      }
 
       function stateClass(s) {
         switch (s.state) {
@@ -2371,12 +2786,12 @@
         if (s.state === "update_ready") {
           bannerEl.hidden = false;
           var msg = document.createElement("span");
-          msg.textContent = "업데이트 완료! 새 버전 v" + (s.active_version_name || "") + " 준비됨 — 새로고침하면 바로 적용됩니다.";
+          msg.textContent = __nt("업데이트 완료! 새 버전 v" + (s.active_version_name || "") + " 준비됨 — 새로고침하면 바로 적용됩니다.", "Update ready! New version v" + (s.active_version_name || "") + " — reload to apply.");
           var apply = document.createElement("button");
           apply.type = "button";
           apply.className = "nu-btn primary";
           apply.id = "nuApply";
-          apply.textContent = "새로고침하여 적용";
+          apply.textContent = __nt("새로고침하여 적용", "Reload to apply");
           apply.addEventListener("click", function () { location.reload(); });
           bannerEl.appendChild(msg);
           bannerEl.appendChild(apply);
@@ -2384,18 +2799,18 @@
           bannerEl.hidden = false;
           bannerEl.classList.add("error");
           var m2 = document.createElement("span");
-          m2.textContent = "새 APK를 설치해야 최신 데이터를 받을 수 있어요.";
+          m2.textContent = __nt("새 APK를 설치해야 최신 데이터를 받을 수 있어요.", "Install the new APK to get the latest data.");
           bannerEl.appendChild(m2);
         } else if (s.state === "error" && s.last_error) {
           bannerEl.hidden = false;
           bannerEl.classList.add("error");
           var m3 = document.createElement("span");
-          m3.textContent = "마지막 오류: " + s.last_error;
+          m3.textContent = __nt("마지막 오류: ", "Last error: ") + s.last_error;
           bannerEl.appendChild(m3);
         } else if (s.state === "rolled_back" || s.state === "reset") {
           bannerEl.hidden = false;
           var m4 = document.createElement("span");
-          m4.textContent = "안전한 내장 버전(v" + (s.bundled_version_name || "") + ")으로 동작 중입니다.";
+          m4.textContent = __nt("안전한 내장 버전(v" + (s.bundled_version_name || "") + ")으로 동작 중입니다.", "Running the safe bundled version (v" + (s.bundled_version_name || "") + ").");
           bannerEl.appendChild(m4);
         } else {
           bannerEl.hidden = true;
@@ -2406,20 +2821,20 @@
         if (!s) return;
         renderBanner(s);
         gridEl.innerHTML = "";
-        gridEl.appendChild(makeRow("적용 버전", "v" + (s.active_version_name || "") + " (콘텐츠 " + s.active_version + ")"));
-        gridEl.appendChild(makeRow("소스", s.source_label || (s.source === "cache" ? "자동 업데이트" : "내장 APK")));
-        gridEl.appendChild(makeRow("마지막 확인", s.last_check_at));
-        gridEl.appendChild(makeRow("마지막 성공", s.last_success));
-        gridEl.appendChild(makeRow("마지막 실패 사유", s.last_error));
-        gridEl.appendChild(makeRow("앱 / 내장 버전", "앱 v" + (s.app_version_name || "") + " (코드 " + s.app_version_code + ") · 내장 콘텐츠 v" + (s.bundled_version_name || "") + " (" + s.bundled_version + ")"));
-        if (s.bad_version > 0) gridEl.appendChild(makeRow("차단된 오류 버전", "콘텐츠 " + s.bad_version));
+        gridEl.appendChild(makeRow(__nt("적용 버전", "Active version"), "v" + (s.active_version_name || "") + __nt(" (콘텐츠 ", " (content ") + s.active_version + ")"));
+        gridEl.appendChild(makeRow(__nt("소스", "Source"), s.source_label || (s.source === "cache" ? __nt("자동 업데이트", "Auto update") : __nt("내장 APK", "Bundled APK"))));
+        gridEl.appendChild(makeRow(__nt("마지막 확인", "Last check"), s.last_check_at));
+        gridEl.appendChild(makeRow(__nt("마지막 성공", "Last success"), s.last_success));
+        gridEl.appendChild(makeRow(__nt("마지막 실패 사유", "Last error"), s.last_error));
+        gridEl.appendChild(makeRow(__nt("앱 / 내장 버전", "App / bundled"), __nt("앱 v", "App v") + (s.app_version_name || "") + __nt(" (코드 ", " (code ") + s.app_version_code + __nt(") · 내장 콘텐츠 v", ") · bundled content v") + (s.bundled_version_name || "") + " (" + s.bundled_version + ")"));
+        if (s.bad_version > 0) gridEl.appendChild(makeRow(__nt("차단된 오류 버전", "Blocked bad version"), __nt("콘텐츠 ", "Content ") + s.bad_version));
 
         logsEl.innerHTML = "";
         var logs = s.logs || [];
         if (!logs.length) {
           var empty = document.createElement("li");
           empty.className = "nu-empty";
-          empty.textContent = "아직 기록된 로그가 없어요.";
+          empty.textContent = __nt("아직 기록된 로그가 없어요.", "No logs yet.");
           logsEl.appendChild(empty);
         } else {
           logs.forEach(function (entry) {
@@ -2437,19 +2852,18 @@
           });
         }
 
-        var checking = s.state === "checking";
-        checkBtn.disabled = checking;
-        checkBtn.textContent = checking ? "확인 중…" : "지금 다시 확인";
-        resetBtn.disabled = false;
-        resetBtn.classList.toggle("danger", confirmReset);
-        resetBtn.textContent = confirmReset ? "정말 복구할까요? 한 번 더 탭" : "내장 버전으로 복구";
+        syncStaticLabels(s);
       }
 
       function render(s) {
         if (!s) return;
         current = s;
-        var label = s.message || "업데이트";
-        if (s.state === "update_ready") label = "업데이트 완료! 탭하여 적용";
+        var label = __nt(s.message || "업데이트", "Update");
+        if (s.state === "checking") label = __nt("확인 중…", "Checking…");
+        if (s.state === "up_to_date") label = __nt("최신 확인됨", "Up to date");
+        if (s.state === "offline") label = __nt("오프라인 (저장본 사용)", "Offline (cached copy)");
+        if (s.state === "error" || s.state === "apk_required") label = __nt("업데이트 오류 (탭해서 확인)", "Update error (tap to view)");
+        if (s.state === "update_ready") label = __nt("업데이트 완료! 탭하여 적용", "Update ready — tap to apply");
         chip.textContent = label;
         chip.dataset.state = stateClass(s);
         chip.style.display = "inline-flex";
@@ -2484,7 +2898,7 @@
 
       checkBtn.addEventListener("click", function () {
         checkBtn.disabled = true;
-        checkBtn.textContent = "확인 중…";
+        checkBtn.textContent = __nt("확인 중…", "Checking…");
         try { bridge.checkNow(); } catch (_) {}
         setTimeout(function () { refresh(); }, 450);
       });
@@ -2493,7 +2907,7 @@
         if (!confirmReset) {
           confirmReset = true;
           resetBtn.classList.add("danger");
-          resetBtn.textContent = "정말 복구할까요? 한 번 더 탭";
+          resetBtn.textContent = __nt("정말 복구할까요? 한 번 더 탭", "Really restore? Tap again");
           clearTimeout(confirmTimer);
           confirmTimer = setTimeout(function () {
             confirmReset = false;
@@ -2504,7 +2918,7 @@
         confirmReset = false;
         clearTimeout(confirmTimer);
         resetBtn.disabled = true;
-        resetBtn.textContent = "복구 중…";
+        resetBtn.textContent = __nt("복구 중…", "Restoring…");
         try { bridge.resetToBundled(); } catch (_) {}
       });
 
@@ -2517,6 +2931,12 @@
 
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) refresh();
+      });
+
+      document.addEventListener("nikke:langchange", function () {
+        if (current) render(current);
+        syncStaticLabels(current);
+        if (modal.classList.contains("open") && current) renderModal(current);
       });
 
       // Boot-ok handshake for automatic rollback guard: call only after the dashboard rendered normally.
@@ -2555,20 +2975,33 @@
         nModal.id = "nuNoticeModal";
         nModal.innerHTML =
           '<div class="nu-notice-card" role="dialog" aria-modal="true" aria-labelledby="nuNoticeTitle">' +
-            '<div class="nu-notice-title" id="nuNoticeTitle">🔄 자동 업데이트 안내</div>' +
-            '<div class="nu-notice-list">' +
-              '<div>• <b>매일 저녁 7시</b> 공식 쿠폰·픽업·레이드 랭킹 변동을 자동 확인해요.</div>' +
-              '<div>• 새 소식이 있으면 인터넷 연결 시 <b>앱 실행만으로 자동 반영</b>됩니다.</div>' +
-              '<div>• 맨 아래 <b>상태 칩</b>을 누르면 버전 확인과 수동 재시도가 가능해요.</div>' +
-            '</div>' +
-            '<div class="nu-notice-note">※ 앱 자체 기능·권한이 바뀔 때만 새 APK 설치가 필요합니다.</div>' +
-            '<button type="button" class="nu-notice-ok" id="nuNoticeOk">확인</button>' +
+            '<div class="nu-notice-title" id="nuNoticeTitle"></div>' +
+            '<div class="nu-notice-list" id="nuNoticeList"></div>' +
+            '<div class="nu-notice-note" id="nuNoticeNote"></div>' +
+            '<button type="button" class="nu-notice-ok" id="nuNoticeOk"></button>' +
             '<div class="nu-notice-sub">' +
-              '<button type="button" class="nu-notice-link" id="nuNoticeToday">오늘 하루 보지 않기</button>' +
-              '<button type="button" class="nu-notice-link" id="nuNoticeForever">다시 보지 않기</button>' +
+              '<button type="button" class="nu-notice-link" id="nuNoticeToday"></button>' +
+              '<button type="button" class="nu-notice-link" id="nuNoticeForever"></button>' +
             '</div>' +
           '</div>';
         document.body.appendChild(nModal);
+        var applyNoticeLang = function () {
+          nModal.querySelector("#nuNoticeTitle").textContent = __nt("🔄 자동 업데이트 안내", "🔄 Auto-Update Info");
+          nModal.querySelector("#nuNoticeList").innerHTML = __nt(
+            '<div>• <b>매일 저녁 7시</b> 공식 쿠폰·픽업·레이드 랭킹 변동을 자동 확인해요.</div>' +
+            '<div>• 새 소식이 있으면 인터넷 연결 시 <b>앱 실행만으로 자동 반영</b>됩니다.</div>' +
+            '<div>• 맨 아래 <b>상태 칩</b>을 누르면 버전 확인과 수동 재시도가 가능해요.</div>',
+            '<div>• <b>Every day at 7 PM KST</b>, official codes, pickups and raid rankings are checked automatically.</div>' +
+            '<div>• When there is news, it <b>applies automatically on launch</b> while online.</div>' +
+            '<div>• Tap the <b>status chip</b> at the bottom to check the version or retry manually.</div>'
+          );
+          nModal.querySelector("#nuNoticeNote").textContent = __nt("※ 앱 자체 기능·권한이 바뀔 때만 새 APK 설치가 필요합니다.", "※ A new APK install is needed only when app features or permissions change.");
+          nModal.querySelector("#nuNoticeOk").textContent = __nt("확인", "OK");
+          nModal.querySelector("#nuNoticeToday").textContent = __nt("오늘 하루 보지 않기", "Hide Today");
+          nModal.querySelector("#nuNoticeForever").textContent = __nt("다시 보지 않기", "Don't Show Again");
+        };
+        applyNoticeLang();
+        document.addEventListener("nikke:langchange", applyNoticeLang);
         var closeNotice = function () { nModal.classList.remove("open"); };
         nModal.querySelector("#nuNoticeOk").addEventListener("click", closeNotice);
         nModal.querySelector("#nuNoticeToday").addEventListener("click", function () {
@@ -2640,20 +3073,20 @@
           var copyBtn = document.createElement("button");
           copyBtn.type = "button";
           copyBtn.className = "coupon-copy-btn";
-          copyBtn.textContent = "복사";
-          copyBtn.setAttribute("aria-label", code + " 복사");
+          copyBtn.textContent = __nt("복사", "Copy");
+          copyBtn.setAttribute("aria-label", code + __nt(" 복사", " copy"));
           copyBtn.addEventListener("click", function () {
             copyText(code, function (ok) {
               if (ok) {
-                copyBtn.textContent = "✓ 복사됨";
+                copyBtn.textContent = __nt("✓ 복사됨", "✓ Copied");
                 copyBtn.classList.add("copied");
-                showToast(code + " 복사됨!");
+                showToast(code + __nt(" 복사됨!", " copied!"));
                 setTimeout(function () {
-                  copyBtn.textContent = "복사";
+                  copyBtn.textContent = __nt("복사", "Copy");
                   copyBtn.classList.remove("copied");
                 }, 1300);
               } else {
-                showToast("길게 눌러 복사해 주세요");
+                showToast(__nt("길게 눌러 복사해 주세요", "Long-press to copy"));
               }
             });
           });
@@ -2666,15 +3099,18 @@
       // Add "전체 복사" next to "모아보기"
       if (toggleBtn && toggleBtn.parentElement && !document.getElementById("copyAllUnused")) {
         var toolbar = toggleBtn.parentElement;
-        var countSpan = toolbar.querySelector(".coupon-count");
-        if (countSpan) countSpan.innerHTML = countSpan.innerHTML.replace("코드 길게 눌러 복사", "원클릭 복사 지원");
+        var hintEl = document.getElementById("couponCountHint");
+        if (hintEl) {
+          hintEl.dataset.i18nSkip = "1";
+          hintEl.textContent = __nt("원클릭 복사 지원", "1-click copy");
+        }
         var btnWrap = document.createElement("div");
         btnWrap.className = "coupon-toolbar-btns";
         var copyAllBtn = document.createElement("button");
         copyAllBtn.type = "button";
         copyAllBtn.className = "btn-mini copy-all";
         copyAllBtn.id = "copyAllUnused";
-        copyAllBtn.textContent = "전체 복사";
+        copyAllBtn.textContent = __nt("전체 복사", "Copy All");
         copyAllBtn.addEventListener("click", function () {
           var unused = [];
           listEl.querySelectorAll(".coupon-item:not(.used) .coupon-code").forEach(function (el) {
@@ -2682,23 +3118,30 @@
             if (v) unused.push(v);
           });
           if (!unused.length) {
-            showToast("모든 쿠폰을 다 쓰셨어요!");
+            showToast(__nt("모든 쿠폰을 다 쓰셨어요!", "All codes used!"));
             return;
           }
           copyText(unused.join("\n"), function (ok) {
             if (ok) {
-              copyAllBtn.textContent = "✓ " + unused.length + "개 복사됨";
-              showToast("미사용 쿠폰 " + unused.length + "개 복사됨!");
-              setTimeout(function () { copyAllBtn.textContent = "전체 복사"; }, 1400);
+              copyAllBtn.textContent = __nt("✓ " + unused.length + "개 복사됨", "✓ " + unused.length + " copied");
+              showToast(__nt("미사용 쿠폰 " + unused.length + "개 복사됨!", unused.length + " unused codes copied!"));
+              setTimeout(function () { copyAllBtn.textContent = __nt("전체 복사", "Copy All"); }, 1400);
             } else {
               if (allBox) allBox.classList.add("open");
-              showToast("길게 눌러 전체 복사해 주세요");
+              showToast(__nt("길게 눌러 전체 복사해 주세요", "Long-press to copy all"));
             }
           });
         });
         toolbar.insertBefore(btnWrap, toggleBtn);
         btnWrap.appendChild(copyAllBtn);
         btnWrap.appendChild(toggleBtn);
+        document.addEventListener("nikke:langchange", function () {
+          if (hintEl) hintEl.textContent = __nt("원클릭 복사 지원", "1-click copy");
+          listEl.querySelectorAll(".coupon-copy-btn").forEach(function (b) {
+            if (!b.classList.contains("copied")) b.textContent = __nt("복사", "Copy");
+          });
+          copyAllBtn.textContent = __nt("전체 복사", "Copy All");
+        });
       }
 
       decorateRows();

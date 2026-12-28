@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": 6,
-  "version_name": "1.1.4",
-  "updated_at": "2026-12-28 15:32 KST",
+  "version": 7,
+  "version_name": "1.2.0",
+  "updated_at": "2026-12-28 16:15 KST",
   "min_app_code": 2,
   "html": {
     "path": "index.html",
-    "sha256": "2f8063ae281be71599a5312bd5342002907893c68c000cafb34b6a2fe7d19dda",
-    "size": 106209
+    "sha256": "9a4dbdf05cc2f852a8662c467805d8c8fe1ca051398c75e9df7bd0a6c97823c5",
+    "size": 136127
   },
   "assets": [
     {
