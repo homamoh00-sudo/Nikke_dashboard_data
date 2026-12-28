@@ -1224,6 +1224,41 @@
       cursor: pointer;
     }
 
+    /* One-click coupon copy buttons (web + APK only; excluded from Pickle mini-app) */
+    .coupon-btns { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .coupon-copy-btn {
+      appearance: none;
+      min-width: 50px;
+      min-height: 36px;
+      padding: 0 9px;
+      border: 1px solid var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-radius: 7px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .coupon-copy-btn.copied {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .coupon-copy-btn:active { transform: scale(0.95); }
+    .coupon-item.used .coupon-copy-btn {
+      border-color: var(--line-strong);
+      background: var(--panel);
+      color: var(--text-muted);
+    }
+    .coupon-toolbar-btns { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .btn-mini.copy-all {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -2546,6 +2581,129 @@
         });
         nModal.addEventListener("click", function (e) { if (e.target === nModal) closeNotice(); });
         setTimeout(function () { nModal.classList.add("open"); }, 220);
+      }
+    })();
+
+    (function () {
+      var listEl = document.getElementById("couponList");
+      var allBox = document.getElementById("couponAllBox");
+      var toggleBtn = document.getElementById("toggleAllUnused");
+      if (!listEl) return;
+
+      function showToast(msg) {
+        var t = document.getElementById("toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(window.__nikkeCopyToastTimer);
+        window.__nikkeCopyToastTimer = setTimeout(function () { t.classList.remove("show"); }, 1500);
+      }
+
+      function copyText(text, onDone) {
+        if (!text) return;
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.top = "-9999px";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            var ok = document.execCommand && document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (ok) { onDone(true); return; }
+          } catch (_) {}
+          onDone(false);
+        }
+        try {
+          if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { onDone(true); }, fallback);
+            return;
+          }
+        } catch (_) {}
+        fallback();
+      }
+
+      function decorateRows() {
+        var rows = listEl.querySelectorAll(".coupon-item");
+        rows.forEach(function (row) {
+          if (row.querySelector(".coupon-copy-btn")) return;
+          var codeEl = row.querySelector(".coupon-code");
+          var doneBtn = row.querySelector(".coupon-done-btn");
+          if (!codeEl || !doneBtn) return;
+          var code = (codeEl.textContent || "").trim();
+          var wrap = document.createElement("div");
+          wrap.className = "coupon-btns";
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "coupon-copy-btn";
+          copyBtn.textContent = "복사";
+          copyBtn.setAttribute("aria-label", code + " 복사");
+          copyBtn.addEventListener("click", function () {
+            copyText(code, function (ok) {
+              if (ok) {
+                copyBtn.textContent = "✓ 복사됨";
+                copyBtn.classList.add("copied");
+                showToast(code + " 복사됨!");
+                setTimeout(function () {
+                  copyBtn.textContent = "복사";
+                  copyBtn.classList.remove("copied");
+                }, 1300);
+              } else {
+                showToast("길게 눌러 복사해 주세요");
+              }
+            });
+          });
+          row.insertBefore(wrap, doneBtn);
+          wrap.appendChild(copyBtn);
+          wrap.appendChild(doneBtn);
+        });
+      }
+
+      // Add "전체 복사" next to "모아보기"
+      if (toggleBtn && toggleBtn.parentElement && !document.getElementById("copyAllUnused")) {
+        var toolbar = toggleBtn.parentElement;
+        var countSpan = toolbar.querySelector(".coupon-count");
+        if (countSpan) countSpan.innerHTML = countSpan.innerHTML.replace("코드 길게 눌러 복사", "원클릭 복사 지원");
+        var btnWrap = document.createElement("div");
+        btnWrap.className = "coupon-toolbar-btns";
+        var copyAllBtn = document.createElement("button");
+        copyAllBtn.type = "button";
+        copyAllBtn.className = "btn-mini copy-all";
+        copyAllBtn.id = "copyAllUnused";
+        copyAllBtn.textContent = "전체 복사";
+        copyAllBtn.addEventListener("click", function () {
+          var unused = [];
+          listEl.querySelectorAll(".coupon-item:not(.used) .coupon-code").forEach(function (el) {
+            var v = (el.textContent || "").trim();
+            if (v) unused.push(v);
+          });
+          if (!unused.length) {
+            showToast("모든 쿠폰을 다 쓰셨어요!");
+            return;
+          }
+          copyText(unused.join("\n"), function (ok) {
+            if (ok) {
+              copyAllBtn.textContent = "✓ " + unused.length + "개 복사됨";
+              showToast("미사용 쿠폰 " + unused.length + "개 복사됨!");
+              setTimeout(function () { copyAllBtn.textContent = "전체 복사"; }, 1400);
+            } else {
+              if (allBox) allBox.classList.add("open");
+              showToast("길게 눌러 전체 복사해 주세요");
+            }
+          });
+        });
+        toolbar.insertBefore(btnWrap, toggleBtn);
+        btnWrap.appendChild(copyAllBtn);
+        btnWrap.appendChild(toggleBtn);
+      }
+
+      decorateRows();
+      if (window.MutationObserver) {
+        new MutationObserver(decorateRows).observe(listEl, { childList: true });
       }
     })();
   </script>
