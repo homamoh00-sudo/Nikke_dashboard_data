@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": 18,
-  "version_name": "1.2.11",
-  "updated_at": "2026-12-28 18:08 KST",
+  "version": 19,
+  "version_name": "1.2.12",
+  "updated_at": "2026-12-28 18:14 KST",
   "min_app_code": 2,
   "html": {
     "path": "index.html",
-    "sha256": "17680276291a6698454440c4e3128a6b7ebed10834f154f1cf49a927c2f30d25",
-    "size": 159439
+    "sha256": "2ad41fc2b57a61dad611006119a05318cc9167ab57c1ec39a69acc4723b6295a",
+    "size": 161570
   },
   "assets": [
     {
@@ -92,13 +92,13 @@
     },
     {
       "path": "assets/en_pickup_dorothy.jpg",
-      "sha256": "a2c27203d196b7bdb8688ac4d07465e09299e3aa0867dd02b0b2123c937fc69b",
-      "size": 218427
+      "sha256": "f0f1ced7b5264cccf6b26a4fcc7c580651e59f5d3c035da433f8f4f3c0b4c14e",
+      "size": 772211
     },
     {
       "path": "assets/en_pickup_snowwhite.jpg",
-      "sha256": "aabe3e0f1bceec78f1a8592601bddcac539600f7bb5091fd709531a9987a489d",
-      "size": 159480
+      "sha256": "c494b055432ede07ddde0b2bfdf5267e83f39bb15468835ec123395d020a8ae3",
+      "size": 500107
     },
     {
       "path": "assets/en_raid_rush.jpg",
@@ -107,8 +107,8 @@
     },
     {
       "path": "assets/en_skill_dorothy.jpg",
-      "sha256": "354c3fb3652a1b94930c3fa380879288c6f0e3b29a943e78977622aea550085b",
-      "size": 161991
+      "sha256": "6152ee6cc187288adc0215a9a163eb45e1f60a3bc33d09dfe255e97dd2c4e45c",
+      "size": 559316
     },
     {
       "path": "assets/en_special_bonus.jpg",
@@ -162,13 +162,13 @@
     },
     {
       "path": "assets/pickup_dorothy.jpg",
-      "sha256": "134a13b0e23ba6082ac0dbd30c6da9956ca600851abf778a16fffa9cabbd6cfe",
-      "size": 212534
+      "sha256": "1a6e4e3c499dd6c48c6bfade3037f9df1d7d8a9f18cc1efaf46b37d94804370e",
+      "size": 493207
     },
     {
       "path": "assets/pickup_snowwhite.jpg",
-      "sha256": "6a77b8c8402bd6ee6fc573581da584ec6a17bb3de363dd6a3585d142307383c4",
-      "size": 149608
+      "sha256": "7f9594bfb9a1dbd9f7c8bef24b693cca269be9d088cc496dbfc781e7ac28b204",
+      "size": 231567
     },
     {
       "path": "assets/raid_rush.jpg",
@@ -177,13 +177,23 @@
     },
     {
       "path": "assets/skill_dorothy.jpg",
-      "sha256": "35ae57fb73dfce7d0ee49db4bd1ef3562ef023248d227eaa88aa7fd070c0bb3e",
-      "size": 152959
+      "sha256": "39dcccce644dcb3e3f35a41c0b984a4f7f5a8f9b77c2da317bbb4116d22c17d8",
+      "size": 244584
     },
     {
       "path": "assets/skill_snowwhite.jpg",
-      "sha256": "e5a354472ac826f883d67c556ea460570121bccf7ed91909d6df740c2c04e90a",
-      "size": 145166
+      "sha256": "46cadf4e0627983a76b55581a0b0c94daf91a4b9c59383111af5e763b6ffe2cd",
+      "size": 427504
+    },
+    {
+      "path": "assets/skill_snowwhite_burst.jpg",
+      "sha256": "a3dfe423d4ed28a934930805cdce52a0fefb774d22fe1cdfc33bf5798d6ec727",
+      "size": 409415
+    },
+    {
+      "path": "assets/skill_snowwhite_s2.jpg",
+      "sha256": "94bd15f5c50e57ccbf1c350cc0ac51aa26b4c8e1a06301e994ad66f326eb62a2",
+      "size": 397847
     },
     {
       "path": "assets/special_bonus.jpg",

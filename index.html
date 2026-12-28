@@ -1549,11 +1549,38 @@
     }
     .lightbox.open { display: flex; }
     .lightbox img {
-      max-width: 100%;
-      max-height: 80vh;
+      max-width: 96vw;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
       border-radius: 10px;
       border: 1px solid var(--line-strong);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      background: #0d1624;
+    }
+    .lightbox-tabs {
+      display: none;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .lightbox-tabs.open { display: flex; }
+    .lightbox-tab {
+      appearance: none;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #f0f6fc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lightbox-tab.active {
+      background: #e8b84b;
+      border-color: #e8b84b;
+      color: #15120c;
     }
     .lightbox-cap { font-size: 12.5px; font-weight: 600; color: #f0f6fc; text-align: center; }
     .lightbox-close {
@@ -1658,17 +1685,14 @@
         </article>
 
         <article class="card">
-          <button class="art-btn" type="button" data-zoom="assets/skill_snowwhite.jpg" data-cap="스노우 화이트 : 헤비암즈 공식 방송 스킬 슬라이드 (1스킬 · 기본 스펙)" data-cap-en="Snow White: Heavy Arms official broadcast skill slide (KR · tap link below for EN Lv.10 details)">
+          <button class="art-btn" type="button" data-zoom="assets/skill_snowwhite.jpg" data-gallery="assets/skill_snowwhite.jpg|1스킬|Skill 1,assets/skill_snowwhite_s2.jpg|2스킬|Skill 2,assets/skill_snowwhite_burst.jpg|버스트|Burst" data-cap="스노우 화이트 : 헤비암즈 공식 스킬 슬라이드 (고화질)" data-cap-en="Snow White: Heavy Arms official skill slides (KR HD)">
             <img src="assets/skill_snowwhite.jpg" alt="스노우 화이트 : 헤비암즈 스킬 설명" data-i18n-alt="altSnowWhiteSkill" />
             <span class="badge-tl" data-i18n="badgeSkill">스킬 설명</span>
           </button>
           <div class="card-body">
             <h2 class="card-title" data-i18n="titleSwSkill">스화 스킬 정보</h2>
             <p class="card-sub" data-i18n="subSwSkill">세븐스 드워프 · 3버 화력형</p>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <button class="tiny-link-btn" type="button" data-zoom="assets/skill_snowwhite.jpg" data-cap="스노우 화이트 : 헤비암즈 공식 방송 스킬 슬라이드 (1스킬 · 기본 스펙)" data-cap-en="Snow White: Heavy Arms official broadcast skill slide (KR · tap Lv.10 details for EN)" data-i18n="linkSkill">스킬표 크게 보기 →</button>
-              <button class="tiny-link-btn" type="button" id="openSwSkillBtn" style="color:var(--text-muted);" data-i18n="linkSwSkillMini">Lv.10 상세</button>
-            </div>
+            <button class="tiny-link-btn" type="button" data-zoom="assets/skill_snowwhite.jpg" data-gallery="assets/skill_snowwhite.jpg|1스킬|Skill 1,assets/skill_snowwhite_s2.jpg|2스킬|Skill 2,assets/skill_snowwhite_burst.jpg|버스트|Burst" data-cap="스노우 화이트 : 헤비암즈 공식 스킬 슬라이드 (고화질)" data-cap-en="Snow White: Heavy Arms official skill slides (KR HD)" data-i18n="linkSkill">스킬표 크게 보기 →</button>
           </div>
         </article>
       </div>
@@ -2273,6 +2297,7 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 고화질 보기" data-i18n-aria="lightboxAria">
     <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-tabs" id="lightboxTabs" role="tablist" aria-label="스킬 슬라이드 선택"></div>
     <div class="lightbox-cap" id="lightboxCap"></div>
     <button class="lightbox-close" type="button" id="lightboxClose" data-i18n="lightboxClose">닫기</button>
   </div>
@@ -3000,10 +3025,11 @@
         syncMiniToggles();
       }));
 
-      // HD Lightbox
+      // HD Lightbox (with optional multi-slide switcher for S1/S2/Burst)
       const lb = document.getElementById("lightbox");
       const lbImg = document.getElementById("lightboxImg");
       const lbCap = document.getElementById("lightboxCap");
+      const lbTabs = document.getElementById("lightboxTabs");
       document.querySelectorAll("[data-zoom]").forEach(btn => {
         btn.addEventListener("click", () => {
           const cap = (lang === "en" ? (btn.dataset.capEn || btn.dataset.cap) : btn.dataset.cap) || "";
@@ -3014,9 +3040,35 @@
           } else if (lang === "en" && btn.dataset.zoomEn) {
             zoomSrc = btn.dataset.zoomEn;
           }
-          lbImg.src = zoomSrc;
-          lbImg.alt = cap;
-          lbCap.textContent = cap;
+          lbTabs.innerHTML = "";
+          if (btn.dataset.gallery) {
+            const slides = btn.dataset.gallery.split(",").map(s => {
+              const parts = s.split("|");
+              return { src: parts[0], ko: parts[1] || "", en: parts[2] || parts[1] || "" };
+            });
+            slides.forEach((sl, idx) => {
+              const tb = document.createElement("button");
+              tb.type = "button";
+              tb.className = "lightbox-tab" + (idx === 0 ? " active" : "");
+              tb.textContent = lang === "en" ? sl.en : sl.ko;
+              tb.addEventListener("click", () => {
+                lbImg.src = sl.src;
+                lbImg.alt = `${cap} · ${lang === "en" ? sl.en : sl.ko}`;
+                lbCap.textContent = `${cap} · ${lang === "en" ? sl.en : sl.ko}`;
+                lbTabs.querySelectorAll(".lightbox-tab").forEach((x, j) => x.classList.toggle("active", j === idx));
+              });
+              lbTabs.appendChild(tb);
+            });
+            lbTabs.classList.add("open");
+            lbImg.src = slides[0].src;
+            lbImg.alt = `${cap} · ${lang === "en" ? slides[0].en : slides[0].ko}`;
+            lbCap.textContent = `${cap} · ${lang === "en" ? slides[0].en : slides[0].ko}`;
+          } else {
+            lbTabs.classList.remove("open");
+            lbImg.src = zoomSrc;
+            lbImg.alt = cap;
+            lbCap.textContent = cap;
+          }
           lb.classList.add("open");
         });
       });
