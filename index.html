@@ -124,10 +124,39 @@
       align-items: center;
       gap: 6px;
       font-family: var(--font-num);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       color: var(--cyan);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 5px;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .season-pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex: 0 0 auto;
     }
 
     .bars { display: inline-flex; gap: 2.5px; }
@@ -1367,7 +1396,7 @@
     <header class="topbar">
       <div class="brand">
         <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>NIKKE · 2027 NEW YEAR</span>
+        <span data-i18n="brandTitle">니케 업데이트 대시보드</span>
       </div>
       <div class="topbar-right">
         <button class="lang-chip" type="button" id="langBtn" aria-label="영어로 전환">EN</button>
@@ -1376,6 +1405,7 @@
     </header>
 
     <div class="hero">
+      <div class="season-pill" data-i18n="seasonPill">현재 시즌 · 2027 신년 특별 방송</div>
       <div class="hero-line">
         <h1 id="heroTitle">신규 니케 · 무료 모집 · 쿠폰</h1>
       </div>
@@ -2054,6 +2084,8 @@
 
       const I18N_EN = {
         // Header / tabs
+        brandTitle: "NIKKE Update Dashboard",
+        seasonPill: "Season · 2027 New Year Special",
         navAria: "NIKKE Update Dashboard tabs",
         tab0Lbl: "Pickup & Codes",
         tab1Lbl: "Recruit & Skins",
