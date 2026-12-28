@@ -1665,7 +1665,10 @@
           <div class="card-body">
             <h2 class="card-title" data-i18n="titleSwSkill">스화 스킬 정보</h2>
             <p class="card-sub" data-i18n="subSwSkill">세븐스 드워프 · 3버 화력형</p>
-            <button class="tiny-link-btn" type="button" id="openSwSkillBtn" data-i18n="linkSwSkill">전체 스킬(Lv.10) 보기 →</button>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button class="tiny-link-btn" type="button" data-zoom="assets/skill_snowwhite.jpg" data-cap="스노우 화이트 : 헤비암즈 공식 방송 스킬 슬라이드 (1스킬 · 기본 스펙)" data-cap-en="Snow White: Heavy Arms official broadcast skill slide (KR · tap Lv.10 details for EN)" data-i18n="linkSkill">스킬표 크게 보기 →</button>
+              <button class="tiny-link-btn" type="button" id="openSwSkillBtn" style="color:var(--text-muted);" data-i18n="linkSwSkillMini">Lv.10 상세</button>
+            </div>
           </div>
         </article>
       </div>
@@ -2377,7 +2380,7 @@
         altSnowWhiteSkill: "Snow White: Heavy Arms skill info",
         titleSwSkill: "Snow White Skill Chart",
         subSwSkill: "Seven Dwarves · Burst 3 Attacker",
-        linkSwSkill: "Full skills (Lv.10) →",
+        linkSwSkillMini: "Lv.10",
         swModalTitle: "Snow White: Heavy Arms Skills",
         swModalSub: "SSR Pilgrim · Goddess · SR · Water · Burst 3 (40s) · Lv.10",
         swS1Tag: "Skill 1",
