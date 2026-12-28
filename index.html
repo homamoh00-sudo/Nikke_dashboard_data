@@ -660,6 +660,161 @@
     }
     .coupon-all-box.open { display: block; }
 
+    .coupon-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--line);
+    }
+    .coupon-view-all {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--cyan);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 4px 6px;
+      min-height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .coupon-view-all:active { background: var(--cyan-soft); }
+
+    /* Active Coupons Modal */
+    .cmodal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 20, 30, 0.58);
+      z-index: 75;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .cmodal-backdrop.open { display: flex; }
+    .cmodal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+      overflow: hidden;
+    }
+    .cmodal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .cmodal-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cmodal-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .cmodal-x {
+      appearance: none;
+      min-width: 32px;
+      min-height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cmodal-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cmodal-note {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-sub);
+      background: var(--cyan-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+    .cmodal-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .cmodal-tag {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-weight: 800;
+    }
+    .cmodal-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+    .cmodal-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .cmodal-link.primary {
+      grid-column: 1 / -1;
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+    .cmodal-foot {
+      padding: 9px 14px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+      display: flex;
+      justify-content: flex-end;
+    }
+
     /* Compact Chips & Steps */
     .chip-grid {
       display: flex;
@@ -1508,6 +1663,9 @@
         </div>
         <div class="coupon-list" id="couponList"></div>
         <div class="coupon-all-box" id="couponAllBox" aria-label="미사용 쿠폰 전체 목록" data-i18n-aria="couponAllAria"></div>
+        <div class="coupon-foot">
+          <button class="coupon-view-all" type="button" id="openAllCouponsBtn" data-i18n="couponViewAll">전체보기 →</button>
+        </div>
       </div>
     </section>
 
@@ -2065,6 +2223,30 @@
     <button class="lightbox-close" type="button" id="lightboxClose" data-i18n="lightboxClose">닫기</button>
   </div>
 
+  <div class="cmodal-backdrop" id="couponModal" role="dialog" aria-modal="true" aria-labelledby="cmodalTitle">
+    <div class="cmodal">
+      <div class="cmodal-head">
+        <div>
+          <h3 class="cmodal-title" id="cmodalTitle" data-i18n="cmodalTitle">현재 사용 가능 쿠폰 전체</h3>
+          <p class="cmodal-sub" id="cmodalSub">활성 5개 · 미사용 5개 · 확인 2026-12-28</p>
+        </div>
+        <button class="cmodal-x" type="button" id="closeCouponModalX" aria-label="닫기">×</button>
+      </div>
+      <div class="cmodal-body">
+        <div class="cmodal-note" id="cmodalNote" data-i18n="cmodalNote">상시/콜라보/방송 쿠폰을 모아 표시해요. 2026-12-28 기준 확인된 활성 코드는 아래 5종이며, 상시 코드는 현재 없음으로 확인됐어요.</div>
+        <div class="coupon-list" id="couponModalList"></div>
+        <div class="cmodal-links">
+          <a class="cmodal-link primary" href="https://www.blablalink.com/cdk" data-i18n="cmodalBlabla">Blablalink 쿠폰 입력 페이지 열기 ↗</a>
+          <a class="cmodal-link" href="https://www.prydwen.gg/nikke/codes" data-i18n="cmodalPrydwen">Prydwen 목록 ↗</a>
+          <a class="cmodal-link" href="https://gamewith.jp/nikke/article/show/371014" data-i18n="cmodalGamewith">GameWith 목록 ↗</a>
+        </div>
+      </div>
+      <div class="cmodal-foot">
+        <button class="btn-mini" type="button" id="closeCouponModalBtn" data-i18n="lightboxClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       // ---------------- KR / EN language ----------------
@@ -2114,6 +2296,12 @@
         couponUsedLbl: "Used",
         couponHint: "Long-press a code to copy",
         couponAllAria: "All unused codes",
+        couponViewAll: "View All →",
+        cmodalTitle: "All Active Codes",
+        cmodalNote: "All verified active regular, collab, and livestream codes. As of 2026-12-28, only the 5 New Year codes below are active (no regular codes active).",
+        cmodalBlabla: "Open Blablalink CDK Redemption ↗",
+        cmodalPrydwen: "Prydwen Codes ↗",
+        cmodalGamewith: "GameWith Codes ↗",
         // Tab 02
         altSpecialSelect: "Selective Recruitment",
         badgeSelectPaid: "Selective · Paid",
@@ -2475,6 +2663,94 @@
         const unused = COUPONS.filter(c => !getFlag(`nikke_cpn_${c}`));
         couponAllBox.textContent = unused.length ? unused.join("\n") : t("모든 쿠폰을 다 쓰셨어요!", "All codes used!");
       }
+      const COUPON_CHECKED_DATE = "2026-12-28";
+      const ALL_ACTIVE_COUPONS = [
+        { code: "DOROTHY2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
+        { code: "MATIS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
+        { code: "EDEN2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
+        { code: "COUNTERS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
+        { code: "GODDESS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" }
+      ];
+      const couponModalEl = document.getElementById("couponModal");
+      const couponModalListEl = document.getElementById("couponModalList");
+      const couponModalSubEl = document.getElementById("cmodalSub");
+      const openAllCouponsBtn = document.getElementById("openAllCouponsBtn");
+      function renderCouponModal() {
+        if (!couponModalListEl) return;
+        let unused = 0;
+        couponModalListEl.innerHTML = "";
+        ALL_ACTIVE_COUPONS.forEach((item, idx) => {
+          const key = `nikke_cpn_${item.code}`;
+          const isUsed = getFlag(key);
+          if (!isUsed) unused += 1;
+          const row = document.createElement("div");
+          row.className = "coupon-item" + (isUsed ? " used" : "");
+          const rewardTxt = lang === "en" ? (COUPON_REWARDS_EN[item.code] || item.rewardEn || "") : (COUPON_REWARDS[item.code] || item.rewardKo || "");
+          const srcTxt = lang === "en" ? item.srcEn : item.srcKo;
+          const left = document.createElement("div");
+          left.className = "coupon-left";
+          const num = document.createElement("span");
+          num.className = "coupon-idx";
+          num.textContent = String(idx + 1).padStart(2, "0");
+          const txtWrap = document.createElement("div");
+          txtWrap.className = "coupon-text";
+          const codeEl = document.createElement("span");
+          codeEl.className = "coupon-code";
+          codeEl.textContent = item.code;
+          txtWrap.appendChild(codeEl);
+          if (rewardTxt) {
+            const rw = document.createElement("span");
+            rw.className = "coupon-reward";
+            rw.textContent = rewardTxt;
+            txtWrap.appendChild(rw);
+          }
+          const meta = document.createElement("span");
+          meta.className = "cmodal-meta";
+          const tag = document.createElement("span");
+          tag.className = "cmodal-tag";
+          tag.textContent = srcTxt;
+          const exp = document.createElement("span");
+          exp.textContent = item.exp;
+          meta.appendChild(tag);
+          meta.appendChild(exp);
+          txtWrap.appendChild(meta);
+          left.appendChild(num);
+          left.appendChild(txtWrap);
+          row.appendChild(left);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "coupon-done-btn";
+          btn.textContent = isUsed ? t("✓ 완료", "✓ Done") : t("사용", "Mark");
+          btn.addEventListener("click", () => {
+            setFlag(key, !getFlag(key));
+            renderCoupons();
+            if (!isUsed) toast(t("사용 완료!", "Marked as used!"));
+          });
+          row.appendChild(btn);
+          couponModalListEl.appendChild(row);
+        });
+        if (couponModalSubEl) {
+          couponModalSubEl.textContent = t(
+            `활성 ${ALL_ACTIVE_COUPONS.length}개 · 미사용 ${unused}개 · 확인 ${COUPON_CHECKED_DATE}`,
+            `${ALL_ACTIVE_COUPONS.length} active · ${unused} unused · checked ${COUPON_CHECKED_DATE}`
+          );
+        }
+      }
+      function openCouponModal() {
+        renderCouponModal();
+        couponModalEl.classList.add("open");
+      }
+      function closeCouponModal() {
+        couponModalEl.classList.remove("open");
+      }
+      if (openAllCouponsBtn) openAllCouponsBtn.addEventListener("click", openCouponModal);
+      const closeX = document.getElementById("closeCouponModalX");
+      const closeB = document.getElementById("closeCouponModalBtn");
+      if (closeX) closeX.addEventListener("click", closeCouponModal);
+      if (closeB) closeB.addEventListener("click", closeCouponModal);
+      if (couponModalEl) couponModalEl.addEventListener("click", (e) => { if (e.target === couponModalEl) closeCouponModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && couponModalEl && couponModalEl.classList.contains("open")) closeCouponModal(); });
+
       function renderCoupons() {
         let used = 0;
         couponListEl.innerHTML = "";
@@ -2501,6 +2777,7 @@
         document.getElementById("couponUsedCount").textContent = `${used} / ${COUPONS.length}`;
         toggleAllBtn.textContent = couponAllBox.classList.contains("open") ? t("닫기", "Close") : t("모아보기", "View All");
         syncAllBox();
+        renderCouponModal();
       }
       toggleAllBtn.addEventListener("click", () => {
         const opened = couponAllBox.classList.toggle("open");
