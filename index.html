@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-view="simple">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -2002,6 +2002,385 @@
       line-height: 1.35;
       color: var(--cyan);
     }
+
+    /* ===== Simple / Full view mode (v1.2.20) ===== */
+    .brand-short { display: none; }
+    .view-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      min-height: 28px;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-card);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .view-chip .vm-seg {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+    .view-chip .vm-seg.on { background: var(--cyan); color: #ffffff; }
+    .view-chip:active { transform: scale(0.95); }
+
+    /* Simple-only elements are hidden in Full mode */
+    .s-only { display: none; }
+
+    /* Simple mode (option B: minimal card feed, default) */
+    html[data-view="simple"] {
+      --bg-top: #f8f6f0;
+      --bg-mid: #f8f6f0;
+      --bg-bot: #f8f6f0;
+      --glow-a: rgba(0, 0, 0, 0);
+      --glow-b: rgba(0, 0, 0, 0);
+      --panel: #ffffff;
+      --panel-inset: #faf8f2;
+      --panel-ribbon: #ffffff;
+      --line: #e6e0ce;
+      --line-strong: #d2cab1;
+      --text: #1d1a14;
+      --text-sub: #5c5646;
+      --text-muted: #7a7363;
+      --cyan: #0e3a53;
+      --cyan-soft: rgba(14, 58, 83, 0.08);
+      --gold: #7d4900;
+      --gold-soft: rgba(168, 98, 0, 0.1);
+      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    }
+    html[data-view="simple"] .app { padding: 14px 14px calc(26px + env(safe-area-inset-bottom)); max-width: 720px; }
+    html[data-view="simple"] .topbar { margin-bottom: 12px; }
+    html[data-view="simple"] .brand { font-size: 16px; color: #0e3a53; gap: 7px; }
+    html[data-view="simple"] .brand-full { display: none; }
+    html[data-view="simple"] .brand-short { display: inline; }
+    html[data-view="simple"] .bars { gap: 2.5px; }
+    html[data-view="simple"] .bars i { width: 3.5px; height: 13px; }
+    html[data-view="simple"] .bars i:nth-child(2) { height: 10px; opacity: 0.75; }
+    html[data-view="simple"] .bars i:nth-child(3) { height: 15px; background: #1b739c; }
+    html[data-view="simple"] .hero,
+    html[data-view="simple"] #noticeBanner,
+    html[data-view="simple"] #pageNo { display: none !important; }
+    html[data-view="simple"] .tiny-link-btn { display: none; }
+
+    /* Simple underline tabs */
+    html[data-view="simple"] .tabs {
+      display: flex;
+      gap: 16px;
+      border: 0;
+      border-bottom: 1px solid #e3decb;
+      margin-bottom: 14px;
+      padding: 0 2px;
+      overflow: hidden;
+    }
+    html[data-view="simple"] .tab-btn {
+      flex: 0 0 auto;
+      min-height: 0;
+      border: 0;
+      border-bottom: 2.5px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      padding: 8px 2px 9px;
+      text-align: left;
+      color: #7a7363;
+    }
+    html[data-view="simple"] .tab-btn .num,
+    html[data-view="simple"] .tab-btn .lbl { display: none; }
+    html[data-view="simple"] .tab-btn .tab-s {
+      display: inline;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #7a7363;
+      white-space: nowrap;
+    }
+    html[data-view="simple"] .tab-btn[aria-selected="true"] {
+      background: transparent;
+      border-color: transparent;
+      border-bottom-color: #0e3a53;
+      box-shadow: none;
+    }
+    html[data-view="simple"] .tab-btn[aria-selected="true"] .tab-s { color: #0e3a53; }
+
+    /* Simple notice hero card */
+    html[data-view="simple"] .s-notice {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 12px 14px;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      background: #ffffff;
+      border: 1px solid #e6e0ce;
+      border-radius: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      -webkit-tap-highlight-color: transparent;
+    }
+    html[data-view="simple"] .s-notice:active { filter: brightness(0.98); }
+    html[data-view="simple"] .s-notice.live .sn-pill { background: #8f1d30; }
+    .sn-left { min-width: 0; display: block; }
+    .sn-kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0e5573;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .sn-title { display: block; font-size: 15px; font-weight: 800; color: #1d1a14; line-height: 1.25; }
+    .sn-sub { display: block; font-size: 11.5px; font-weight: 600; color: #5c5646; margin-top: 2px; line-height: 1.3; }
+    .sn-pill {
+      flex: none;
+      background: #0e3a53;
+      color: #ffffff;
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 15px;
+      border-radius: 12px;
+      padding: 8px 11px;
+      text-align: center;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+    .sn-pill small {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      opacity: 0.85;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Simple section head + summary rows + buttons */
+    html[data-view="simple"] .s-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 2px 0 8px;
+    }
+    .s-head h3 { margin: 0; font-size: 14px; font-weight: 800; color: #1d1a14; letter-spacing: -0.01em; }
+    .s-head-meta { font-size: 11px; font-weight: 700; color: #6c6452; text-align: right; white-space: nowrap; }
+    .s-head-meta .tz-local { font-size: 10px; color: #0e5573; white-space: normal; }
+    html[data-view="simple"] .s-row {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      margin: 0 0 8px;
+      padding: 12px 14px;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      background: #ffffff;
+      border: 1px solid #e6e0ce;
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      -webkit-tap-highlight-color: transparent;
+    }
+    html[data-view="simple"] .s-row:active { filter: brightness(0.98); }
+    .sr-left { min-width: 0; display: block; }
+    .sr-title { display: block; font-size: 13.5px; font-weight: 800; color: #1d1a14; line-height: 1.25; }
+    .sr-sub { display: block; font-size: 11px; font-weight: 600; color: #6c6452; margin-top: 2px; line-height: 1.3; }
+    .sr-val {
+      flex: none;
+      font-family: var(--font-num);
+      font-size: 16px;
+      font-weight: 800;
+      color: #0e3a53;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+    .sr-val .sr-arrow, .sr-val #simpleOfflineArrow { font-family: var(--font-sans); font-weight: 800; }
+    html[data-view="simple"] .s-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef5f8;
+      color: #0e3a53;
+      border: 1px solid #c3dce6;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html[data-view="simple"] .s-btn:active { filter: brightness(0.96); }
+
+    /* Simple cards & section rhythm */
+    html[data-view="simple"] .card {
+      border-radius: 16px;
+      border-color: #e6e0ce;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    html[data-view="simple"] .sec-head { margin: 14px 0 8px; }
+    html[data-view="simple"] .sec-title { font-size: 14px; }
+    html[data-view="simple"] .sec-title::before { display: none; }
+    html[data-view="simple"] .sec-meta { font-size: 11px; color: #6c6452; }
+    html[data-view="simple"] .badge-tl {
+      left: 10px;
+      top: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 0;
+      background: #1b170e;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+    html[data-view="simple"] .ribbon {
+      background: #ffffff;
+      border: 1px solid #e6e0ce;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-top: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    html[data-view="simple"] .note-strip {
+      background: #ffffff;
+      border: 1px solid #e6e0ce;
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 11.5px;
+      margin-top: 10px;
+    }
+
+    /* Tab 01 — Pickup feed (option B mockup) */
+    html[data-view="simple"] #tab-0 > .sec-head,
+    html[data-view="simple"] #tab-0 > .ribbon,
+    html[data-view="simple"] #tab-0 #couponCard { display: none; }
+    html[data-view="simple"] #tab-0 > .grid-2m {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 0 !important;
+      margin-bottom: 10px;
+    }
+    html[data-view="simple"] #tab-0 > .grid-2m > .card { display: none; }
+    html[data-view="simple"] #tab-0 > .grid-2m > .card:first-child { display: block; }
+    html[data-view="simple"] #tab-0 > .grid-2m > .card:first-child .art-btn { aspect-ratio: 16 / 8.2; }
+    html[data-view="simple"] #tab-0 > .grid-2m > .card:first-child > .card-body,
+    html[data-view="simple"] #tab-2 > .grid-2m > .card:first-child > .card-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 10px;
+      row-gap: 2px;
+      align-items: center;
+      padding: 11px 13px;
+    }
+    html[data-view="simple"] #tab-0 > .grid-2m > .card:first-child > .card-body .card-title,
+    html[data-view="simple"] #tab-2 > .grid-2m > .card:first-child > .card-body .card-title {
+      grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 800;
+    }
+    html[data-view="simple"] #tab-0 > .grid-2m > .card:first-child > .card-body .card-sub,
+    html[data-view="simple"] #tab-2 > .grid-2m > .card:first-child > .card-body .card-sub {
+      grid-column: 1; grid-row: 2; margin-top: 0; font-size: 11.5px;
+    }
+    html[data-view="simple"] #tab-0 > .grid-2m > .card:first-child > .card-body .s-btn,
+    html[data-view="simple"] #tab-2 > .grid-2m > .card:first-child > .card-body .s-btn {
+      grid-column: 2; grid-row: 1 / span 2;
+    }
+    html[data-view="simple"] #tab-0 #pullsWrap { display: none; }
+    html[data-view="simple"] #tab-0 #pullsWrap.s-open { display: grid; margin-top: 2px; margin-bottom: 10px; }
+
+    /* Tab 02 — Recruit & Skins */
+    html[data-view="simple"] #tab-1 .grid-2m,
+    html[data-view="simple"] #tab-1 .grid-3m { grid-template-columns: 1fr; gap: 10px; }
+    html[data-view="simple"] #tab-1 .art-btn { aspect-ratio: 16 / 8.2; }
+    html[data-view="simple"] #tab-1 .card-body { padding: 11px 13px; }
+    html[data-view="simple"] #tab-1 .card-title { font-size: 15px; }
+    html[data-view="simple"] #tab-1 .grid-3m .card-body { padding: 10px 13px 12px !important; }
+    html[data-view="simple"] #tab-1 .grid-3m .card-body > div:first-child { font-size: 12px !important; color: #5c5646 !important; }
+    html[data-view="simple"] #tab-1 .grid-3m .card-body > div:nth-child(2) { font-size: 15px !important; margin-top: 2px; }
+    html[data-view="simple"] #tab-1 .grid-3m .wish-btn { margin-top: 8px; min-height: 38px; font-size: 12px; border-radius: 10px; }
+    html[data-view="simple"] #tab-1 .step-btn { min-height: 44px; }
+    html[data-view="simple"] #tab-1 .chip-btn { min-height: 36px; padding: 5px 10px; }
+
+    /* Tab 03 — Raid & Content */
+    html[data-view="simple"] #tab-2.active { display: flex; flex-direction: column; }
+    html[data-view="simple"] #tab-2 > .sec-head:not(#secSeason2) { display: none; }
+    html[data-view="simple"] #tab-2 > .grid-2m { grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+    html[data-view="simple"] #tab-2 > .coop-grid > .card:nth-child(2),
+    html[data-view="simple"] #tab-2 > .rr-grid > .card:nth-child(2) { display: none; }
+    html[data-view="simple"] #tab-2 > .grid-2m > .card:first-child .art-btn { aspect-ratio: 16 / 8.2; }
+    html[data-view="simple"] #tab-2 > .ribbon { margin-top: 0; margin-bottom: 10px; }
+    html[data-view="simple"] #tab-2 > .grid-2m.story-grid { display: none; }
+    html[data-view="simple"] #tab-2 > .grid-2m.story-grid.s-open { display: grid; }
+    html[data-view="simple"] #tab-2 > .card.treasure-h { display: none; margin-top: 0; margin-bottom: 10px; }
+    html[data-view="simple"] #tab-2 > .card.treasure-h.s-open { display: grid; }
+    html[data-view="simple"] #tab-2 > .coop-grid { order: 1; }
+    html[data-view="simple"] #tab-2 > .ribbon:not(#raidRushRibbon) { order: 2; }
+    html[data-view="simple"] #tab-2 > .rr-grid { order: 3; }
+    html[data-view="simple"] #tab-2 > #raidRushRibbon { order: 4; }
+    html[data-view="simple"] #simpleStoryRow { order: 5; }
+    html[data-view="simple"] #tab-2 > .story-grid { order: 6; }
+    html[data-view="simple"] #simpleTreasureRow { order: 7; }
+    html[data-view="simple"] #tab-2 > .treasure-h { order: 8; }
+    html[data-view="simple"] #secSeason2 { order: 9; }
+    html[data-view="simple"] #tab-2 > #collabGrid { order: 10; }
+    html[data-view="simple"] #tab-2 > .note-strip { margin-top: 0; margin-bottom: 10px; }
+    html[data-view="simple"] #tab-2 > .note-strip[data-i18n-html="noteMaint"] { order: 11; }
+    html[data-view="simple"] #tab-2 > .note-strip[data-i18n-html="noteBlablalink"] { order: 12; }
+
+    /* Tab 04 — Events & QoL */
+    html[data-view="simple"] #tab-3.active { display: flex; flex-direction: column; gap: 10px; }
+    html[data-view="simple"] #tab-3 > .grid-2m { grid-template-columns: 1fr; gap: 10px; }
+    html[data-view="simple"] #tab-3 > #tab3OfflineGrid { display: contents; }
+    html[data-view="simple"] #tab-3 > .sec-head { margin: 4px 0 0; }
+    html[data-view="simple"] #tab-3 > .note-strip { margin-top: 0; }
+    html[data-view="simple"] #tab-3 > .concert-row { margin-top: 0; }
+    html[data-view="simple"] #simpleOfflineToggle { order: 9; }
+    html[lang="en"][data-view="simple"] #tab-3:not(.s-off-open) .s-offline-item { display: none; }
+    html[lang="en"][data-view="simple"] #tab-3 > #enKeyTimes { order: 1; }
+    html[lang="en"][data-view="simple"] #tab-3 > .s-sys-head { order: 2; }
+    html[lang="en"][data-view="simple"] #tab-3 > #tab3SysGrid { order: 3; }
+    html[lang="en"][data-view="simple"] #tab-3 .s-tracing { order: 4; }
+    html[lang="en"][data-view="simple"] #tab-3 > .note-strip[data-i18n-html="noteEmblem"] { order: 5; }
+    html[lang="en"][data-view="simple"] #tab-3 .card.s-offline-item { order: 10; }
+    html[lang="en"][data-view="simple"] #tab-3 > .sec-head.s-offline-item { order: 11; }
+    html[lang="en"][data-view="simple"] #tab-3 > #tab3ConcertGrid { order: 12; }
+    html[lang="en"][data-view="simple"] #tab-3 > .concert-row { order: 13; }
+
+    /* Tab 05 — Stats */
+    html[data-view="simple"] #tab-4 .card-pad { padding: 11px 13px; }
+    html[data-view="simple"] .kpi-box { border-radius: 14px; padding: 10px 6px; border-color: #e6e0ce; }
+    html[data-view="simple"] #tab-4 .guide-link { border-radius: 12px; border-color: #e6e0ce; }
+
+    /* Links directory collapsed in Simple */
+    html[data-view="simple"] .links-panel { display: none; }
+    html[data-view="simple"] .links-panel.s-open { display: block; margin-top: 10px; }
+    html[data-view="simple"] .guide-link { border-radius: 12px; border-color: #e6e0ce; }
   </style>
 </head>
 <body>
@@ -2009,9 +2388,14 @@
     <header class="topbar">
       <div class="brand">
         <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span data-i18n="brandTitle">니케 업데이트 대시보드</span>
+        <span class="brand-full" data-i18n="brandTitle">니케 업데이트 대시보드</span>
+        <span class="brand-short" data-i18n="brandShort">니케 업데이트</span>
       </div>
       <div class="topbar-right">
+        <button class="view-chip" type="button" id="viewModeBtn" aria-label="전체 모드로 전환">
+          <span class="vm-seg on" data-view="simple" data-i18n="viewSimple">심플</span>
+          <span class="vm-seg" data-view="full" data-i18n="viewFull">전체</span>
+        </button>
         <button class="lang-chip" type="button" id="langBtn" aria-label="영어로 전환">EN</button>
         <div class="page-no" id="pageNo">01 / 05</div>
       </div>
@@ -2036,24 +2420,37 @@
 
     <nav class="tabs" role="tablist" aria-label="니케 업데이트 대시보드 탭" data-i18n-aria="navAria">
       <button class="tab-btn" role="tab" aria-selected="true" data-tab="0" data-no="01 / 05" data-title="신규 니케 · 무료 모집 · 쿠폰" data-sub="신년 픽업 일정과 무료 모집 보상 한눈에 보기 (이미지 탭→고화질)" data-title-en="New Nikke · Free Pulls · Codes" data-sub-en="New Year pickup schedule and free pull rewards at a glance (tap an image for HD)">
-        <span class="num">01</span><span class="lbl" data-i18n="tab0Lbl">픽업·쿠폰</span>
+        <span class="num">01</span><span class="lbl" data-i18n="tab0Lbl">픽업·쿠폰</span><span class="tab-s" data-i18n="tabShort0">픽업</span>
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="1" data-no="02 / 05" data-title="모집 · 코스튬" data-sub="선택 확정 · STEP UP 모집과 신규·복각 코스튬" data-title-en="Special Recruit · Skins" data-sub-en="Selective Recruitment · STEP UP recruit and new / rerun skins">
-        <span class="num">02</span><span class="lbl" data-i18n="tab1Lbl">모집·코스튬</span>
+        <span class="num">02</span><span class="lbl" data-i18n="tab1Lbl">모집·코스튬</span><span class="tab-s" data-i18n="tabShort1">모집</span>
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="2" data-no="03 / 05" data-title="레이드 · 신규 콘텐츠" data-sub="스토리 · 애장품 · 시즌 2 및 콜라보 소식" data-title-en="Raid Rush · New Content" data-sub-en="Story · Treasures · Season 2 & collab news">
-        <span class="num">03</span><span class="lbl" data-i18n="tab2Lbl">레이드·정보</span>
+        <span class="num">03</span><span class="lbl" data-i18n="tab2Lbl">레이드·정보</span><span class="tab-s" data-i18n="tabShort2">레이드</span>
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="3" data-no="04 / 05" data-title="개선사항 · 오프라인 이벤트" data-sub="지휘관 생일 · 프로필 · 옥외광고 · 오케스트라 콘서트" data-title-en="QoL Updates · Offline Events" data-sub-en="Commander Birthday · Profile · Outdoor Ads · Orchestra Concert">
-        <span class="num">04</span><span class="lbl" data-i18n="tab3Lbl">개선사항·행사</span>
+        <span class="num">04</span><span class="lbl" data-i18n="tab3Lbl">개선사항·행사</span><span class="tab-s" data-i18n="tabShort3">행사</span>
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="4" data-no="05 / 05" data-title="유레 · 솔레 랭킹 &amp; 서버 분포" data-sub="Enikk · einkk.app · kakao.gg · wiki3.jp 공개 통계 (2026-12)" data-title-en="Union Raid · Solo Raid Rankings &amp; Server Distribution" data-sub-en="Public stats from Enikk · einkk.app · kakao.gg · wiki3.jp (Dec 2026)">
-        <span class="num">05</span><span class="lbl" data-i18n="tab4Lbl">랭킹·분포</span>
+        <span class="num">05</span><span class="lbl" data-i18n="tab4Lbl">랭킹·분포</span><span class="tab-s" data-i18n="tabShort4">랭킹</span>
       </button>
     </nav>
 
+    <button class="s-notice s-only" type="button" id="simpleNoticeCard" aria-label="서버 점검 및 업데이트 내역 보기">
+      <span class="sn-left">
+        <span class="sn-kicker" id="simpleNoticeKicker">다음 업데이트 점검</span>
+        <span class="sn-title" id="simpleNoticeTitle">12/31(목) 11:00~18:00</span>
+        <span class="sn-sub" id="simpleNoticeSub">탭해서 공지·변경 내역 보기</span>
+      </span>
+      <span class="sn-pill" id="simpleNoticePill">D-2<small>패치</small></span>
+    </button>
+
     <!-- TAB 01: 픽업 · 무료 모집 · 쿠폰 (한 화면 밀집!) -->
     <section class="panel-view active" id="tab-0" role="tabpanel">
+      <div class="s-head s-only">
+        <h3 data-i18n="secNewBanners">신년 픽업 배너</h3>
+        <span class="s-head-meta" id="simplePickupRange">1/1~1/22</span>
+      </div>
       <div class="grid-2m">
         <article class="card">
           <button class="art-btn" type="button" data-zoom="assets/pickup_dorothy.jpg" data-zoom-en="assets/en_pickup_dorothy.jpg" data-cap="도로시 : 갓데스 — SSR 필그림 · SMG 그레이트풀 오즈 · 수냉 · 2버스트 · 지원형" data-cap-en="Dorothy: Goddess — SSR Pilgrim · SMG Grateful Oz · Water · Burst 2 · Supporter">
@@ -2064,6 +2461,7 @@
             <h2 class="card-title" data-i18n="titleDorothy">도로시 : 갓데스</h2>
             <p class="card-sub" data-i18n="subDorothy">필그림 · SMG · 수냉 · 2버 지원</p>
             <button class="tiny-link-btn" type="button" data-zoom="assets/pickup_dorothy.jpg" data-zoom-en="assets/en_pickup_dorothy.jpg" data-cap="도로시 : 갓데스 — SSR 필그림 · SMG 그레이트풀 오즈 · 수냉 · 2버스트 · 지원형" data-cap-en="Dorothy: Goddess — SSR Pilgrim · SMG Grateful Oz · Water · Burst 2 · Supporter" data-i18n="linkZoomBanner">배너 크게 보기 →</button>
+            <button class="s-btn s-only" type="button" data-zoom="assets/skill_dorothy.jpg" data-zoom-en="assets/en_skill_dorothy.jpg" data-cap="도로시 : 갓데스 스킬 정보 (고화질)" data-cap-en="Dorothy: Goddess skill info (HD)" data-i18n="simpleSkillsBtn">스킬 →</button>
           </div>
         </article>
 
@@ -2095,6 +2493,7 @@
             <h2 class="card-title" data-i18n="titleSnowWhite">스노우 화이트 : 헤비암즈</h2>
             <p class="card-sub" data-i18n="subSnowWhite">필그림 · SR · 수냉 · 3버 화력</p>
             <button class="tiny-link-btn" type="button" data-zoom="assets/pickup_snowwhite.jpg" data-zoom-en="assets/en_pickup_snowwhite.jpg" data-cap="스노우 화이트 : 헤비암즈 — 신년 스페셜 재등장" data-cap-en="Snow White: Heavy Arms — New Year special rerun" data-i18n="linkZoomBanner">배너 크게 보기 →</button>
+            <button class="s-btn s-only" type="button" data-zoom="assets/skill_snowwhite.jpg" data-gallery="assets/skill_snowwhite.jpg|1스킬|Skill 1,assets/skill_snowwhite_s2.jpg|2스킬|Skill 2,assets/skill_snowwhite_burst.jpg|버스트|Burst" data-cap="스노우 화이트 : 헤비암즈 공식 스킬 슬라이드 (고화질)" data-cap-en="Snow White: Heavy Arms official skill slides (KR HD)" data-i18n="simpleSkillsBtn">스킬 →</button>
           </div>
         </article>
 
@@ -2116,7 +2515,15 @@
         <span class="sec-meta ok" id="pullProgressText">수령 0 / 4</span>
       </div>
 
-      <div class="card pulls-wrap">
+      <button class="s-row s-only" type="button" id="simplePullsRow" aria-expanded="false">
+        <span class="sr-left">
+          <span class="sr-title" data-i18n="simplePullsTitle">무료 뽑기 체크리스트</span>
+          <span class="sr-sub"><span data-i18n="simplePullsSub">메일·이벤트 보상 체크</span> · <span id="simplePullsProg">0/4</span></span>
+        </span>
+        <span class="sr-val"><span data-i18n-auto="pulls">115회+</span> <span class="sr-arrow">→</span></span>
+      </button>
+
+      <div class="card pulls-wrap" id="pullsWrap">
         <div class="pulls-stat">
           <span class="lbl" data-i18n="pullsTotalLbl">총 무료 모집</span>
           <span class="big" data-i18n-auto="pulls">115회+</span>
@@ -2143,12 +2550,20 @@
         </div>
       </div>
 
+      <button class="s-row s-only" type="button" id="simpleCouponsRow">
+        <span class="sr-left">
+          <span class="sr-title" data-i18n="simpleCouponsTitle">사용 가능한 쿠폰</span>
+          <span class="sr-sub" data-i18n="simpleCouponsSub">신년 코드 5종 · 탭해서 확인</span>
+        </span>
+        <span class="sr-val"><span id="simpleCouponCount">5</span> <span class="sr-arrow">→</span></span>
+      </button>
+
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="secCoupons">신년 쿠폰 5종</h2>
         <span class="sec-meta gold">~ 1/27 23:59</span>
       </div>
 
-      <div class="card card-pad">
+      <div class="card card-pad" id="couponCard">
         <div class="coupon-toolbar">
           <span class="coupon-count"><span data-i18n="couponUsedLbl">사용</span> <strong id="couponUsedCount">0 / 5</strong> · <span id="couponCountHint" data-i18n="couponHint">코드 길게 눌러 복사</span></span>
           <button class="btn-mini" type="button" id="toggleAllUnused">모아보기</button>
@@ -2261,7 +2676,7 @@
 
     <!-- TAB 03: 레이드 러시 · 신규 콘텐츠 -->
     <section class="panel-view" id="tab-2" role="tabpanel">
-      <div class="grid-2m">
+      <div class="grid-2m story-grid">
         <article class="card">
           <button class="art-btn" type="button" data-zoom="assets/hero_fte.jpg" data-zoom-en="assets/en_hero_fte.jpg" data-cap="12/31 신규 풀 보이스 스토리 — FAIRY TALE'S END" data-cap-en="12/31 new full-voice story — FAIRY TALE'S END">
             <img src="assets/hero_fte.jpg" data-src-en="assets/en_hero_fte.jpg" alt="FAIRY TALE'S END 키비주얼" data-i18n-alt="altFte" />
@@ -2290,7 +2705,7 @@
         <span class="sec-meta" data-i18n="coopDateMeta">1/1 12:00 ~ 1/3 23:59</span>
       </div>
 
-      <div class="grid-2m">
+      <div class="grid-2m coop-grid">
         <article class="card">
           <button class="art-btn" type="button" data-zoom="assets/boss_chatterbox.jpg" data-cap="협동작전 보스 — 토커티브 (작열 코드 · 약점 수냉)" data-cap-en="Co-op Operation Boss — Chatterbox (Fire · Weak to Water)">
             <img src="assets/boss_chatterbox.jpg" alt="협동작전 보스 토커티브" data-i18n-alt="altCoopBoss" />
@@ -2300,6 +2715,7 @@
             <h3 class="card-title" data-i18n="titleCoopBoss">토커티브 (Chatterbox)</h3>
             <p class="card-sub" data-i18n="subCoopBoss">타일런트 · 작열 → 약점 수냉</p>
             <button class="tiny-link-btn" type="button" data-zoom="assets/boss_chatterbox.jpg" data-cap="협동작전 보스 — 토커티브 (작열 코드 · 약점 수냉)" data-cap-en="Co-op Operation Boss — Chatterbox (Fire · Weak to Water)" data-i18n="linkZoomBoss">보스 크게 보기 →</button>
+            <button class="s-btn s-only" type="button" id="simpleCoopBtn" data-i18n="simpleCoopBtn">기믹·조합 →</button>
           </div>
         </article>
 
@@ -2337,7 +2753,7 @@
         <span class="sec-meta" data-i18n="raidRushMeta">12/31 ~ 1/28</span>
       </div>
 
-      <div class="grid-2m">
+      <div class="grid-2m rr-grid">
         <article class="card">
           <button class="art-btn" type="button" data-zoom="assets/raid_rush.jpg" data-zoom-en="assets/en_raid_rush.jpg" data-cap="신규 콘텐츠 — 레이드 러시 (2026 솔로 레이드 보스 12종 전원 등장)" data-cap-en="New content — Raid Rush (all 12 Solo Raid bosses from 2026)">
             <img src="assets/raid_rush.jpg" data-src-en="assets/en_raid_rush.jpg" alt="레이드 러시" data-i18n-alt="altRaidRush" />
@@ -2347,6 +2763,7 @@
             <h3 class="card-title" data-i18n="titleRaidRush">레이드 러시</h3>
             <p class="card-sub" data-i18n-html="raidRushSub"><strong>개인</strong> 속성별 5개 합산 · <strong>유니온</strong> 상위 15명</p>
             <button class="tiny-link-btn" type="button" data-zoom="assets/raid_rush.jpg" data-zoom-en="assets/en_raid_rush.jpg" data-cap="신규 콘텐츠 — 레이드 러시 (2026 솔로 레이드 보스 12종 전원 등장)" data-cap-en="New content — Raid Rush (all 12 Solo Raid bosses from 2026)" data-i18n="linkZoomBanner">배너 크게 보기 →</button>
+            <button class="s-btn s-only" type="button" id="simpleRrBtn" data-i18n="simpleRrBtn">보스 12종 →</button>
           </div>
         </article>
 
@@ -2396,11 +2813,11 @@
         </div>
       </article>
 
-      <div class="sec-head">
+      <div class="sec-head" id="secSeason2">
         <h2 class="sec-title" data-i18n="secSeason2">시즌 2 · 신규 콜라보 · GS25</h2>
       </div>
 
-      <div class="grid-2m">
+      <div class="grid-2m" id="collabGrid">
         <article class="card">
           <button class="art-btn" type="button" data-zoom="assets/collab_teaser.jpg" data-zoom-en="assets/en_collab_teaser.jpg" data-cap="신규 콜라보 예고 — NIKKE × ?" data-cap-en="New collab teaser — NIKKE × ?">
             <img src="assets/collab_teaser.jpg" data-src-en="assets/en_collab_teaser.jpg" alt="신규 콜라보 티저" data-i18n-alt="altCollabTeaser" />
@@ -2432,16 +2849,31 @@
       <div class="note-strip" data-i18n-html="noteBlablalink">
         <strong style="color:var(--cyan);">Blablalink 새해 이벤트</strong> · 「갓데스의 메시지」 이스터에그 — 한정 장식 · 쥬얼 · LiPass 코인 등
       </div>
+
+      <button class="s-row s-only" type="button" id="simpleStoryRow" aria-expanded="false">
+        <span class="sr-left">
+          <span class="sr-title">FAIRY TALE'S END</span>
+          <span class="sr-sub" data-i18n="simpleStorySub">12/31 신규 스토리 · 풀 보이스 · ~1/21</span>
+        </span>
+        <span class="sr-val"><span data-i18n="simpleViewBtn">보기</span> <span class="sr-arrow">→</span></span>
+      </button>
+      <button class="s-row s-only" type="button" id="simpleTreasureRow" aria-expanded="false">
+        <span class="sr-left">
+          <span class="sr-title" data-i18n="titleTreasure">애장품 업데이트</span>
+          <span class="sr-sub" data-i18n="simpleTreasureSub">티아 · D · 리타 · 율하 · 1월 말</span>
+        </span>
+        <span class="sr-val"><span data-i18n="simpleViewBtn">보기</span> <span class="sr-arrow">→</span></span>
+      </button>
     </section>
 
     <!-- TAB 04: 편의성 개선 · 오프라인 행사 -->
     <section class="panel-view" id="tab-3" role="tabpanel">
       <div class="note-strip tz-en" id="enKeyTimes"></div>
-      <div class="sec-head">
+      <div class="sec-head s-sys-head">
         <h2 class="sec-title" data-i18n="secSystem">인게임 시스템 개선</h2>
       </div>
 
-      <div class="grid-2m">
+      <div class="grid-2m" id="tab3SysGrid">
         <article class="card">
           <button class="art-btn" type="button" data-zoom="assets/sys_birthday.jpg" data-zoom-en="assets/en_sys_birthday.jpg" data-cap="지휘관 생일 축하 시스템 (1/1 05:00 이후 시작)" data-cap-en="Commander birthday system (starts after 1/1 05:00)">
             <img src="assets/sys_birthday.jpg" data-src-en="assets/en_sys_birthday.jpg" alt="지휘관 생일 축하 시스템" data-i18n-alt="altBirthday" />
@@ -2464,8 +2896,8 @@
         </article>
       </div>
 
-      <div class="grid-2m" style="margin-top:7px;">
-        <article class="card">
+      <div class="grid-2m" id="tab3OfflineGrid" style="margin-top:7px;">
+        <article class="card s-tracing">
           <button class="art-btn" type="button" data-zoom="assets/sys_tracing.jpg" data-zoom-en="assets/en_sys_tracing.jpg" data-cap="TRACING THE STARS — 신규 스킨 / 유료 앨범 10곡(1곡 무료) / 캐릭터 4명" data-cap-en="TRACING THE STARS — new skin / 10-song paid album (1 free) / 4 characters">
             <img src="assets/sys_tracing.jpg" data-src-en="assets/en_sys_tracing.jpg" alt="TRACING THE STARS" data-i18n-alt="altTracing" />
           </button>
@@ -2475,7 +2907,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card s-offline-item">
           <button class="art-btn" type="button" data-zoom="assets/offline_ad.jpg" data-cap="도로시 : 갓데스 스테인드글라스 옥외광고 (강남대로 · 홍대 인근)" data-cap-en="Dorothy: Goddess stained-glass outdoor ad (Gangnam-daero · near Hongdae)">
             <img src="assets/offline_ad.jpg" alt="도로시 스테인드글라스 옥외광고" data-i18n-alt="altOfflineAd" />
             <span class="badge-tl gold">12/28~1/10*</span>
@@ -2493,12 +2925,12 @@
         <strong style="color:var(--gold);">추가 개선</strong> · 선물 MAX · 영상 화질 선택 · 아케이드 <strong>AZX</strong> · 디오라마 로비(1/7)
       </div>
 
-      <div class="sec-head">
+      <div class="sec-head s-offline-item">
         <h2 class="sec-title" data-i18n="secConcert">오케스트라 콘서트 · 특전</h2>
         <span class="sec-meta">ECHOES OF ETERNITY</span>
       </div>
 
-      <div class="grid-2m">
+      <div class="grid-2m s-offline-item" id="tab3ConcertGrid">
         <article class="card">
           <button class="art-btn" type="button" data-zoom="assets/concert_info.jpg" data-zoom-en="assets/en_concert_info.jpg" data-cap="NIKKE 오케스트라 콘서트 일정 안내" data-cap-en="NIKKE Orchestra Concert schedule">
             <img src="assets/concert_info.jpg" data-src-en="assets/en_concert_info.jpg" alt="오케스트라 콘서트 안내" data-i18n-alt="altConcertInfo" />
@@ -2511,20 +2943,28 @@
         </article>
       </div>
 
-      <div class="concert-row">
+      <div class="concert-row s-offline-item">
         <div>
           <div class="place" data-i18n="concKrPlace">한국 · 고양아람누리 아람극장</div>
           <div class="time">3/20 19:00 · 3/21 14:00 / 18:00</div>
         </div>
         <button class="mini-toggle" type="button" data-toggle="nikke_wish_conc_kr">☆ 관심</button>
       </div>
-      <div class="concert-row">
+      <div class="concert-row s-offline-item">
         <div>
           <div class="place" data-i18n="concJpPlace">일본 · 파시피코 요코하마 국립대홀</div>
           <div class="time">1/9 14:00 / 18:30</div>
         </div>
         <button class="mini-toggle" type="button" data-toggle="nikke_wish_conc_jp">☆ 관심</button>
       </div>
+
+      <button class="s-row s-only tz-en" type="button" id="simpleOfflineToggle" aria-expanded="false">
+        <span class="sr-left">
+          <span class="sr-title" data-i18n="simpleOfflineTitle">한국 오프라인 이벤트 (선택)</span>
+          <span class="sr-sub" data-i18n="simpleOfflineSub">강남 옥외광고 · 고양·요코하마 콘서트</span>
+        </span>
+        <span class="sr-val" id="simpleOfflineArrow">▾</span>
+      </button>
     </section>
 
     <!-- TAB 05: 유레 · 솔레 랭킹 & 서버별 유저 분포도 -->
@@ -2735,6 +3175,13 @@
       </div>
     </section>
 
+    <button class="s-row s-only" type="button" id="simpleLinksRow" aria-expanded="false">
+      <span class="sr-left">
+        <span class="sr-title" data-i18n="linksTitle">공식 · 공략 사이트 바로가기</span>
+        <span class="sr-sub" data-i18n="simpleLinksSub">공식·쿠폰·티어표 10곳</span>
+      </span>
+      <span class="sr-val"><span data-i18n="simpleLinksVal">열기</span> <span class="sr-arrow">→</span></span>
+    </button>
     <section class="links-panel" aria-label="공식 및 공략 사이트 바로가기" data-i18n-aria="linksAria">
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="linksTitle">공식 · 공략 사이트 바로가기</h2>
@@ -2798,7 +3245,7 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.19 · 내역 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.20 · 내역 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -2934,7 +3381,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">서버 · 업데이트 내역</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.19 (콘텐츠 v26) · 확인 2026-12-29</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.20 (콘텐츠 v27) · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -2953,7 +3400,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.19 (v26)</strong>
+            <strong id="nmodalCurVer">v1.2.20 (v27)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">피클 앱은 오프라인 보안 환경이라 아래 링크에서 최신 배포본을 직접 확인할 수 있어요.</span>
@@ -3008,6 +3455,29 @@
       const I18N_EN = {
         // Header / tabs
         brandTitle: "NIKKE Update Dashboard",
+        brandShort: "NIKKE Update",
+        viewSimple: "Simple",
+        viewFull: "Full",
+        tabShort0: "Pickup",
+        tabShort1: "Skins",
+        tabShort2: "Raid",
+        tabShort3: "Events",
+        tabShort4: "Stats",
+        secNewBanners: "New Year Banners",
+        simpleSkillsBtn: "Skills →",
+        simplePullsTitle: "Free Pulls Checklist",
+        simplePullsSub: "Tap to track mail & event rewards",
+        simpleCouponsTitle: "Active Redeem Codes",
+        simpleCouponsSub: "5 New Year codes · Tap to open",
+        simpleCoopBtn: "Mechanics & team →",
+        simpleRrBtn: "12 Bosses →",
+        simpleStorySub: "12/31 new story · Full voice · ~Jan 21 (Part 2 Jan 7)",
+        simpleTreasureSub: "Tia · D · Liter · Yulha · Late Jan",
+        simpleViewBtn: "Open",
+        simpleOfflineTitle: "Korea Offline Events (Optional)",
+        simpleOfflineSub: "Outdoor ad · Goyang & Yokohama concert",
+        simpleLinksSub: "Official · codes · tier lists · community",
+        simpleLinksVal: "Open",
         seasonPill: "Season · 2027 New Year Special",
         navAria: "NIKKE Update Dashboard tabs",
         tab0Lbl: "Pickup & Codes",
@@ -3276,12 +3746,12 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.19 · Notices & Log ↗",
+        footerVerBtn: "v1.2.20 · Notices & Log ↗",
         footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.19 · Log ↗",
+        footerApkVer: "v1.2.20 · Log ↗",
         footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Server · Update Log",
@@ -3396,6 +3866,19 @@
           el.textContent = kstRangeText(st, en);
           if (!browserIsUtc9()) appendLocal(el, "Local: " + localRangeText(st, en));
         });
+        const spr = document.getElementById("simplePickupRange");
+        if (spr) {
+          if (lang === "en") {
+            spr.textContent = "Jan 1–22 (UTC+9)";
+            if (!browserIsUtc9()) {
+              const pa = tzParts(TZ_ISO.pickup[0], null), pb = tzParts(TZ_ISO.pickup[1], null);
+              const days = pa.mon === pb.mon ? `${pa.mon} ${+pa.day}–${+pb.day}` : `${pa.mon} ${+pa.day}–${pb.mon} ${+pb.day}`;
+              appendLocal(spr, "Local " + days + (localTzAbbr() ? " " + localTzAbbr() : ""));
+            }
+          } else {
+            spr.textContent = "1/1~1/22";
+          }
+        }
         if (lang !== "en") return;
         const isLocal = !browserIsUtc9();
         if (isLocal) {
@@ -3603,6 +4086,8 @@
         document.getElementById("pullProgressText").textContent = t(`수령 ${cnt} / ${pullBtns.length}`, `Claimed ${cnt} / ${pullBtns.length}`);
         document.getElementById("pullGotCount").textContent = t(`${sum}회+`, `${sum}+`);
         document.getElementById("pullBar").style.width = `${Math.round((cnt / pullBtns.length) * 100)}%`;
+        const simplePullProg = document.getElementById("simplePullsProg");
+        if (simplePullProg) simplePullProg.textContent = `${cnt}/${pullBtns.length}`;
       }
       pullBtns.forEach(btn => btn.addEventListener("click", () => {
         setFlag(btn.dataset.store, !getFlag(btn.dataset.store));
@@ -3749,16 +4234,16 @@
       function closeCoopModal() { if (coopModalEl) coopModalEl.classList.remove("open"); }
       function openRrModal() { renderRrBossList(); if (rrModalEl) rrModalEl.classList.add("open"); }
       function closeRrModal() { if (rrModalEl) rrModalEl.classList.remove("open"); }
-      ["openCoopModalTop", "openCoopModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openCoopModal); });
+      ["openCoopModalTop", "openCoopModalBtn", "simpleCoopBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openCoopModal); });
       ["closeCoopModalX", "closeCoopModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", closeCoopModal); });
       if (coopModalEl) coopModalEl.addEventListener("click", (e) => { if (e.target === coopModalEl) closeCoopModal(); });
-      ["openRaidRushModalTop", "openRaidRushModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openRrModal); });
+      ["openRaidRushModalTop", "openRaidRushModalBtn", "simpleRrBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openRrModal); });
       ["closeRrModalX", "closeRrModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", closeRrModal); });
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & changelog ----------------
-      const DASHBOARD_VER = "1.2.19";
-      const DASHBOARD_CONTENT_VER = 26;
+      const DASHBOARD_VER = "1.2.20";
+      const DASHBOARD_CONTENT_VER = 27;
       const DASHBOARD_DATE = "2026-12-29";
       const SERVER_NOTICES = [
         {
@@ -3785,6 +4270,7 @@
         }
       ];
       const CHANGELOG = [
+        { v: "v1.2.20", d: "12-29", ko: "상단 심플/전체 모드 스위치 추가 (기본 심플 B안)", en: "Added Simple/Full view toggle in header (Simple default)" },
         { v: "v1.2.19", d: "12-29", ko: "영문 모드 UTC+9 표기 및 해외 현지 시간 자동 변환 추가", en: "Added UTC+9 labels & auto local-time conversion in EN mode" },
         { v: "v1.2.18", d: "12-29", ko: "공개 공유 대비 배포 링크를 workers.dev 단일 주소로 정리", en: "Streamlined public deploy link to workers.dev only" },
         { v: "v1.2.17", d: "12-29", ko: "출처 정리(푸터 한 줄 + 모달 출처·저작권 안내 섹션) · 원작 표기는 맨 하단 유지", en: "Cleaned up sources (footer line + Sources notice) · IP note kept at the very bottom" },
@@ -3847,6 +4333,59 @@
         btn.setAttribute("aria-label", lang === "en" ? "Open server notices and update log" : "서버 점검 및 업데이트 내역 보기");
       }
 
+      function compactRange(startIso, endIso, tz) {
+        const a = tzParts(startIso, tz), b = tzParts(endIso, tz);
+        const dayDiff = Math.round((Date.parse(b.key + "T00:00:00Z") - Date.parse(a.key + "T00:00:00Z")) / 86400000);
+        if (a.key === b.key || dayDiff === 1) return `${a.mon} ${+a.day}, ${a.time}–${b.time}`;
+        return `${a.mon} ${+a.day}, ${a.time}–${b.mon} ${+b.day}, ${b.time}`;
+      }
+      function kstCompactRange(startIso, endIso) { return compactRange(startIso, endIso, "Asia/Seoul"); }
+      function localCompactRange(startIso, endIso) { return compactRange(startIso, endIso, null); }
+      function kstKoMaint(startIso, endIso) {
+        const a = tzParts(startIso, "Asia/Seoul"), b = tzParts(endIso, "Asia/Seoul");
+        let wd = "";
+        try { wd = new Intl.DateTimeFormat("ko-KR", { weekday: "short", timeZone: "Asia/Seoul" }).format(new Date(startIso)); } catch (_) {}
+        const ak = a.key.split("-");
+        return `${+ak[1]}/${+ak[2]}${wd ? `(${wd})` : ""} ${a.time}~${b.time}`;
+      }
+      function renderSimpleNotice() {
+        const card = document.getElementById("simpleNoticeCard");
+        if (!card) return;
+        const active = SERVER_NOTICES.find(n => n.type === "maint" && n.startIso && n.endIso);
+        if (!active) { card.style.display = "none"; return; }
+        const ph = getMaintPhase(active);
+        const k = document.getElementById("simpleNoticeKicker");
+        const ttl = document.getElementById("simpleNoticeTitle");
+        const sub = document.getElementById("simpleNoticeSub");
+        const pill = document.getElementById("simpleNoticePill");
+        const isLocal = !browserIsUtc9();
+        if (lang === "en") {
+          if (isLocal) {
+            k.textContent = `Next Maintenance · Local ${localTzAbbr() || "time"}`;
+            ttl.textContent = localCompactRange(active.startIso, active.endIso);
+            sub.textContent = `${kstCompactRange(active.startIso, active.endIso)} UTC+9 · Tap for notes`;
+          } else {
+            k.textContent = "Next Maintenance · UTC+9";
+            ttl.textContent = kstCompactRange(active.startIso, active.endIso);
+            sub.textContent = "Tap for notes & changelog";
+          }
+        } else {
+          k.textContent = "다음 업데이트 점검";
+          ttl.textContent = kstKoMaint(active.startIso, active.endIso);
+          sub.textContent = "탭해서 공지·변경 내역 보기";
+        }
+        if (pill) {
+          let big = lang === "en" ? ph.badgeEn : ph.badgeKo;
+          let small = ph.kind === "live" ? (lang === "en" ? "Live" : "진행 중") : (lang === "en" ? "Patch" : "패치");
+          if (ph.kind === "warn" && (big === "Today" || big === "오늘")) small = lang === "en" ? "Maint." : "점검";
+          if (ph.kind === "ok") small = "";
+          pill.innerHTML = small ? `${big}<small>${small}</small>` : big;
+        }
+        card.setAttribute("aria-label", lang === "en" ? "Open server notices and update log" : "서버 점검 및 업데이트 내역 보기");
+        card.classList.toggle("live", ph.kind === "live");
+        card.style.display = "";
+      }
+
       function renderNoticeModal() {
         const subEl = document.getElementById("nmodalSub");
         if (subEl) subEl.textContent = `v${DASHBOARD_VER} (${lang === "en" ? "Content" : "콘텐츠"} v${DASHBOARD_CONTENT_VER}) · ${lang === "en" ? "Checked" : "확인"} ${DASHBOARD_DATE}`;
@@ -3885,7 +4424,7 @@
       const noticeModalEl = document.getElementById("noticeModal");
       function openNoticeModal() { renderNoticeModal(); if (noticeModalEl) noticeModalEl.classList.add("open"); }
       function closeNoticeModal() { if (noticeModalEl) noticeModalEl.classList.remove("open"); }
-      ["noticeBanner", "openNoticeModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openNoticeModal); });
+      ["noticeBanner", "openNoticeModalBtn", "simpleNoticeCard"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openNoticeModal); });
       ["closeNoticeModalX", "closeNoticeModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", closeNoticeModal); });
       if (noticeModalEl) noticeModalEl.addEventListener("click", (e) => { if (e.target === noticeModalEl) closeNoticeModal(); });
 
@@ -3923,6 +4462,8 @@
           couponListEl.appendChild(row);
         });
         document.getElementById("couponUsedCount").textContent = `${used} / ${COUPONS.length}`;
+        const simpleCouponCount = document.getElementById("simpleCouponCount");
+        if (simpleCouponCount) simpleCouponCount.textContent = String(COUPONS.length - used);
         toggleAllBtn.textContent = couponAllBox.classList.contains("open") ? t("닫기", "Close") : t("모아보기", "View All");
         syncAllBox();
         renderCouponModal();
@@ -4141,6 +4682,80 @@
         });
       }
 
+      // ---------------- Simple / Full view mode (v1.2.20) ----------------
+      const VIEW_KEY = "nikke_view";
+      function readView() {
+        try {
+          const saved = localStorage.getItem(VIEW_KEY);
+          if (saved === "simple" || saved === "full") return saved;
+        } catch (_) {}
+        return "simple";
+      }
+      let view = readView();
+      function applyView(next, persist) {
+        view = next === "full" ? "full" : "simple";
+        try { document.documentElement.setAttribute("data-view", view); } catch (_) {}
+        const btn = document.getElementById("viewModeBtn");
+        if (btn) {
+          btn.querySelectorAll(".vm-seg").forEach(seg => seg.classList.toggle("on", seg.dataset.view === view));
+          btn.dataset.view = view;
+          btn.setAttribute("aria-label", lang === "en"
+            ? (view === "simple" ? "Switch to Full view" : "Switch to Simple view")
+            : (view === "simple" ? "전체 모드로 전환" : "심플 모드로 전환"));
+        }
+        if (persist) { try { localStorage.setItem(VIEW_KEY, view); } catch (_) {} }
+      }
+      const viewModeBtn = document.getElementById("viewModeBtn");
+      if (viewModeBtn) viewModeBtn.addEventListener("click", () => {
+        applyView(view === "simple" ? "full" : "simple", true);
+      });
+
+      // Simple view summary rows (v1.2.20)
+      const simplePullsRow = document.getElementById("simplePullsRow");
+      const pullsWrapEl = document.getElementById("pullsWrap");
+      if (simplePullsRow && pullsWrapEl) {
+        simplePullsRow.addEventListener("click", () => {
+          const open = pullsWrapEl.classList.toggle("s-open");
+          simplePullsRow.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+      const simpleCouponsRow = document.getElementById("simpleCouponsRow");
+      if (simpleCouponsRow) simpleCouponsRow.addEventListener("click", openCouponModal);
+      const simpleStoryRow = document.getElementById("simpleStoryRow");
+      const storyGridEl = document.querySelector("#tab-2 .story-grid");
+      if (simpleStoryRow && storyGridEl) {
+        simpleStoryRow.addEventListener("click", () => {
+          const open = storyGridEl.classList.toggle("s-open");
+          simpleStoryRow.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+      const simpleTreasureRow = document.getElementById("simpleTreasureRow");
+      const treasureCardEl = document.querySelector("#tab-2 .card.treasure-h");
+      if (simpleTreasureRow && treasureCardEl) {
+        simpleTreasureRow.addEventListener("click", () => {
+          const open = treasureCardEl.classList.toggle("s-open");
+          simpleTreasureRow.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+      const simpleOfflineToggle = document.getElementById("simpleOfflineToggle");
+      const tab3El = document.getElementById("tab-3");
+      if (simpleOfflineToggle && tab3El) {
+        simpleOfflineToggle.addEventListener("click", () => {
+          const open = tab3El.classList.toggle("s-off-open");
+          simpleOfflineToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          const ar = document.getElementById("simpleOfflineArrow");
+          if (ar) ar.textContent = open ? "▴" : "▾";
+        });
+      }
+      const simpleLinksRow = document.getElementById("simpleLinksRow");
+      const linksPanelEl = document.querySelector(".links-panel");
+      if (simpleLinksRow && linksPanelEl) {
+        simpleLinksRow.addEventListener("click", () => {
+          const open = linksPanelEl.classList.toggle("s-open");
+          simpleLinksRow.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+
       // Apply language everywhere (static DOM + dynamic renderers)
       function applyLang(next, persist) {
         lang = next;
@@ -4172,6 +4787,8 @@
         renderRrBossList();
         renderNoticeBanner();
         renderNoticeModal();
+        renderSimpleNotice();
+        applyView(view, false);
         if (persist) {
           try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
         }
@@ -4699,5 +5316,6 @@
       });
     })();
   </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f4f04cebf4be4f8492032cf76d7f9bbe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
