@@ -150,6 +150,8 @@
     /* v1.2.24 — Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
     .paren-nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
     .paren-nb .pt { white-space: nowrap; }
+    /* v1.2.25 — Sentence break: a new sentence after "." drops to a fresh line as one unit (.sent) */
+    .sent { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
 
     .app { 
       width: 100%;
@@ -3273,7 +3275,7 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.24 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.25 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -3409,7 +3411,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.24 (콘텐츠 v31) · 확인 2026-12-29</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.25 (콘텐츠 v32) · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3428,7 +3430,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.24 (v31)</strong>
+            <strong id="nmodalCurVer">v1.2.25 (v32)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">피클 앱은 오프라인 보안 환경이라 아래 링크에서 최신 배포본을 직접 확인할 수 있어요.</span>
@@ -3771,12 +3773,12 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.24 · Notices ↗",
+        footerVerBtn: "v1.2.25 · Notices ↗",
         footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.24 · Notices ↗",
+        footerApkVer: "v1.2.25 · Notices ↗",
         footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Notices · Version",
@@ -3862,6 +3864,71 @@
           }
         }
       }
+      // ============================================================
+      // 0c. Sentence breaks after a period (v1.2.25)
+      // ============================================================
+      var SENT_ABBR = {mr:1,mrs:1,ms:1,dr:1,st:1,prof:1,sr:1,jr:1,vs:1,etc:1,no:1,lv:1,inc:1,corp:1,ltd:1,co:1,ver:1,vol:1,fig:1,ref:1,tel:1,dept:1,approx:1,est:1,adv:1,min:1,max:1,eg:1,ie:1,am:1,pm:1,us:1,uk:1,jan:1,feb:1,mar:1,apr:1,jun:1,jul:1,aug:1,sep:1,sept:1,oct:1,nov:1,dec:1};
+      function decorateSentences(root) {
+        // A new sentence after a period (". ") becomes an inline-block (.sent) so it never starts
+        // at the end of a line and gets clipped onto the next line. Numbers/versions (v1.2.3,
+        // 12.16), abbreviations (U.S., a.m., Corp.), ellipsis (...) are never split.
+        if (!root || !document.createTreeWalker) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var p = n.parentNode;
+          if (!p || p.nodeType !== 1) continue;
+          if (p.closest(".sent, .paren-nb, .nw, script, style, noscript, textarea, option, code, pre")) continue;
+          var txt = n.nodeValue || "";
+          if (txt.indexOf(".") < 0) continue;
+          var bounds = [], depth = 0;
+          for (var k = 0; k < txt.length; k++) {
+            var ch = txt.charAt(k);
+            if (ch === "(" || ch === "（") { depth++; continue; }
+            if (ch === ")" || ch === "）") { if (depth > 0) depth--; continue; }
+            if (ch !== "." || depth > 0) continue;
+            if (k + 1 >= txt.length || !/\s/.test(txt.charAt(k + 1))) continue;
+            if (k > 0 && (txt.charAt(k - 1) === "." || txt.charAt(k - 1) === "…")) continue;
+            var m = k + 1;
+            while (m < txt.length && /\s/.test(txt.charAt(m))) m++;
+            if (m >= txt.length) continue;
+            if (/[a-z0-9]/.test(txt.charAt(m))) continue;
+            var wm = txt.slice(Math.max(0, k - 24), k).match(/([A-Za-z][A-Za-z.]*)$/);
+            if (wm) {
+              var w = wm[1].toLowerCase().replace(/\./g, "");
+              if (SENT_ABBR[w] || /^[a-z]$/.test(w)) continue;
+            }
+            bounds.push(m);
+          }
+          if (!bounds.length) continue;
+          var cs = window.getComputedStyle ? window.getComputedStyle(p) : null;
+          if (cs) {
+            if (cs.display === "flex" || cs.display === "inline-flex" || cs.display === "grid" || cs.display === "inline-grid") continue;
+            if (cs.whiteSpace === "nowrap" || cs.whiteSpace === "pre") continue;
+          }
+          var frag = document.createDocumentFragment();
+          var first = bounds[0], cut = first;
+          while (cut > 0 && /\s/.test(txt.charAt(cut - 1))) cut--;
+          if (cut > 0) frag.appendChild(document.createTextNode(txt.slice(0, cut)));
+          var last = cut;
+          for (var b = 0; b < bounds.length; b++) {
+            var ms = bounds[b];
+            var end = (b + 1 < bounds.length) ? bounds[b + 1] : txt.length;
+            var e = end;
+            while (e > ms && /\s/.test(txt.charAt(e - 1))) e--;
+            if (ms > last) frag.appendChild(document.createTextNode(txt.slice(last, ms)));
+            var sp = document.createElement("span");
+            sp.className = "sent";
+            sp.textContent = txt.slice(ms, e);
+            frag.appendChild(sp);
+            last = e;
+          }
+          if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+          p.replaceChild(frag, n);
+        }
+      }
       var parenObs = null;
       function observeParens() {
         // Every render (tabs, modals, lightbox, language switch) goes through innerHTML/textContent,
@@ -3872,12 +3939,12 @@
             var m = muts[i];
             if (m.type === "characterData") {
               var tp = m.target && m.target.parentNode;
-              if (tp && tp.nodeType === 1) decorateParens(tp);
+              if (tp && tp.nodeType === 1) { decorateSentences(tp); decorateParens(tp); }
             } else {
               for (var k = 0; k < m.addedNodes.length; k++) {
                 var nd = m.addedNodes[k];
                 var el = nd.nodeType === 1 ? nd : nd.parentNode;
-                if (el && el.nodeType === 1) decorateParens(el);
+                if (el && el.nodeType === 1) { decorateSentences(el); decorateParens(el); }
               }
             }
           }
@@ -4346,8 +4413,8 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & version ----------------
-      const DASHBOARD_VER = "1.2.24";
-      const DASHBOARD_CONTENT_VER = 31;
+      const DASHBOARD_VER = "1.2.25";
+      const DASHBOARD_CONTENT_VER = 32;
       const DASHBOARD_DATE = "2026-12-29";
       const SERVER_NOTICES = [
         {
@@ -4867,6 +4934,7 @@
 
       captureOriginals();
       applyLang(lang, false);
+      decorateSentences(document.body);
       decorateParens(document.body);
       observeParens();
     })();
