@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": 32,
-  "version_name": "1.2.25",
-  "updated_at": "2026-12-29 23:03 KST",
+  "version": 33,
+  "version_name": "1.2.26",
+  "updated_at": "2026-12-29 23:49 KST",
   "min_app_code": 2,
   "html": {
     "path": "index.html",
-    "sha256": "0ada9d40bb6ea2527b83bc47e7b2299be7494eb23bd66b788017b513f8f2f151",
-    "size": 253954
+    "sha256": "79164bf5b19fca6f332b62f2577317e014c353a399f01c749af788003b8ee783",
+    "size": 253855
   },
   "assets": [
     {
@@ -86,11 +86,6 @@
       "size": 154223
     },
     {
-      "path": "assets/en_free_pulls.jpg",
-      "sha256": "17ce9142a396b942eb1bdf8cb5219600773901dbfcdadb7be92a9d0ef4f0cd5d",
-      "size": 150101
-    },
-    {
       "path": "assets/en_hero_fte.jpg",
       "sha256": "fe0dc5332709d3dde52d92d7426ea70d4db130a341b499c846debe74527ae47e",
       "size": 168391
@@ -149,11 +144,6 @@
       "path": "assets/en_treasure.jpg",
       "sha256": "a28e7858068af266e19471083cd41ecf5eb8cdda74430ec7c8da2bd4bd9f8095",
       "size": 148639
-    },
-    {
-      "path": "assets/free_pulls.jpg",
-      "sha256": "6bf92d819cb1c1534128aa809711a87b843ba2f1ecf4af1a223a3e59e3d738f7",
-      "size": 154183
     },
     {
       "path": "assets/hero_fte.jpg",

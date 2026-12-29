@@ -1730,7 +1730,7 @@
       cursor: pointer;
     }
 
-    /* One-click coupon copy buttons (web + APK only; excluded from Pickle mini-app) */
+    /* One-click coupon copy buttons (web + APK only) */
     .coupon-btns { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .coupon-copy-btn {
       appearance: none;
@@ -3275,7 +3275,7 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.25 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.26 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -3296,12 +3296,12 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="cmodalTitle" data-i18n="cmodalTitle">현재 사용 가능 쿠폰 전체</h3>
-          <p class="cmodal-sub" id="cmodalSub">활성 5개 · 미사용 5개 · 확인 2026-12-28</p>
+          <p class="cmodal-sub" id="cmodalSub">활성 5개 · 미사용 5개 · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeCouponModalX" aria-label="닫기">×</button>
       </div>
       <div class="cmodal-body">
-        <div class="cmodal-note" id="cmodalNote" data-i18n="cmodalNote">상시/콜라보/방송 쿠폰을 모아 표시해요. 2026-12-28 기준 확인된 활성 코드는 아래 5종이며, 상시 코드는 현재 없음으로 확인됐어요.</div>
+        <div class="cmodal-note" id="cmodalNote" data-i18n="cmodalNote">상시/콜라보/방송 쿠폰을 모아 표시해요. 2026-12-29 기준 확인된 활성 코드는 아래 5종이며, 상시 코드는 현재 없음으로 확인됐어요.</div>
         <div class="coupon-list" id="couponModalList"></div>
         <div class="cmodal-links">
           <a class="cmodal-link primary" href="https://www.blablalink.com/cdk" data-i18n="cmodalBlabla">Blablalink 쿠폰 입력 페이지 열기 ↗</a>
@@ -3411,7 +3411,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.25 (콘텐츠 v32) · 확인 2026-12-29</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.26 (콘텐츠 v33) · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3430,10 +3430,10 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.25 (v32)</strong>
+            <strong id="nmodalCurVer">v1.2.26 (v33)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
-            <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">피클 앱은 오프라인 보안 환경이라 아래 링크에서 최신 배포본을 직접 확인할 수 있어요.</span>
+            <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">배포 서버(workers.dev)의 최신 배포본을 아래 링크에서 직접 확인할 수 있어요.</span>
           </div>
           <div class="nmodal-links-1">
             <a class="cmodal-link" href="https://nikke-dashboard.kimhoma.workers.dev/" data-i18n="nmodalLinkWeb">웹 바로가기 (kimhoma.workers.dev) ↗</a>
@@ -3559,7 +3559,7 @@
         couponAllAria: "All unused codes",
         couponViewAll: "View All →",
         cmodalTitle: "All Active Codes",
-        cmodalNote: "All verified active regular, collab, and livestream codes. As of 2026-12-28, only the 5 New Year codes below are active (no regular codes active).",
+        cmodalNote: "All verified active regular, collab, and livestream codes. As of 2026-12-29, only the 5 New Year codes below are active (no regular codes active).",
         cmodalBlabla: "Open Blablalink CDK Redemption ↗",
         cmodalPrydwen: "Prydwen Codes ↗",
         cmodalGamewith: "GameWith Codes ↗",
@@ -3773,12 +3773,12 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.25 · Notices ↗",
+        footerVerBtn: "v1.2.26 · Notices ↗",
         footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.25 · Notices ↗",
+        footerApkVer: "v1.2.26 · Notices ↗",
         footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Notices · Version",
@@ -3788,7 +3788,7 @@
         nmodalLinkMirror: "12/31 Patch Mirror ↗",
         nmodalSecDeploy: "Dashboard Deploy · Version",
         nmodalCurLbl: "Current version",
-        nmodalOfflineNote: "Pickle mini-app runs offline for security; tap a link below to check the live deploy.",
+        nmodalOfflineNote: "Compare the latest deploy on the server (workers.dev) via the links below.",
         nmodalLinkWeb: "Open Web (kimhoma.workers.dev) ↗",
         nmodalIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         nmodalLinkGuideline: "Shift Up IP Guideline ↗",
@@ -4273,7 +4273,7 @@
         const unused = COUPONS.filter(c => !getFlag(`nikke_cpn_${c}`));
         couponAllBox.textContent = unused.length ? unused.join("\n") : t("모든 쿠폰을 다 쓰셨어요!", "All codes used!");
       }
-      const COUPON_CHECKED_DATE = "2026-12-28";
+      const COUPON_CHECKED_DATE = "2026-12-29";
       const ALL_ACTIVE_COUPONS = [
         { code: "DOROTHY2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
         { code: "MATIS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
@@ -4413,8 +4413,8 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & version ----------------
-      const DASHBOARD_VER = "1.2.25";
-      const DASHBOARD_CONTENT_VER = 32;
+      const DASHBOARD_VER = "1.2.26";
+      const DASHBOARD_CONTENT_VER = 33;
       const DASHBOARD_DATE = "2026-12-29";
       const SERVER_NOTICES = [
         {
@@ -5405,7 +5405,7 @@
       }
     })();
 
-    /* Web/APK only: live server version check inside #noticeModal (excluded from Pickle offline mini-app) */
+    /* Web/APK only: live server version check inside #noticeModal */
     (function () {
       var slot = document.getElementById("nmodalDeployCheck");
       var msgEl = document.getElementById("nmodalDeployCheckMsg");
