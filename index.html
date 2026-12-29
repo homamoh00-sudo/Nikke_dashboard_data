@@ -147,6 +147,9 @@
       margin-right: -0.28em;
     }
     .nw { white-space: nowrap; }
+    /* v1.2.24 — Full-width (...) groups: the whole parenthesis drops to the next line as one unit */
+    .paren-nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
+    .paren-nb .pt { white-space: nowrap; }
 
     .app { 
       width: 100%;
@@ -3270,7 +3273,7 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.23 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.24 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -3406,7 +3409,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.23 (콘텐츠 v30) · 확인 2026-12-29</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.24 (콘텐츠 v31) · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3425,7 +3428,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.23 (v30)</strong>
+            <strong id="nmodalCurVer">v1.2.24 (v31)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">피클 앱은 오프라인 보안 환경이라 아래 링크에서 최신 배포본을 직접 확인할 수 있어요.</span>
@@ -3768,12 +3771,12 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.23 · Notices ↗",
+        footerVerBtn: "v1.2.24 · Notices ↗",
         footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.23 · Notices ↗",
+        footerApkVer: "v1.2.24 · Notices ↗",
         footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Notices · Version",
@@ -3801,6 +3804,86 @@
       };
 
       function t(ko, en) { return lang === "en" ? en : ko; }
+
+      // ============================================================
+      // 0b. (...) parenthesis groups: keep the whole group on one line (v1.2.24)
+      // ============================================================
+      function decorateParens(root) {
+        // Wrap each (...) group in an inline-block (.paren-nb) so it drops to the next line whole
+        // instead of splitting mid-paren. Hyphen/tilde tokens (UTC-7, 12-11) stay unbroken via .pt.
+        if (!root || !document.createTreeWalker) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        var tokRe = /[^\s<&][^\s<&]*[-~][^\s<&]*/g;
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var p = n.parentNode;
+          if (!p || p.nodeType !== 1) continue;
+          if (p.closest(".paren-nb, script, style, noscript, textarea, option")) continue;
+          var txt = n.nodeValue || "";
+          if (txt.indexOf("(") < 0) continue;
+          var frag = null, last = 0, pos = 0;
+          while (pos < txt.length) {
+            if (txt.charAt(pos) === "(") {
+              var depth = 0, j = pos, close = -1;
+              for (; j < txt.length; j++) {
+                if (txt.charAt(j) === "(") depth++;
+                else if (txt.charAt(j) === ")") { depth--; if (depth === 0) { close = j; break; } }
+              }
+              if (close > pos) {
+                if (!frag) frag = document.createDocumentFragment();
+                if (pos > last) frag.appendChild(document.createTextNode(txt.slice(last, pos)));
+                var wrap = document.createElement("span");
+                wrap.className = "paren-nb";
+                wrap.appendChild(document.createTextNode("("));
+                var inner = txt.slice(pos + 1, close);
+                var tl = 0, m;
+                tokRe.lastIndex = 0;
+                while ((m = tokRe.exec(inner))) {
+                  if (m.index > tl) wrap.appendChild(document.createTextNode(inner.slice(tl, m.index)));
+                  var pt = document.createElement("span");
+                  pt.className = "pt";
+                  pt.textContent = m[0];
+                  wrap.appendChild(pt);
+                  tl = m.index + m[0].length;
+                }
+                if (tl < inner.length) wrap.appendChild(document.createTextNode(inner.slice(tl)));
+                wrap.appendChild(document.createTextNode(")"));
+                frag.appendChild(wrap);
+                pos = close + 1; last = pos; continue;
+              }
+            }
+            pos++;
+          }
+          if (frag) {
+            if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+            p.replaceChild(frag, n);
+          }
+        }
+      }
+      var parenObs = null;
+      function observeParens() {
+        // Every render (tabs, modals, lightbox, language switch) goes through innerHTML/textContent,
+        // so watching the DOM covers all rendered text and never touches attributes or scripts.
+        if (parenObs || !window.MutationObserver || !document.body) return;
+        parenObs = new MutationObserver(function (muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var m = muts[i];
+            if (m.type === "characterData") {
+              var tp = m.target && m.target.parentNode;
+              if (tp && tp.nodeType === 1) decorateParens(tp);
+            } else {
+              for (var k = 0; k < m.addedNodes.length; k++) {
+                var nd = m.addedNodes[k];
+                var el = nd.nodeType === 1 ? nd : nd.parentNode;
+                if (el && el.nodeType === 1) decorateParens(el);
+              }
+            }
+          }
+        });
+        parenObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
 
       // ---------------- EN timezone: UTC+9 baseline + browser-local time (v1.2.19) ----------------
       const UTC9_OFFSET_MIN = -540; // Date#getTimezoneOffset() for UTC+9 (Seoul / Tokyo)
@@ -4263,8 +4346,8 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & version ----------------
-      const DASHBOARD_VER = "1.2.23";
-      const DASHBOARD_CONTENT_VER = 30;
+      const DASHBOARD_VER = "1.2.24";
+      const DASHBOARD_CONTENT_VER = 31;
       const DASHBOARD_DATE = "2026-12-29";
       const SERVER_NOTICES = [
         {
@@ -4784,6 +4867,8 @@
 
       captureOriginals();
       applyLang(lang, false);
+      decorateParens(document.body);
+      observeParens();
     })();
   </script>
   <script>
