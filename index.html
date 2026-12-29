@@ -1956,6 +1956,52 @@
       height: 100%;
       object-fit: cover;
     }
+
+    /* EN-only timezone helpers (v1.2.19): UTC+9 baseline + browser-local conversion (KO untouched) */
+    .tz-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0 0 5px 4px;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      border: 1px dashed var(--line-strong);
+      background: var(--panel);
+      color: var(--text-sub);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      vertical-align: top;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .tz-note[hidden] { display: none !important; }
+    .tz-local {
+      display: block;
+      margin-top: 1px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0;
+      color: var(--cyan);
+      white-space: normal;
+    }
+    .tz-local-block { margin-top: 3px; }
+    html:not([lang="en"]) .tz-en { display: none !important; }
+    html[lang="en"] .notice-txt { white-space: normal; line-height: 1.3; }
+    html[lang="en"] .notice-txt .tz-local { color: #7a5400; font-size: 10.5px; opacity: 0.9; }
+    html[lang="en"] .notice-banner.live .notice-txt .tz-local { color: #8f1d30; }
+    html[lang="en"] .ribbon { flex-wrap: wrap; row-gap: 1px; }
+    html[lang="en"] .ribbon .v { white-space: normal; font-size: 14px; line-height: 1.3; }
+    html[lang="en"] .ribbon .v .tz-local { font-size: 11px; }
+    html[lang="en"] .cmodal-sub .tz-local { font-size: 10.5px; }
+    .nmodal-item-tz {
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--cyan);
+    }
   </style>
 </head>
 <body>
@@ -1980,6 +2026,7 @@
 
     <div class="hero">
       <div class="season-pill" data-i18n="seasonPill">현재 시즌 · 2027 신년 특별 방송</div>
+      <span class="tz-note" id="tzNote" hidden></span>
       <div class="hero-line">
         <h1 id="heroTitle">신규 니케 · 무료 모집 · 쿠폰</h1>
       </div>
@@ -2035,7 +2082,7 @@
 
       <div class="ribbon">
         <span class="k" data-i18n="ribbonPickupPeriod">도로시 · 스화 픽업 기간</span>
-        <span class="v">1/1 00:00 ~ 1/22 04:59</span>
+        <span class="v" data-tz-range="2027-01-01T00:00:00+09:00|2027-01-22T04:59:00+09:00">1/1 00:00 ~ 1/22 04:59</span>
       </div>
 
       <div class="grid-2m" style="margin-top:7px;">
@@ -2282,19 +2329,19 @@
 
       <div class="ribbon">
         <span class="k" data-i18n="ribbonCoopPeriod">협동작전 기간</span>
-        <span class="v">1/1 12:00 ~ 1/3 23:59</span>
+        <span class="v" data-tz-range="2027-01-01T12:00:00+09:00|2027-01-03T23:59:00+09:00">1/1 12:00 ~ 1/3 23:59</span>
       </div>
 
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="secRaidRush">레이드 러시 · 2026 보스 12종</h2>
-        <span class="sec-meta">12/31 ~ 1/28</span>
+        <span class="sec-meta" data-i18n="raidRushMeta">12/31 ~ 1/28</span>
       </div>
 
       <div class="grid-2m">
         <article class="card">
           <button class="art-btn" type="button" data-zoom="assets/raid_rush.jpg" data-zoom-en="assets/en_raid_rush.jpg" data-cap="신규 콘텐츠 — 레이드 러시 (2026 솔로 레이드 보스 12종 전원 등장)" data-cap-en="New content — Raid Rush (all 12 Solo Raid bosses from 2026)">
             <img src="assets/raid_rush.jpg" data-src-en="assets/en_raid_rush.jpg" alt="레이드 러시" data-i18n-alt="altRaidRush" />
-            <span class="badge-tl gold">12/31~1/28</span>
+            <span class="badge-tl gold" data-i18n="raidRushBadge">12/31~1/28</span>
           </button>
           <div class="card-body">
             <h3 class="card-title" data-i18n="titleRaidRush">레이드 러시</h3>
@@ -2327,6 +2374,11 @@
             <button class="tiny-link-btn" type="button" id="openRaidRushModalBtn" data-i18n="linkRrAll">보스 12종 보기 →</button>
           </div>
         </article>
+      </div>
+
+      <div class="ribbon tz-en" id="raidRushRibbon">
+        <span class="k">Raid Rush period</span>
+        <span class="v" data-tz-range="2026-12-31T18:00:00+09:00|2027-01-28T04:59:00+09:00">Dec 31 18:00–Jan 28 04:59 UTC+9</span>
       </div>
 
       <div class="sec-head">
@@ -2384,6 +2436,7 @@
 
     <!-- TAB 04: 편의성 개선 · 오프라인 행사 -->
     <section class="panel-view" id="tab-3" role="tabpanel">
+      <div class="note-strip tz-en" id="enKeyTimes"></div>
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="secSystem">인게임 시스템 개선</h2>
       </div>
@@ -2745,7 +2798,7 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.18 · 내역 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.19 · 내역 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -2881,7 +2934,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">서버 · 업데이트 내역</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.18 (콘텐츠 v25) · 확인 2026-12-29</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.19 (콘텐츠 v26) · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -2900,7 +2953,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.18 (v25)</strong>
+            <strong id="nmodalCurVer">v1.2.19 (v26)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">피클 앱은 오프라인 보안 환경이라 아래 링크에서 최신 배포본을 직접 확인할 수 있어요.</span>
@@ -3042,13 +3095,13 @@
         // Tab 03
         altFte: "FAIRY TALE'S END key visual",
         badgeFteStory: "12/31 Story",
-        subFte: "Full voice · ~1/21 (Part 2: 1/7)",
+        subFte: "Full voice · ends Jan 21 04:59 UTC+9 · Part 2 Jan 7 05:00 UTC+9",
         altStoryAnim: "Special animation",
         badgeStoryAnim: "Special Animation",
         titleStoryAnim: "Goddess Returns Animation",
         subStoryAnim: "Ark welcome banquet & Season 2 hint",
         secCoop: "Co-op · Chatterbox",
-        coopDateMeta: "1/1 12:00 – 1/3 23:59 KST",
+        coopDateMeta: "Jan 1 12:00–Jan 3 23:59 UTC+9",
         altCoopBoss: "Co-op boss Chatterbox",
         badgeWeakWater: "Weak: Water",
         titleCoopBoss: "Chatterbox",
@@ -3066,7 +3119,7 @@
         linkCoopGuide: "Mechanics & team →",
         ribbonCoopPeriod: "Co-op Operation period",
         coopModalTitle: "Co-op · Chatterbox Guide",
-        coopModalSub: "2027-01-01 12:00–01-03 23:59 KST · Tyrant · Fire (Weak: Water)",
+        coopModalSub: "Jan 1 12:00–Jan 3 23:59 UTC+9 · Tyrant · Fire (Weak: Water)",
         coopG1Tag: "Core Mechanic",
         coopG1Title: "Break missile pods · Save the core",
         coopG1Desc: "Shoulder missiles stack DEF-down and can one-shot you. Break pods early or clear with AoE. Avoid breaking the core until the end (enraged slam pierces cover).",
@@ -3085,6 +3138,8 @@
         raidRushSub: "<strong>Solo</strong> 5 elements · <strong>Union</strong> top 15",
         rrBadge: "2026 Recap",
         rrCount: "12 Bosses",
+        raidRushMeta: "Dec 31 – Jan 28",
+        raidRushBadge: "Dec 31–Jan 28",
         rrPosterTitle: "S44 Nostalgia – S33 Only One",
         rrPosterSub: "2026 records auto-count · 4 wks",
         rrElFire: "Fire 3",
@@ -3096,7 +3151,7 @@
         subRrRoster: "Best score per element sums up",
         linkRrAll: "All 12 bosses →",
         rrModalTitle: "Raid Rush · 2026 Bosses (12)",
-        rrModalSub: "12/31 post-maint. – 1/28 04:59 KST · Solo/Union paused",
+        rrModalSub: "Dec 31 18:00–Jan 28 04:59 UTC+9 · Solo/Union paused",
         rrNoteTop: "<strong>Solo score</strong> sums your best record for each of the 5 element codes (2026 Solo Raid records auto-applied). <strong>Union ranking</strong> uses 1 chosen boss · top 15 members.",
         rrLinkEnikk: "Enikk Season Logs ↗",
         rrLinkHub: "NikkeHub Boss Index ↗",
@@ -3111,13 +3166,13 @@
         altGs25: "GS25 2nd collab",
         badgeGs25: "Spring 2027",
         titleGs25: "GS25 2nd Collab",
-        noteMaint: "<strong style=\"color:var(--cyan);\">12/31 Maint. 11:00–18:00 KST</strong> (18GB+ free / 25GB+ new)<br/>Full Burst &amp; Daily <strong>1/1–1/8</strong> · Co-op (Chatterbox) <strong>1/1–1/3</strong> · NY Bonus <strong>~1/16</strong> · Archive <strong>TERMINUS TICKET</strong>",
+        noteMaint: "<strong style=\"color:var(--cyan);\">Dec 31 Maint. 11:00–18:00 UTC+9</strong> (18GB+ free / 25GB+ new)<br/>Full Burst &amp; Daily <strong>Jan 1 05:00–Jan 8 04:59 UTC+9</strong> · Co-op (Chatterbox) <strong>Jan 1 12:00–Jan 3 23:59 UTC+9</strong> · NY Bonus <strong>~Jan 16</strong> · Archive <strong>TERMINUS TICKET</strong>",
         noteBlablalink: "<strong>Blablalink New Year Event</strong> · “Goddess's Message” easter egg — limited decoration · gems · LiPass coins, etc.",
         // Tab 04
         secSystem: "In-Game System Updates",
         altBirthday: "Commander birthday system",
         titleBirthday: "Commander Birthday System",
-        subBirthday: "Pre-register → exclusive story & gift",
+        subBirthday: "Pre-register → exclusive story & gift · Jan 1 05:00 UTC+9",
         altProfile: "Profile card update",
         titleProfile: "Profile Card Upgrade",
         subProfile: "Stickers 10→20 · save & share 5",
@@ -3221,17 +3276,17 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.18 · Notices & Log ↗",
-        footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM KST",
+        footerVerBtn: "v1.2.19 · Notices & Log ↗",
+        footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.18 · Log ↗",
-        footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM KST",
+        footerApkVer: "v1.2.19 · Log ↗",
+        footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Server · Update Log",
         nmodalSecServer: "Game Server · Official Notices",
-        nmodalApiNote: "※ NIKKE has no public live server-status API; official notices are checked daily at 7 PM KST (or on request).",
+        nmodalApiNote: "※ NIKKE has no public live server-status API; official notices are checked daily at 7 PM UTC+9 (or on request).",
         nmodalLinkLounge: "Official Lounge ↗",
         nmodalLinkMirror: "12/31 Patch Mirror ↗",
         nmodalSecDeploy: "Dashboard Deploy · Version",
@@ -3256,6 +3311,116 @@
 
       function t(ko, en) { return lang === "en" ? en : ko; }
 
+      // ---------------- EN timezone: UTC+9 baseline + browser-local time (v1.2.19) ----------------
+      const UTC9_OFFSET_MIN = -540; // Date#getTimezoneOffset() for UTC+9 (Seoul / Tokyo)
+      const TZ_ISO = {
+        maint: ["2026-12-31T11:00:00+09:00", "2026-12-31T18:00:00+09:00"],
+        pickup: ["2027-01-01T00:00:00+09:00", "2027-01-22T04:59:00+09:00"],
+        coop: ["2027-01-01T12:00:00+09:00", "2027-01-03T23:59:00+09:00"],
+        raidRush: ["2026-12-31T18:00:00+09:00", "2027-01-28T04:59:00+09:00"],
+        fullBurst: ["2027-01-01T05:00:00+09:00", "2027-01-08T04:59:00+09:00"],
+        storyEnd: [null, "2027-01-21T04:59:00+09:00"],
+        storyPart2: ["2027-01-07T05:00:00+09:00", null],
+        birthday: ["2027-01-01T05:00:00+09:00", null]
+      };
+
+      function browserIsUtc9() {
+        try { return new Date().getTimezoneOffset() === UTC9_OFFSET_MIN; } catch (_) { return true; }
+      }
+      let _tzAbbr;
+      function localTzAbbr() {
+        if (_tzAbbr !== undefined) return _tzAbbr;
+        try {
+          const parts = new Intl.DateTimeFormat("en-US", { timeZoneName: "short" }).formatToParts(new Date());
+          const hit = parts.find(p => p.type === "timeZoneName");
+          _tzAbbr = hit ? hit.value : "";
+          if (/^(?:GMT|UTC)\+?0{1,2}(?::?00)?$/i.test(_tzAbbr)) _tzAbbr = "GMT";
+        } catch (_) { _tzAbbr = ""; }
+        return _tzAbbr;
+      }
+      function tzParts(iso, tz) {
+        const d = new Date(iso);
+        const opts = { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
+        const yopts = { year: "numeric", month: "2-digit", day: "2-digit" };
+        if (tz) { opts.timeZone = tz; yopts.timeZone = tz; }
+        const o = {};
+        new Intl.DateTimeFormat("en-US", opts).formatToParts(d).forEach(p => { o[p.type] = p.value; });
+        const y = {};
+        new Intl.DateTimeFormat("en-US", yopts).formatToParts(d).forEach(p => { y[p.type] = p.value; });
+        const hh = o.hour === "24" ? "00" : o.hour;
+        return { mon: o.month, day: o.day, time: `${hh}:${o.minute}`, key: `${y.year}-${y.month}-${y.day}` };
+      }
+      function tzRange(startIso, endIso, tz) {
+        if (!startIso && endIso) {
+          const b = tzParts(endIso, tz);
+          return `~${b.mon} ${b.day} ${b.time}`;
+        }
+        const a = tzParts(startIso, tz);
+        if (!endIso) return `${a.mon} ${a.day} ${a.time}`;
+        const b = tzParts(endIso, tz);
+        return a.key === b.key
+          ? `${a.mon} ${a.day} ${a.time}–${b.time}`
+          : `${a.mon} ${a.day} ${a.time}–${b.mon} ${b.day} ${b.time}`;
+      }
+      function kstRangeText(startIso, endIso) { return tzRange(startIso, endIso, "Asia/Seoul") + " UTC+9"; }
+      function localRangeText(startIso, endIso) {
+        const ab = localTzAbbr();
+        return tzRange(startIso, endIso, null) + (ab ? ` ${ab}` : "");
+      }
+      function appendLocal(el, text) {
+        if (!el || !text) return;
+        const sp = document.createElement("span");
+        sp.className = "tz-local";
+        sp.textContent = text;
+        el.appendChild(sp);
+      }
+
+      function applyEnTimes() {
+        document.querySelectorAll(".tz-local").forEach(el => el.remove());
+        const note = document.getElementById("tzNote");
+        if (note) {
+          if (lang === "en") {
+            note.hidden = false;
+            note.textContent = browserIsUtc9() ? "Times in UTC+9" : `Times in UTC+9 · Local: ${localTzAbbr() || "your time"}`;
+          } else {
+            note.hidden = true;
+            note.textContent = "";
+          }
+        }
+        document.querySelectorAll("[data-tz-range]").forEach(el => {
+          const koText = el.dataset.tzKo || "";
+          if (lang !== "en") { el.textContent = koText; return; }
+          const pair = (el.dataset.tzRange || "").split("|");
+          const st = pair[0] || null;
+          const en = pair[1] || null;
+          el.textContent = kstRangeText(st, en);
+          if (!browserIsUtc9()) appendLocal(el, "Local: " + localRangeText(st, en));
+        });
+        if (lang !== "en") return;
+        const isLocal = !browserIsUtc9();
+        if (isLocal) {
+          appendLocal(document.querySelector('[data-i18n="coopModalSub"]'),
+            "Local: " + localRangeText(TZ_ISO.coop[0], TZ_ISO.coop[1]));
+          appendLocal(document.querySelector('[data-i18n="rrModalSub"]'),
+            "Local: " + localRangeText(TZ_ISO.raidRush[0], TZ_ISO.raidRush[1]));
+          const subFte = document.querySelector('[data-i18n="subFte"]');
+          if (subFte) appendLocal(subFte,
+            `Local: ends ${localRangeText(TZ_ISO.storyEnd[1], null)} · Part 2 ${localRangeText(TZ_ISO.storyPart2[0], TZ_ISO.storyPart2[1])}`);
+          const subBirthday = document.querySelector('[data-i18n="subBirthday"]');
+          if (subBirthday) appendLocal(subBirthday,
+            "Local: starts " + localRangeText(TZ_ISO.birthday[0], TZ_ISO.birthday[1]));
+          const noteMaintEl = document.querySelector('[data-i18n-html="noteMaint"]');
+          if (noteMaintEl) appendLocal(noteMaintEl,
+            `Local: Maint. ${localRangeText(TZ_ISO.maint[0], TZ_ISO.maint[1])} · Full Burst ${localRangeText(TZ_ISO.fullBurst[0], TZ_ISO.fullBurst[1])} · Co-op ${localRangeText(TZ_ISO.coop[0], TZ_ISO.coop[1])}`);
+        }
+        const keyEl = document.getElementById("enKeyTimes");
+        if (keyEl) {
+          let html = `<strong style="color:var(--cyan);">Key times (UTC+9)</strong> · Story Part 2 <strong>${kstRangeText(TZ_ISO.storyPart2[0], null)}</strong> · Full Burst &amp; Daily <strong>${kstRangeText(TZ_ISO.fullBurst[0], TZ_ISO.fullBurst[1])}</strong> · Birthday system <strong>${kstRangeText(TZ_ISO.birthday[0], null)}</strong>`;
+          if (isLocal) html += `<span class="tz-local tz-local-block">Local: Story Part 2 ${localRangeText(TZ_ISO.storyPart2[0], null)} · Full Burst &amp; Daily ${localRangeText(TZ_ISO.fullBurst[0], TZ_ISO.fullBurst[1])} · Birthday ${localRangeText(TZ_ISO.birthday[0], null)}</span>`;
+          keyEl.innerHTML = html;
+        }
+      }
+
       function captureOriginals() {
         document.querySelectorAll("[data-i18n]").forEach(el => { el.dataset.i18nKo = el.textContent; });
         document.querySelectorAll("[data-i18n-html]").forEach(el => { el.dataset.i18nKoHtml = el.innerHTML; });
@@ -3263,6 +3428,7 @@
         document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.dataset.i18nKoAlt = el.getAttribute("alt") || ""; });
         document.querySelectorAll("[data-eok]").forEach(el => { el.dataset.eokKo = el.textContent; });
         document.querySelectorAll("[data-i18n-auto]").forEach(el => { el.dataset.autoKo = el.textContent; });
+        document.querySelectorAll("[data-tz-range]").forEach(el => { el.dataset.tzKo = el.textContent; });
       }
 
       // "342.3억" / "342.3" / "약 200" / "미집계" -> billions (B) for English mode
@@ -3591,8 +3757,8 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & changelog ----------------
-      const DASHBOARD_VER = "1.2.18";
-      const DASHBOARD_CONTENT_VER = 25;
+      const DASHBOARD_VER = "1.2.19";
+      const DASHBOARD_CONTENT_VER = 26;
       const DASHBOARD_DATE = "2026-12-29";
       const SERVER_NOTICES = [
         {
@@ -3601,11 +3767,11 @@
           startIso: "2026-12-31T11:00:00+09:00",
           endIso: "2026-12-31T18:00:00+09:00",
           titleKo: "12/31(목) 11:00~18:00 정기 업데이트 점검",
-          titleEn: "Dec 31 (Thu) 11:00–18:00 KST Maintenance",
+          titleEn: "Dec 31 (Thu) 11:00–18:00 UTC+9 Maintenance",
           descKo: "권장 여유 용량: 기존 18GB+ / 신규 25GB+ · FAIRY TALE'S END, 레이드 러시, BONUS RECRUIT 개편 반영",
           descEn: "Recommended free space: existing 18GB+ / new 25GB+ · FAIRY TALE'S END, Raid Rush, BONUS RECRUIT update",
           bannerKo: "12/31(목) 11:00~18:00 업데이트 점검",
-          bannerEn: "Dec 31 11:00–18:00 KST maintenance"
+          bannerEn: "Dec 31 11:00–18:00 UTC+9 maintenance"
         },
         {
           id: "launcher-2026-12-27",
@@ -3619,6 +3785,7 @@
         }
       ];
       const CHANGELOG = [
+        { v: "v1.2.19", d: "12-29", ko: "영문 모드 UTC+9 표기 및 해외 현지 시간 자동 변환 추가", en: "Added UTC+9 labels & auto local-time conversion in EN mode" },
         { v: "v1.2.18", d: "12-29", ko: "공개 공유 대비 배포 링크를 workers.dev 단일 주소로 정리", en: "Streamlined public deploy link to workers.dev only" },
         { v: "v1.2.17", d: "12-29", ko: "출처 정리(푸터 한 줄 + 모달 출처·저작권 안내 섹션) · 원작 표기는 맨 하단 유지", en: "Cleaned up sources (footer line + Sources notice) · IP note kept at the very bottom" },
         { v: "v1.2.16", d: "12-29", ko: "비공식 팬 페이지 · 원작(SHIFT UP) 명시 및 가이드라인 링크 추가", en: "Added unofficial fan page & SHIFT UP IP notice + guideline link" },
@@ -3667,7 +3834,15 @@
         const txt = document.getElementById("noticeBannerTxt");
         const chev = document.getElementById("noticeBannerChev");
         if (badge) badge.textContent = lang === "en" ? ph.badgeEn : ph.badgeKo;
-        if (txt) txt.textContent = lang === "en" ? active.bannerEn : active.bannerKo;
+        if (txt) {
+          txt.textContent = lang === "en" ? active.bannerEn : active.bannerKo;
+          if (lang === "en" && !browserIsUtc9() && active.startIso && active.endIso) {
+            const sp = document.createElement("span");
+            sp.className = "tz-local";
+            sp.textContent = "Local: " + localRangeText(active.startIso, active.endIso);
+            txt.appendChild(sp);
+          }
+        }
         if (chev) chev.textContent = lang === "en" ? "Log ↗" : "내역 ↗";
         btn.setAttribute("aria-label", lang === "en" ? "Open server notices and update log" : "서버 점검 및 업데이트 내역 보기");
       }
@@ -3684,10 +3859,12 @@
             const ph = getMaintPhase(n);
             const card = document.createElement("div");
             card.className = "nmodal-item";
+            const tzLine = (lang === "en" && !browserIsUtc9() && n.startIso && n.endIso)
+              ? `<div class="nmodal-item-tz">Local: ${localRangeText(n.startIso, n.endIso)}</div>` : "";
             card.innerHTML =
               `<div class="nmodal-item-head"><strong>${lang === "en" ? n.titleEn : n.titleKo}</strong>` +
               `<span class="nmodal-pill ${ph.kind}">${lang === "en" ? ph.badgeEn : ph.badgeKo}</span></div>` +
-              `<div class="nmodal-item-desc">${lang === "en" ? n.descEn : n.descKo}</div>`;
+              `<div class="nmodal-item-desc">${lang === "en" ? n.descEn : n.descKo}</div>` + tzLine;
             listEl.appendChild(card);
           });
         }
@@ -3981,6 +4158,7 @@
           if (wantSrc && img.getAttribute("src") !== wantSrc) img.setAttribute("src", wantSrc);
         });
         applyStaticI18n();
+        applyEnTimes();
         selectTab(activeTab, false);
         renderDdays();
         syncPulls();
@@ -4314,7 +4492,7 @@
             '<div>• <b>매일 저녁 7시</b> 공식 쿠폰·픽업·레이드 랭킹 변동을 자동 확인해요.</div>' +
             '<div>• 새 소식이 있으면 인터넷 연결 시 <b>앱 실행만으로 자동 반영</b>됩니다.</div>' +
             '<div>• 맨 아래 <b>상태 칩</b>을 누르면 버전 확인과 수동 재시도가 가능해요.</div>',
-            '<div>• <b>Every day at 7 PM KST</b>, official codes, pickups and raid rankings are checked automatically.</div>' +
+            '<div>• <b>Every day at 7 PM UTC+9</b>, official codes, pickups and raid rankings are checked automatically.</div>' +
             '<div>• When there is news, it <b>applies automatically on launch</b> while online.</div>' +
             '<div>• Tap the <b>status chip</b> at the bottom to check the version or retry manually.</div>'
           );
