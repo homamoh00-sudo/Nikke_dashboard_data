@@ -1312,7 +1312,7 @@
     }
     .footer-ver-btn:active { background: var(--cyan-soft); }
 
-    /* Server & Changelog Modal */
+    /* Server, Version & Credits Modal */
     .nmodal-links-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .nmodal-links-1 { display: grid; grid-template-columns: 1fr; gap: 5px; }
     .nmodal-links-2 .cmodal-link,
@@ -1433,43 +1433,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .nmodal-log {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .nmodal-log li {
-      display: flex;
-      gap: 8px;
-      align-items: baseline;
-      padding: 7px 9px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      font-size: 11px;
-      line-height: 1.38;
-      color: var(--text-sub);
-    }
-    .nmodal-log-ver {
-      flex: none;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--cyan);
-      min-width: 48px;
-    }
-    .nmodal-log-date {
-      flex: none;
-      font-size: 10px;
-      color: var(--text-muted);
-      margin-left: auto;
-      white-space: nowrap;
-    }
-    .nmodal-log-msg { min-width: 0; flex: 1 1 auto; color: var(--text); }
-
     .prompt-cta {
       display: flex;
       align-items: center;
@@ -2003,7 +1966,7 @@
       color: var(--cyan);
     }
 
-    /* ===== Simple / Full view mode (v1.2.20) ===== */
+    /* ===== Simple / Full view mode ===== */
     .brand-short { display: none; }
     .view-chip {
       appearance: none;
@@ -2401,11 +2364,11 @@
       </div>
     </header>
 
-    <button class="notice-banner" type="button" id="noticeBanner" hidden aria-label="서버 점검 및 업데이트 내역 보기">
+    <button class="notice-banner" type="button" id="noticeBanner" hidden aria-label="서버 점검 및 공지·출처 보기">
       <span class="notice-dot" aria-hidden="true"></span>
       <span class="notice-badge" id="noticeBannerBadge">예정</span>
       <span class="notice-txt" id="noticeBannerTxt">12/31(목) 11:00~18:00 업데이트 점검</span>
-      <span class="notice-chev" id="noticeBannerChev">내역 ↗</span>
+      <span class="notice-chev" id="noticeBannerChev">공지 ↗</span>
     </button>
 
     <div class="hero">
@@ -2436,11 +2399,11 @@
       </button>
     </nav>
 
-    <button class="s-notice s-only" type="button" id="simpleNoticeCard" aria-label="서버 점검 및 업데이트 내역 보기">
+    <button class="s-notice s-only" type="button" id="simpleNoticeCard" aria-label="서버 점검 및 공지·출처 보기">
       <span class="sn-left">
         <span class="sn-kicker" id="simpleNoticeKicker">다음 업데이트 점검</span>
         <span class="sn-title" id="simpleNoticeTitle">12/31(목) 11:00~18:00</span>
-        <span class="sn-sub" id="simpleNoticeSub">탭해서 공지·변경 내역 보기</span>
+        <span class="sn-sub" id="simpleNoticeSub">탭해서 공지·출처 보기</span>
       </span>
       <span class="sn-pill" id="simpleNoticePill">D-2<small>패치</small></span>
     </button>
@@ -3245,7 +3208,7 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.20 · 내역 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.21 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -3380,8 +3343,8 @@
     <div class="cmodal">
       <div class="cmodal-head">
         <div>
-          <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">서버 · 업데이트 내역</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.20 (콘텐츠 v27) · 확인 2026-12-29</p>
+          <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.21 (콘텐츠 v28) · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3400,7 +3363,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.20 (v27)</strong>
+            <strong id="nmodalCurVer">v1.2.21 (v28)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">피클 앱은 오프라인 보안 환경이라 아래 링크에서 최신 배포본을 직접 확인할 수 있어요.</span>
@@ -3424,10 +3387,6 @@
           </div>
         </div>
 
-        <div class="nmodal-sec">
-          <div class="nmodal-sec-title" data-i18n="nmodalSecLog">변경 내역</div>
-          <ul class="nmodal-log" id="nmodalLogList"></ul>
-        </div>
       </div>
       <div class="cmodal-foot">
         <button class="btn-mini" type="button" id="closeNoticeModalBtn" data-i18n="lightboxClose">닫기</button>
@@ -3746,15 +3705,15 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.20 · Notices & Log ↗",
+        footerVerBtn: "v1.2.21 · Notices ↗",
         footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.20 · Log ↗",
+        footerApkVer: "v1.2.21 · Notices ↗",
         footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
-        nmodalTitle: "Server · Update Log",
+        nmodalTitle: "Notices · Version",
         nmodalSecServer: "Game Server · Official Notices",
         nmodalApiNote: "※ NIKKE has no public live server-status API; official notices are checked daily at 7 PM UTC+9 (or on request).",
         nmodalLinkLounge: "Official Lounge ↗",
@@ -3774,7 +3733,6 @@
         nmodalSrcStatV: "Enikk · einkk.app · kakao.gg · wiki3.jp · Arca Live",
         nmodalSrcRefK: "Early Ref",
         nmodalSrcRefV: "Buming",
-        nmodalSecLog: "Changelog",
         lightboxAria: "View HD image",
         lightboxClose: "Close"
       };
@@ -4241,9 +4199,9 @@
       ["closeRrModalX", "closeRrModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", closeRrModal); });
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
-      // ---------------- Server notices & changelog ----------------
-      const DASHBOARD_VER = "1.2.20";
-      const DASHBOARD_CONTENT_VER = 27;
+      // ---------------- Server notices & version ----------------
+      const DASHBOARD_VER = "1.2.21";
+      const DASHBOARD_CONTENT_VER = 28;
       const DASHBOARD_DATE = "2026-12-29";
       const SERVER_NOTICES = [
         {
@@ -4257,34 +4215,7 @@
           descEn: "Recommended free space: existing 18GB+ / new 25GB+ · FAIRY TALE'S END, Raid Rush, BONUS RECRUIT update",
           bannerKo: "12/31(목) 11:00~18:00 업데이트 점검",
           bannerEn: "Dec 31 11:00–18:00 UTC+9 maintenance"
-        },
-        {
-          id: "launcher-2026-12-27",
-          type: "info",
-          titleKo: "12/27 PC 런처 도메인 교체 보안 조치 완료",
-          titleEn: "Dec 27 PC Launcher Domain Update Complete",
-          descKo: "변조·위협 미확인. 점검 당시 PC 런처 실행 중이었다면 재시작 권장.",
-          descEn: "No tampering found. Restart the PC launcher if it was left open.",
-          statusKo: "완료",
-          statusEn: "Done"
         }
-      ];
-      const CHANGELOG = [
-        { v: "v1.2.20", d: "12-29", ko: "상단 심플/전체 모드 스위치 추가 (기본 심플 B안)", en: "Added Simple/Full view toggle in header (Simple default)" },
-        { v: "v1.2.19", d: "12-29", ko: "영문 모드 UTC+9 표기 및 해외 현지 시간 자동 변환 추가", en: "Added UTC+9 labels & auto local-time conversion in EN mode" },
-        { v: "v1.2.18", d: "12-29", ko: "공개 공유 대비 배포 링크를 workers.dev 단일 주소로 정리", en: "Streamlined public deploy link to workers.dev only" },
-        { v: "v1.2.17", d: "12-29", ko: "출처 정리(푸터 한 줄 + 모달 출처·저작권 안내 섹션) · 원작 표기는 맨 하단 유지", en: "Cleaned up sources (footer line + Sources notice) · IP note kept at the very bottom" },
-        { v: "v1.2.16", d: "12-29", ko: "비공식 팬 페이지 · 원작(SHIFT UP) 명시 및 가이드라인 링크 추가", en: "Added unofficial fan page & SHIFT UP IP notice + guideline link" },
-        { v: "v1.2.15", d: "12-29", ko: "상단 점검 알림 배너 + 하단 공지·배포·변경 내역 모달 추가", en: "Top maintenance banner + footer Server & Update Log modal" },
-        { v: "v1.2.14", d: "12-28", ko: "03번 탭 협동작전(토커티브)·레이드 러시(12보스) 2열 짝꿍 개편", en: "Tab 03 paired 2-col layout: Co-op Chatterbox & Raid Rush 12 bosses" },
-        { v: "v1.2.13", d: "12-28", ko: "12/31 공식 사전 안내(점검·확정 기간·BONUS RECRUIT·첫 구매 리셋) 반영", en: "Applied official Dec 31 pre-patch notice dates & details" },
-        { v: "v1.2.12", d: "12-28", ko: "1번 탭 워터마크 없는 고화질 교체 + 스화 스킬 3슬라이드 탭 + 순수 2×2 통일", en: "Tab 01 HD watermark-free assets + Snow White 3-slide tabs" },
-        { v: "v1.2.10", d: "12-28", ko: "1번 탭 도로시·스화 완전 2×2 대칭 배치 + 스화 스킬 슬라이드 추가", en: "Tab 01 full 2×2 symmetric Dorothy & Snow White cards" },
-        { v: "v1.2.7",  d: "12-28", ko: "1~5번 탭 메인·버튼 타이틀 최종 정비 (02 모집·코스튬 / 04 개선사항·행사)", en: "Finalized Korean/English tab titles across Tabs 01–05" },
-        { v: "v1.2.4",  d: "12-28", ko: "신년 쿠폰 우하단 ‘전체보기’ 활성 쿠폰 모달 + 불투명 배경 수정", en: "All Active Codes modal + opaque background fix" },
-        { v: "v1.2.2",  d: "12-28", ko: "상시 메인 타이틀 분리 + 보조 시즌 배지 신설", en: "Separated permanent dashboard title & season badge" },
-        { v: "v1.2.1",  d: "12-28", ko: "공식 영문 이미지 19장 적용 (EN 활성 시 지연 로딩)", en: "19 official EN assets with lazy loading" },
-        { v: "v1.2.0",  d: "12-28", ko: "통합 KR / EN 언어 전환 지원", en: "Unified KR / EN language toggle" }
       ];
 
       function getMaintPhase(n) {
@@ -4329,8 +4260,8 @@
             txt.appendChild(sp);
           }
         }
-        if (chev) chev.textContent = lang === "en" ? "Log ↗" : "내역 ↗";
-        btn.setAttribute("aria-label", lang === "en" ? "Open server notices and update log" : "서버 점검 및 업데이트 내역 보기");
+        if (chev) chev.textContent = lang === "en" ? "Notice ↗" : "공지 ↗";
+        btn.setAttribute("aria-label", lang === "en" ? "Open server notices and credits" : "서버 점검 및 공지·출처 보기");
       }
 
       function compactRange(startIso, endIso, tz) {
@@ -4363,16 +4294,16 @@
           if (isLocal) {
             k.textContent = `Next Maintenance · Local ${localTzAbbr() || "time"}`;
             ttl.textContent = localCompactRange(active.startIso, active.endIso);
-            sub.textContent = `${kstCompactRange(active.startIso, active.endIso)} UTC+9 · Tap for notes`;
+            sub.textContent = `${kstCompactRange(active.startIso, active.endIso)} UTC+9 · Tap for notices & credits`;
           } else {
             k.textContent = "Next Maintenance · UTC+9";
             ttl.textContent = kstCompactRange(active.startIso, active.endIso);
-            sub.textContent = "Tap for notes & changelog";
+            sub.textContent = "Tap for notices & credits";
           }
         } else {
           k.textContent = "다음 업데이트 점검";
           ttl.textContent = kstKoMaint(active.startIso, active.endIso);
-          sub.textContent = "탭해서 공지·변경 내역 보기";
+          sub.textContent = "탭해서 공지·출처 보기";
         }
         if (pill) {
           let big = lang === "en" ? ph.badgeEn : ph.badgeKo;
@@ -4381,14 +4312,16 @@
           if (ph.kind === "ok") small = "";
           pill.innerHTML = small ? `${big}<small>${small}</small>` : big;
         }
-        card.setAttribute("aria-label", lang === "en" ? "Open server notices and update log" : "서버 점검 및 업데이트 내역 보기");
+        card.setAttribute("aria-label", lang === "en" ? "Open server notices and credits" : "서버 점검 및 공지·출처 보기");
         card.classList.toggle("live", ph.kind === "live");
         card.style.display = "";
       }
 
       function renderNoticeModal() {
         const subEl = document.getElementById("nmodalSub");
-        if (subEl) subEl.textContent = `v${DASHBOARD_VER} (${lang === "en" ? "Content" : "콘텐츠"} v${DASHBOARD_CONTENT_VER}) · ${lang === "en" ? "Checked" : "확인"} ${DASHBOARD_DATE}`;
+        if (subEl) subEl.textContent = lang === "en"
+          ? `v${DASHBOARD_VER} (v${DASHBOARD_CONTENT_VER}) · Checked ${DASHBOARD_DATE}`
+          : `v${DASHBOARD_VER} (콘텐츠 v${DASHBOARD_CONTENT_VER}) · 확인 ${DASHBOARD_DATE}`;
         const curEl = document.getElementById("nmodalCurVer");
         if (curEl) curEl.textContent = `v${DASHBOARD_VER} (v${DASHBOARD_CONTENT_VER})`;
         const listEl = document.getElementById("nmodalServerList");
@@ -4405,18 +4338,6 @@
               `<span class="nmodal-pill ${ph.kind}">${lang === "en" ? ph.badgeEn : ph.badgeKo}</span></div>` +
               `<div class="nmodal-item-desc">${lang === "en" ? n.descEn : n.descKo}</div>` + tzLine;
             listEl.appendChild(card);
-          });
-        }
-        const logEl = document.getElementById("nmodalLogList");
-        if (logEl) {
-          logEl.innerHTML = "";
-          CHANGELOG.forEach(row => {
-            const li = document.createElement("li");
-            li.innerHTML =
-              `<span class="nmodal-log-ver">${row.v}</span>` +
-              `<span class="nmodal-log-msg">${lang === "en" ? row.en : row.ko}</span>` +
-              `<span class="nmodal-log-date">${row.d}</span>`;
-            logEl.appendChild(li);
           });
         }
       }
@@ -4682,7 +4603,7 @@
         });
       }
 
-      // ---------------- Simple / Full view mode (v1.2.20) ----------------
+      // ---------------- Simple / Full view mode ----------------
       const VIEW_KEY = "nikke_view";
       function readView() {
         try {
@@ -4710,7 +4631,7 @@
         applyView(view === "simple" ? "full" : "simple", true);
       });
 
-      // Simple view summary rows (v1.2.20)
+      // Simple view summary rows
       const simplePullsRow = document.getElementById("simplePullsRow");
       const pullsWrapEl = document.getElementById("pullsWrap");
       if (simplePullsRow && pullsWrapEl) {
