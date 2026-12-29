@@ -159,6 +159,69 @@
       flex: 0 0 auto;
     }
 
+    .notice-banner {
+      appearance: none;
+      width: 100%;
+      margin: 6px 0 2px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid #e4c986;
+      background: #fdf5df;
+      color: #5b4108;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      cursor: pointer;
+      min-height: 32px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .notice-banner[hidden] { display: none; }
+    .notice-banner.live {
+      border-color: #e49aa5;
+      background: #fdecef;
+      color: #7b1e2d;
+    }
+    .notice-banner:active { filter: brightness(0.97); }
+    .notice-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d08c00;
+      flex: none;
+    }
+    .notice-banner.live .notice-dot { background: #d42b47; }
+    .notice-badge {
+      flex: none;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: rgba(208, 140, 0, 0.14);
+      color: #7a5400;
+    }
+    .notice-banner.live .notice-badge {
+      background: rgba(212, 43, 71, 0.14);
+      color: #8f1d30;
+    }
+    .notice-txt {
+      min-width: 0;
+      flex: 1 1 auto;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .notice-chev {
+      flex: none;
+      font-size: 10.5px;
+      font-weight: 800;
+      opacity: 0.78;
+    }
+
     .bars { display: inline-flex; gap: 2.5px; }
     .bars i {
       width: 3px; height: 11px; border-radius: 1.5px;
@@ -1228,7 +1291,153 @@
       font-weight: 600;
       color: var(--text-sub);
     }
-    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .footer-meta { font-size: 10.5px; color: var(--text-muted); line-height: 1.3; }
+    .footer-ver-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--cyan);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .footer-ver-btn:active { background: var(--cyan-soft); }
+
+    /* Server & Changelog Modal */
+    .nmodal-links-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .nmodal-links-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .nmodal-links-2 .cmodal-link,
+    .nmodal-links-3 .cmodal-link {
+      width: 100%;
+      padding: 7px 6px;
+      font-size: 11px;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nmodal-sec { display: flex; flex-direction: column; gap: 6px; }
+    .nmodal-sec-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+      letter-spacing: -0.01em;
+      padding: 2px 0 0;
+    }
+    .nmodal-item {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nmodal-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .nmodal-item-head strong { font-size: 12px; font-weight: 800; color: var(--text); min-width: 0; }
+    .nmodal-pill {
+      flex: none;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: var(--panel-inset);
+      color: var(--text-sub);
+      border: 1px solid var(--line);
+    }
+    .nmodal-pill.warn { background: #fdf5df; border-color: #e4c986; color: #7a5400; }
+    .nmodal-pill.live { background: #fdecef; border-color: #e49aa5; color: #8f1d30; }
+    .nmodal-pill.ok { background: #e8f1ec; border-color: #9ec5b0; color: #1d5d3f; }
+    .nmodal-item-desc { font-size: 11px; line-height: 1.4; color: var(--text-sub); }
+    .nmodal-deploy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      font-size: 11.5px;
+    }
+    .nmodal-deploy-row strong { color: var(--text); font-weight: 800; }
+    .nmodal-check-slot {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed var(--line-strong);
+      background: #f5f1e2;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nmodal-check-btn {
+      appearance: none;
+      border: 1px solid var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nmodal-log {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nmodal-log li {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--text-sub);
+    }
+    .nmodal-log-ver {
+      flex: none;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--cyan);
+      min-width: 48px;
+    }
+    .nmodal-log-date {
+      flex: none;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    .nmodal-log-msg { min-width: 0; flex: 1 1 auto; color: var(--text); }
 
     .prompt-cta {
       display: flex;
@@ -1730,6 +1939,13 @@
         <div class="page-no" id="pageNo">01 / 05</div>
       </div>
     </header>
+
+    <button class="notice-banner" type="button" id="noticeBanner" hidden aria-label="서버 점검 및 업데이트 내역 보기">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <span class="notice-badge" id="noticeBannerBadge">예정</span>
+      <span class="notice-txt" id="noticeBannerTxt">12/31(목) 11:00~18:00 업데이트 점검</span>
+      <span class="notice-chev" id="noticeBannerChev">내역 ↗</span>
+    </button>
 
     <div class="hero">
       <div class="season-pill" data-i18n="seasonPill">현재 시즌 · 2027 신년 특별 방송</div>
@@ -2497,9 +2713,10 @@
     <footer class="footer">
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
-        <span data-i18n="footerApkVer">버전 v1.1.0 · 2026-12-28 기준</span>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.15 · 내역 ↗</button>
         <span data-i18n="footerApkCredit">제작: 김호마 · 이미지 출처: 인벤 · 참고: 버밍</span>
       </div>
+      <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
     </footer>
   </div>
 
@@ -2623,6 +2840,53 @@
       </div>
       <div class="cmodal-foot">
         <button class="btn-mini" type="button" id="closeRrModalBtn" data-i18n="lightboxClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmodal-backdrop" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="nmodalTitle">
+    <div class="cmodal">
+      <div class="cmodal-head">
+        <div>
+          <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">서버 · 업데이트 내역</h3>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.15 (콘텐츠 v22) · 확인 2026-12-29</p>
+        </div>
+        <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
+      </div>
+      <div class="cmodal-body">
+        <div class="nmodal-sec">
+          <div class="nmodal-sec-title" data-i18n="nmodalSecServer">게임 서버 · 공식 공지</div>
+          <div id="nmodalServerList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div class="cmodal-note" data-i18n="nmodalApiNote">※ 게임 공식 실시간 서버 상태 API는 없어, 매일 19:00(또는 요청 시) 공식 라운지·기사로 확인해 반영합니다.</div>
+          <div class="nmodal-links-2">
+            <a class="cmodal-link primary" href="https://game.naver.com/lounge/nikke/board/detail/8635323" data-i18n="nmodalLinkLounge">공식 라운지 공지 ↗</a>
+            <a class="cmodal-link" href="https://m.ruliweb.com/news/board/1004/read/2299100" data-i18n="nmodalLinkMirror">12/31 사전 안내 ↗</a>
+          </div>
+        </div>
+
+        <div class="nmodal-sec">
+          <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
+          <div class="nmodal-deploy-row">
+            <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
+            <strong id="nmodalCurVer">v1.2.15 (v22)</strong>
+          </div>
+          <div class="nmodal-check-slot" id="nmodalDeployCheck">
+            <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">피클 앱은 오프라인 보안 환경이라 아래 링크에서 최신 배포본을 직접 확인할 수 있어요.</span>
+          </div>
+          <div class="nmodal-links-3">
+            <a class="cmodal-link" href="https://nikke-dashboard.kimhoma.workers.dev/" data-i18n="nmodalLinkWeb">workers.dev ↗</a>
+            <a class="cmodal-link" href="https://homamoh00-sudo.github.io/Nikke_dashboard_data/" data-i18n="nmodalLinkPages">github.io ↗</a>
+            <a class="cmodal-link" href="https://github.com/homamoh00-sudo/Nikke_dashboard_data" data-i18n="nmodalLinkRepo">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="nmodal-sec">
+          <div class="nmodal-sec-title" data-i18n="nmodalSecLog">변경 내역</div>
+          <ul class="nmodal-log" id="nmodalLogList"></ul>
+        </div>
+      </div>
+      <div class="cmodal-foot">
+        <button class="btn-mini" type="button" id="closeNoticeModalBtn" data-i18n="lightboxClose">닫기</button>
       </div>
     </div>
   </div>
@@ -2911,13 +3175,27 @@
         gd6Name: "Prydwen Code List ↗",
         gd6Badge: "Codes",
         gd6Desc: "Live expiry · rewards",
-        // Footer / lightbox
+        // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerUpdated: "Last updated: 2026-12-28 · Auto-checked daily at 7 PM KST",
+        footerVerBtn: "v1.2.15 · Notices & Log ↗",
+        footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM KST",
         footerCredit: "Images: Inven · Ref: Buming",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.1.0 · As of 2026-12-28",
+        footerApkVer: "v1.2.15 · Log ↗",
+        footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM KST",
         footerApkCredit: "By Kimhoma · Images: Inven · Ref: Buming",
+        nmodalTitle: "Server · Update Log",
+        nmodalSecServer: "Game Server · Official Notices",
+        nmodalApiNote: "※ NIKKE has no public live server-status API; official notices are checked daily at 7 PM KST (or on request).",
+        nmodalLinkLounge: "Official Lounge ↗",
+        nmodalLinkMirror: "12/31 Patch Mirror ↗",
+        nmodalSecDeploy: "Dashboard Deploy · Version",
+        nmodalCurLbl: "Current version",
+        nmodalOfflineNote: "Pickle mini-app runs offline for security; tap a link below to check the live deploy.",
+        nmodalLinkWeb: "workers.dev ↗",
+        nmodalLinkPages: "github.io ↗",
+        nmodalLinkRepo: "GitHub ↗",
+        nmodalSecLog: "Changelog",
         lightboxAria: "View HD image",
         lightboxClose: "Close"
       };
@@ -3258,12 +3536,132 @@
       ["closeRrModalX", "closeRrModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", closeRrModal); });
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
+      // ---------------- Server notices & changelog ----------------
+      const DASHBOARD_VER = "1.2.15";
+      const DASHBOARD_CONTENT_VER = 22;
+      const DASHBOARD_DATE = "2026-12-29";
+      const SERVER_NOTICES = [
+        {
+          id: "maint-2026-12-31",
+          type: "maint",
+          startIso: "2026-12-31T11:00:00+09:00",
+          endIso: "2026-12-31T18:00:00+09:00",
+          titleKo: "12/31(목) 11:00~18:00 정기 업데이트 점검",
+          titleEn: "Dec 31 (Thu) 11:00–18:00 KST Maintenance",
+          descKo: "권장 여유 용량: 기존 18GB+ / 신규 25GB+ · FAIRY TALE'S END, 레이드 러시, BONUS RECRUIT 개편 반영",
+          descEn: "Recommended free space: existing 18GB+ / new 25GB+ · FAIRY TALE'S END, Raid Rush, BONUS RECRUIT update",
+          bannerKo: "12/31(목) 11:00~18:00 업데이트 점검",
+          bannerEn: "Dec 31 11:00–18:00 KST maintenance"
+        },
+        {
+          id: "launcher-2026-12-27",
+          type: "info",
+          titleKo: "12/27 PC 런처 도메인 교체 보안 조치 완료",
+          titleEn: "Dec 27 PC Launcher Domain Update Complete",
+          descKo: "변조·위협 미확인. 점검 당시 PC 런처 실행 중이었다면 재시작 권장.",
+          descEn: "No tampering found. Restart the PC launcher if it was left open.",
+          statusKo: "완료",
+          statusEn: "Done"
+        }
+      ];
+      const CHANGELOG = [
+        { v: "v1.2.15", d: "12-29", ko: "상단 점검 알림 배너 + 하단 공지·배포·변경 내역 모달 추가", en: "Top maintenance banner + footer Server & Update Log modal" },
+        { v: "v1.2.14", d: "12-28", ko: "03번 탭 협동작전(토커티브)·레이드 러시(12보스) 2열 짝꿍 개편", en: "Tab 03 paired 2-col layout: Co-op Chatterbox & Raid Rush 12 bosses" },
+        { v: "v1.2.13", d: "12-28", ko: "12/31 공식 사전 안내(점검·확정 기간·BONUS RECRUIT·첫 구매 리셋) 반영", en: "Applied official Dec 31 pre-patch notice dates & details" },
+        { v: "v1.2.12", d: "12-28", ko: "1번 탭 워터마크 없는 고화질 교체 + 스화 스킬 3슬라이드 탭 + 순수 2×2 통일", en: "Tab 01 HD watermark-free assets + Snow White 3-slide tabs" },
+        { v: "v1.2.10", d: "12-28", ko: "1번 탭 도로시·스화 완전 2×2 대칭 배치 + 스화 스킬 슬라이드 추가", en: "Tab 01 full 2×2 symmetric Dorothy & Snow White cards" },
+        { v: "v1.2.7",  d: "12-28", ko: "1~5번 탭 메인·버튼 타이틀 최종 정비 (02 모집·코스튬 / 04 개선사항·행사)", en: "Finalized Korean/English tab titles across Tabs 01–05" },
+        { v: "v1.2.4",  d: "12-28", ko: "신년 쿠폰 우하단 ‘전체보기’ 활성 쿠폰 모달 + 불투명 배경 수정", en: "All Active Codes modal + opaque background fix" },
+        { v: "v1.2.2",  d: "12-28", ko: "상시 메인 타이틀 분리 + 보조 시즌 배지 신설", en: "Separated permanent dashboard title & season badge" },
+        { v: "v1.2.1",  d: "12-28", ko: "공식 영문 이미지 19장 적용 (EN 활성 시 지연 로딩)", en: "19 official EN assets with lazy loading" },
+        { v: "v1.2.0",  d: "12-28", ko: "통합 KR / EN 언어 전환 지원", en: "Unified KR / EN language toggle" }
+      ];
+
+      function getMaintPhase(n) {
+        const now = Date.now();
+        const st = Date.parse(n.startIso);
+        const en = Date.parse(n.endIso);
+        if (Number.isNaN(st) || Number.isNaN(en)) return { kind: "info", badgeKo: n.statusKo || "공지", badgeEn: n.statusEn || "Notice" };
+        if (now >= st && now <= en) return { kind: "live", badgeKo: "점검 중", badgeEn: "LIVE" };
+        if (now < st) {
+          const toKstDay = ms => {
+            const k = new Date(ms + 9 * 3600000);
+            return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+          };
+          const days = Math.round((toKstDay(st) - toKstDay(now)) / 86400000);
+          return { kind: "warn", badgeKo: days <= 0 ? "오늘" : `D-${days}`, badgeEn: days <= 0 ? "Today" : `D-${days}` };
+        }
+        return { kind: "ok", badgeKo: "완료", badgeEn: "Done" };
+      }
+
+      function renderNoticeBanner() {
+        const btn = document.getElementById("noticeBanner");
+        if (!btn) return;
+        const active = SERVER_NOTICES.find(n => {
+          if (n.type !== "maint") return false;
+          const ph = getMaintPhase(n);
+          return ph.kind === "live" || ph.kind === "warn";
+        });
+        if (!active) { btn.hidden = true; return; }
+        const ph = getMaintPhase(active);
+        btn.hidden = false;
+        btn.classList.toggle("live", ph.kind === "live");
+        const badge = document.getElementById("noticeBannerBadge");
+        const txt = document.getElementById("noticeBannerTxt");
+        const chev = document.getElementById("noticeBannerChev");
+        if (badge) badge.textContent = lang === "en" ? ph.badgeEn : ph.badgeKo;
+        if (txt) txt.textContent = lang === "en" ? active.bannerEn : active.bannerKo;
+        if (chev) chev.textContent = lang === "en" ? "Log ↗" : "내역 ↗";
+        btn.setAttribute("aria-label", lang === "en" ? "Open server notices and update log" : "서버 점검 및 업데이트 내역 보기");
+      }
+
+      function renderNoticeModal() {
+        const subEl = document.getElementById("nmodalSub");
+        if (subEl) subEl.textContent = `v${DASHBOARD_VER} (${lang === "en" ? "Content" : "콘텐츠"} v${DASHBOARD_CONTENT_VER}) · ${lang === "en" ? "Checked" : "확인"} ${DASHBOARD_DATE}`;
+        const curEl = document.getElementById("nmodalCurVer");
+        if (curEl) curEl.textContent = `v${DASHBOARD_VER} (v${DASHBOARD_CONTENT_VER})`;
+        const listEl = document.getElementById("nmodalServerList");
+        if (listEl) {
+          listEl.innerHTML = "";
+          SERVER_NOTICES.forEach(n => {
+            const ph = getMaintPhase(n);
+            const card = document.createElement("div");
+            card.className = "nmodal-item";
+            card.innerHTML =
+              `<div class="nmodal-item-head"><strong>${lang === "en" ? n.titleEn : n.titleKo}</strong>` +
+              `<span class="nmodal-pill ${ph.kind}">${lang === "en" ? ph.badgeEn : ph.badgeKo}</span></div>` +
+              `<div class="nmodal-item-desc">${lang === "en" ? n.descEn : n.descKo}</div>`;
+            listEl.appendChild(card);
+          });
+        }
+        const logEl = document.getElementById("nmodalLogList");
+        if (logEl) {
+          logEl.innerHTML = "";
+          CHANGELOG.forEach(row => {
+            const li = document.createElement("li");
+            li.innerHTML =
+              `<span class="nmodal-log-ver">${row.v}</span>` +
+              `<span class="nmodal-log-msg">${lang === "en" ? row.en : row.ko}</span>` +
+              `<span class="nmodal-log-date">${row.d}</span>`;
+            logEl.appendChild(li);
+          });
+        }
+      }
+
+      const noticeModalEl = document.getElementById("noticeModal");
+      function openNoticeModal() { renderNoticeModal(); if (noticeModalEl) noticeModalEl.classList.add("open"); }
+      function closeNoticeModal() { if (noticeModalEl) noticeModalEl.classList.remove("open"); }
+      ["noticeBanner", "openNoticeModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openNoticeModal); });
+      ["closeNoticeModalX", "closeNoticeModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", closeNoticeModal); });
+      if (noticeModalEl) noticeModalEl.addEventListener("click", (e) => { if (e.target === noticeModalEl) closeNoticeModal(); });
+
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           if (couponModalEl && couponModalEl.classList.contains("open")) closeCouponModal();
           if (swModalEl && swModalEl.classList.contains("open")) closeSwModal();
           if (coopModalEl && coopModalEl.classList.contains("open")) closeCoopModal();
           if (rrModalEl && rrModalEl.classList.contains("open")) closeRrModal();
+          if (noticeModalEl && noticeModalEl.classList.contains("open")) closeNoticeModal();
         }
       });
 
@@ -3537,6 +3935,8 @@
         renderUR(currentSrv);
         renderSR();
         renderRrBossList();
+        renderNoticeBanner();
+        renderNoticeModal();
         if (persist) {
           try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
         }
@@ -4014,6 +4414,60 @@
       if (window.MutationObserver) {
         new MutationObserver(decorateRows).observe(listEl, { childList: true });
       }
+    })();
+
+    /* Web/APK only: live server version check inside #noticeModal (excluded from Pickle offline mini-app) */
+    (function () {
+      var slot = document.getElementById("nmodalDeployCheck");
+      var msgEl = document.getElementById("nmodalDeployCheckMsg");
+      if (!slot || !msgEl) return;
+
+      var curLabelEl = document.getElementById("nmodalCurVer");
+      var curVerMatch = curLabelEl ? String(curLabelEl.textContent || "").match(/v(\d+)/g) : null;
+      var curContentVer = (curVerMatch && curVerMatch.length >= 2) ? parseInt(curVerMatch[1].slice(1), 10) : 0;
+
+      var checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "nmodal-check-btn";
+      checkBtn.id = "nmodalLiveCheckBtn";
+
+      function resetIdleText() {
+        msgEl.dataset.i18nSkip = "1";
+        msgEl.textContent = __nt("배포 서버(workers.dev · github.io)의 최신 버전을 직접 비교할 수 있어요.", "Compare live versions on workers.dev & github.io.");
+        checkBtn.textContent = __nt("서버 버전 확인", "Check Live");
+      }
+
+      function runCheck() {
+        checkBtn.disabled = true;
+        checkBtn.textContent = __nt("확인 중…", "Checking…");
+        msgEl.textContent = __nt("배포 서버 버전 조회 중…", "Checking live servers…");
+        var urls = [
+          { name: "workers.dev", url: "https://nikke-dashboard.kimhoma.workers.dev/version.json?t=" + Date.now() },
+          { name: "github.io", url: "https://homamoh00-sudo.github.io/Nikke_dashboard_data/version.json?t=" + Date.now() }
+        ];
+        Promise.all(urls.map(function (u) {
+          return fetch(u.url, { cache: "no-store" })
+            .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+            .then(function (d) { return { name: u.name, ok: true, v: d.version, vn: d.version_name }; })
+            .catch(function () { return { name: u.name, ok: false }; });
+        })).then(function (res) {
+          var parts = res.map(function (x) {
+            if (!x.ok) return x.name + ": " + __nt("응답 실패", "err");
+            var tag = (curContentVer && x.v > curContentVer) ? __nt(" (업데이트 있음)", " (new!)") : __nt(" (일치)", " (ok)");
+            return x.name + ": v" + (x.vn || "?") + " (v" + x.v + ")" + tag;
+          });
+          msgEl.textContent = parts.join(" · ");
+          checkBtn.disabled = false;
+          checkBtn.textContent = __nt("다시 확인", "Re-check");
+        });
+      }
+
+      resetIdleText();
+      slot.appendChild(checkBtn);
+      checkBtn.addEventListener("click", runCheck);
+      document.addEventListener("nikke:langchange", function () {
+        if (!checkBtn.disabled) resetIdleText();
+      });
     })();
   </script>
 </body>
