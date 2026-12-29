@@ -1314,9 +1314,9 @@
 
     /* Server & Changelog Modal */
     .nmodal-links-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .nmodal-links-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .nmodal-links-1 { display: grid; grid-template-columns: 1fr; gap: 5px; }
     .nmodal-links-2 .cmodal-link,
-    .nmodal-links-3 .cmodal-link {
+    .nmodal-links-1 .cmodal-link {
       width: 100%;
       padding: 7px 6px;
       font-size: 11px;
@@ -2745,7 +2745,7 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.17 · 내역 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.18 · 내역 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -2881,7 +2881,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">서버 · 업데이트 내역</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.17 (콘텐츠 v24) · 확인 2026-12-29</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.18 (콘텐츠 v25) · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -2900,15 +2900,13 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.17 (v24)</strong>
+            <strong id="nmodalCurVer">v1.2.18 (v25)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">피클 앱은 오프라인 보안 환경이라 아래 링크에서 최신 배포본을 직접 확인할 수 있어요.</span>
           </div>
-          <div class="nmodal-links-3">
-            <a class="cmodal-link" href="https://nikke-dashboard.kimhoma.workers.dev/" data-i18n="nmodalLinkWeb">workers.dev ↗</a>
-            <a class="cmodal-link" href="https://homamoh00-sudo.github.io/Nikke_dashboard_data/" data-i18n="nmodalLinkPages">github.io ↗</a>
-            <a class="cmodal-link" href="https://github.com/homamoh00-sudo/Nikke_dashboard_data" data-i18n="nmodalLinkRepo">GitHub ↗</a>
+          <div class="nmodal-links-1">
+            <a class="cmodal-link" href="https://nikke-dashboard.kimhoma.workers.dev/" data-i18n="nmodalLinkWeb">웹 바로가기 (kimhoma.workers.dev) ↗</a>
           </div>
         </div>
 
@@ -3223,12 +3221,12 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.17 · Notices & Log ↗",
+        footerVerBtn: "v1.2.18 · Notices & Log ↗",
         footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM KST",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.17 · Log ↗",
+        footerApkVer: "v1.2.18 · Log ↗",
         footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM KST",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Server · Update Log",
@@ -3239,9 +3237,7 @@
         nmodalSecDeploy: "Dashboard Deploy · Version",
         nmodalCurLbl: "Current version",
         nmodalOfflineNote: "Pickle mini-app runs offline for security; tap a link below to check the live deploy.",
-        nmodalLinkWeb: "workers.dev ↗",
-        nmodalLinkPages: "github.io ↗",
-        nmodalLinkRepo: "GitHub ↗",
+        nmodalLinkWeb: "Open Web (kimhoma.workers.dev) ↗",
         nmodalIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         nmodalLinkGuideline: "Shift Up IP Guideline ↗",
         nmodalSecCredits: "Sources · Copyright Notice",
@@ -3595,8 +3591,8 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & changelog ----------------
-      const DASHBOARD_VER = "1.2.17";
-      const DASHBOARD_CONTENT_VER = 24;
+      const DASHBOARD_VER = "1.2.18";
+      const DASHBOARD_CONTENT_VER = 25;
       const DASHBOARD_DATE = "2026-12-29";
       const SERVER_NOTICES = [
         {
@@ -3623,6 +3619,7 @@
         }
       ];
       const CHANGELOG = [
+        { v: "v1.2.18", d: "12-29", ko: "공개 공유 대비 배포 링크를 workers.dev 단일 주소로 정리", en: "Streamlined public deploy link to workers.dev only" },
         { v: "v1.2.17", d: "12-29", ko: "출처 정리(푸터 한 줄 + 모달 출처·저작권 안내 섹션) · 원작 표기는 맨 하단 유지", en: "Cleaned up sources (footer line + Sources notice) · IP note kept at the very bottom" },
         { v: "v1.2.16", d: "12-29", ko: "비공식 팬 페이지 · 원작(SHIFT UP) 명시 및 가이드라인 링크 추가", en: "Added unofficial fan page & SHIFT UP IP notice + guideline link" },
         { v: "v1.2.15", d: "12-29", ko: "상단 점검 알림 배너 + 하단 공지·배포·변경 내역 모달 추가", en: "Top maintenance banner + footer Server & Update Log modal" },
@@ -4493,33 +4490,27 @@
 
       function resetIdleText() {
         msgEl.dataset.i18nSkip = "1";
-        msgEl.textContent = __nt("배포 서버(workers.dev · github.io)의 최신 버전을 직접 비교할 수 있어요.", "Compare live versions on workers.dev & github.io.");
+        msgEl.textContent = __nt("배포 서버(workers.dev)의 최신 버전을 직접 비교할 수 있어요.", "Compare live version on workers.dev.");
         checkBtn.textContent = __nt("서버 버전 확인", "Check Live");
       }
 
       function runCheck() {
         checkBtn.disabled = true;
         checkBtn.textContent = __nt("확인 중…", "Checking…");
-        msgEl.textContent = __nt("배포 서버 버전 조회 중…", "Checking live servers…");
-        var urls = [
-          { name: "workers.dev", url: "https://nikke-dashboard.kimhoma.workers.dev/version.json?t=" + Date.now() },
-          { name: "github.io", url: "https://homamoh00-sudo.github.io/Nikke_dashboard_data/version.json?t=" + Date.now() }
-        ];
-        Promise.all(urls.map(function (u) {
-          return fetch(u.url, { cache: "no-store" })
-            .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-            .then(function (d) { return { name: u.name, ok: true, v: d.version, vn: d.version_name }; })
-            .catch(function () { return { name: u.name, ok: false }; });
-        })).then(function (res) {
-          var parts = res.map(function (x) {
-            if (!x.ok) return x.name + ": " + __nt("응답 실패", "err");
-            var tag = (curContentVer && x.v > curContentVer) ? __nt(" (업데이트 있음)", " (new!)") : __nt(" (일치)", " (ok)");
-            return x.name + ": v" + (x.vn || "?") + " (v" + x.v + ")" + tag;
+        msgEl.textContent = __nt("배포 서버(workers.dev) 버전 조회 중…", "Checking workers.dev…");
+        fetch("https://nikke-dashboard.kimhoma.workers.dev/version.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (d) {
+            var tag = (curContentVer && d.version > curContentVer) ? __nt(" (업데이트 있음)", " (new!)") : __nt(" (일치)", " (ok)");
+            msgEl.textContent = "workers.dev: v" + (d.version_name || "?") + " (v" + d.version + ")" + tag;
+          })
+          .catch(function () {
+            msgEl.textContent = "workers.dev: " + __nt("응답 실패", "err");
+          })
+          .then(function () {
+            checkBtn.disabled = false;
+            checkBtn.textContent = __nt("다시 확인", "Re-check");
           });
-          msgEl.textContent = parts.join(" · ");
-          checkBtn.disabled = false;
-          checkBtn.textContent = __nt("다시 확인", "Re-check");
-        });
       }
 
       resetIdleText();
