@@ -1387,6 +1387,25 @@
     }
     .nmodal-ip-note { font-size: 10.5px; line-height: 1.4; color: var(--text-muted); word-break: keep-all; }
     .nmodal-ip .cmodal-link { width: 100%; padding: 7px 6px; font-size: 11px; white-space: normal; }
+    .nmodal-src-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .nmodal-src-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 6px;
+      align-items: baseline;
+      font-size: 10.5px;
+      line-height: 1.4;
+    }
+    .nmodal-src-k { color: var(--text-muted); font-weight: 800; word-break: keep-all; }
+    .nmodal-src-v { min-width: 0; color: var(--text-sub); word-break: keep-all; }
     .nmodal-check-slot {
       padding: 8px 10px;
       border-radius: 10px;
@@ -2725,8 +2744,8 @@
     <footer class="footer">
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.16 · 내역 ↗</button>
-        <span data-i18n="footerApkCredit">제작: 김호마 · 이미지 출처: 인벤 · 참고: 버밍</span>
+        <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.17 · 내역 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -2862,7 +2881,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">서버 · 업데이트 내역</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.16 (콘텐츠 v23) · 확인 2026-12-29</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.17 (콘텐츠 v24) · 확인 2026-12-29</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -2881,7 +2900,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.16 (v23)</strong>
+            <strong id="nmodalCurVer">v1.2.17 (v24)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">피클 앱은 오프라인 보안 환경이라 아래 링크에서 최신 배포본을 직접 확인할 수 있어요.</span>
@@ -2890,6 +2909,16 @@
             <a class="cmodal-link" href="https://nikke-dashboard.kimhoma.workers.dev/" data-i18n="nmodalLinkWeb">workers.dev ↗</a>
             <a class="cmodal-link" href="https://homamoh00-sudo.github.io/Nikke_dashboard_data/" data-i18n="nmodalLinkPages">github.io ↗</a>
             <a class="cmodal-link" href="https://github.com/homamoh00-sudo/Nikke_dashboard_data" data-i18n="nmodalLinkRepo">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="nmodal-sec">
+          <div class="nmodal-sec-title" data-i18n="nmodalSecCredits">출처 · 저작권 안내</div>
+          <div class="nmodal-src-list">
+            <div class="nmodal-src-row"><span class="nmodal-src-k" data-i18n="nmodalSrcImgK">이미지 · 공식 자료</span><span class="nmodal-src-v" data-i18n="nmodalSrcImgV">SHIFT UP / 승리의 여신: 니케 공식 방송·라운지·X · 인벤 · NIKKE.gg(EN)</span></div>
+            <div class="nmodal-src-row"><span class="nmodal-src-k" data-i18n="nmodalSrcCodeK">쿠폰 · 공략</span><span class="nmodal-src-v" data-i18n="nmodalSrcCodeV">Blablalink · Prydwen · GameWith · 니케허브</span></div>
+            <div class="nmodal-src-row"><span class="nmodal-src-k" data-i18n="nmodalSrcStatK">레이드 · 랭킹 통계</span><span class="nmodal-src-v" data-i18n="nmodalSrcStatV">Enikk · einkk.app · kakao.gg · wiki3.jp · 아카라이브</span></div>
+            <div class="nmodal-src-row"><span class="nmodal-src-k" data-i18n="nmodalSrcRefK">초기 참고</span><span class="nmodal-src-v" data-i18n="nmodalSrcRefV">버밍</span></div>
           </div>
           <div class="nmodal-ip">
             <div class="nmodal-ip-note" data-i18n="nmodalIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -3194,14 +3223,14 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.16 · Notices & Log ↗",
+        footerVerBtn: "v1.2.17 · Notices & Log ↗",
         footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM KST",
-        footerCredit: "Images: Inven · Ref: Buming",
+        footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.16 · Log ↗",
+        footerApkVer: "v1.2.17 · Log ↗",
         footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM KST",
-        footerApkCredit: "By Kimhoma · Images: Inven · Ref: Buming",
+        footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Server · Update Log",
         nmodalSecServer: "Game Server · Official Notices",
         nmodalApiNote: "※ NIKKE has no public live server-status API; official notices are checked daily at 7 PM KST (or on request).",
@@ -3215,6 +3244,15 @@
         nmodalLinkRepo: "GitHub ↗",
         nmodalIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         nmodalLinkGuideline: "Shift Up IP Guideline ↗",
+        nmodalSecCredits: "Sources · Copyright Notice",
+        nmodalSrcImgK: "Images · Official",
+        nmodalSrcImgV: "SHIFT UP official stream·Lounge·X · Inven · NIKKE.gg (EN)",
+        nmodalSrcCodeK: "Codes · Guides",
+        nmodalSrcCodeV: "Blablalink · Prydwen · GameWith · NikkeHub",
+        nmodalSrcStatK: "Raid · Stats",
+        nmodalSrcStatV: "Enikk · einkk.app · kakao.gg · wiki3.jp · Arca Live",
+        nmodalSrcRefK: "Early Ref",
+        nmodalSrcRefV: "Buming",
         nmodalSecLog: "Changelog",
         lightboxAria: "View HD image",
         lightboxClose: "Close"
@@ -3557,8 +3595,8 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & changelog ----------------
-      const DASHBOARD_VER = "1.2.16";
-      const DASHBOARD_CONTENT_VER = 23;
+      const DASHBOARD_VER = "1.2.17";
+      const DASHBOARD_CONTENT_VER = 24;
       const DASHBOARD_DATE = "2026-12-29";
       const SERVER_NOTICES = [
         {
@@ -3585,6 +3623,7 @@
         }
       ];
       const CHANGELOG = [
+        { v: "v1.2.17", d: "12-29", ko: "출처 정리(푸터 한 줄 + 모달 출처·저작권 안내 섹션) · 원작 표기는 맨 하단 유지", en: "Cleaned up sources (footer line + Sources notice) · IP note kept at the very bottom" },
         { v: "v1.2.16", d: "12-29", ko: "비공식 팬 페이지 · 원작(SHIFT UP) 명시 및 가이드라인 링크 추가", en: "Added unofficial fan page & SHIFT UP IP notice + guideline link" },
         { v: "v1.2.15", d: "12-29", ko: "상단 점검 알림 배너 + 하단 공지·배포·변경 내역 모달 추가", en: "Top maintenance banner + footer Server & Update Log modal" },
         { v: "v1.2.14", d: "12-28", ko: "03번 탭 협동작전(토커티브)·레이드 러시(12보스) 2열 짝꿍 개편", en: "Tab 03 paired 2-col layout: Co-op Chatterbox & Raid Rush 12 bosses" },
