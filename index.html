@@ -779,6 +779,12 @@
     }
     .coupon-item.used .coupon-done-btn { background: var(--ok); border-color: var(--ok); color: var(--ok-ink); }
 
+    /* v1.2.27 — legacy always-on codes (unconfirmed expiry), kept apart from the 5 active New Year codes */
+    .legacy-note { font-size: 11.5px; font-weight: 500; color: var(--text-sub); line-height: 1.55; margin: 0 0 8px; word-break: keep-all; }
+    .coupon-item.legacy-item { background: var(--panel); border-style: dashed; }
+    .coupon-item.legacy-item .coupon-code { color: var(--text-sub); }
+    .cmodal-legacy-head { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line-strong); font-size: 11.5px; font-weight: 800; color: var(--text-sub); line-height: 1.45; word-break: keep-all; }
+
     .coupon-all-box {
       margin-top: 6px;
       padding: 8px 10px;
@@ -2309,7 +2315,8 @@
     /* Tab 01 — Pickup feed (option B mockup) */
     html[data-view="simple"] #tab-0 > .sec-head,
     html[data-view="simple"] #tab-0 > .ribbon,
-    html[data-view="simple"] #tab-0 #couponCard { display: none; }
+    html[data-view="simple"] #tab-0 #couponCard,
+    html[data-view="simple"] #tab-0 #legacyCouponCard { display: none; }
     html[data-view="simple"] #tab-0 > .grid-2m {
       display: flex;
       flex-direction: column;
@@ -2603,6 +2610,16 @@
         <div class="coupon-foot">
           <button class="coupon-view-all" type="button" id="openAllCouponsBtn" data-i18n="couponViewAll">전체보기 →</button>
         </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="secLegacyCoupons">상시성 · 만료일 미확인 (구 코드)</h2>
+        <span class="sec-meta" data-i18n="secLegacyMeta">활성 5종 합계 제외</span>
+      </div>
+
+      <div class="card card-pad" id="legacyCouponCard">
+        <p class="legacy-note" data-i18n="legacyNote">국내 커뮤니티(아카라이브·디시 등)는 이 2종을 포함해 상시 7종으로 유지하고 있지만, 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월에 만료 처리했어요. 공식 만료일은 없고 판정이 갈리니 인게임에서 직접 확인하세요. 활성 신년 5종 합계에는 넣지 않았어요.</p>
+        <div class="coupon-list" id="legacyCouponList"></div>
       </div>
     </section>
 
@@ -3275,9 +3292,9 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.26 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.27 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-29 · 매일 저녁 7시 자동 확인</div>
+      <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-30 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
     </footer>
   </div>
@@ -3296,12 +3313,12 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="cmodalTitle" data-i18n="cmodalTitle">현재 사용 가능 쿠폰 전체</h3>
-          <p class="cmodal-sub" id="cmodalSub">활성 5개 · 미사용 5개 · 확인 2026-12-29</p>
+          <p class="cmodal-sub" id="cmodalSub">활성 5개 · 미사용 5개 · 확인 2026-12-30</p>
         </div>
         <button class="cmodal-x" type="button" id="closeCouponModalX" aria-label="닫기">×</button>
       </div>
       <div class="cmodal-body">
-        <div class="cmodal-note" id="cmodalNote" data-i18n="cmodalNote">상시/콜라보/방송 쿠폰을 모아 표시해요. 2026-12-29 기준 확인된 활성 코드는 아래 5종이며, 상시 코드는 현재 없음으로 확인됐어요.</div>
+        <div class="cmodal-note" id="cmodalNote" data-i18n="cmodalNote">상시/콜라보/방송 쿠폰을 모아 표시해요. 2026-12-30 기준 확인된 활성 코드는 아래 신년 쿠폰 5종이에요. 상시성·만료일 미확인 구 코드 2종(NIKKEGIFT·NIKKE1104)은 국내 커뮤니티(아카라이브·디시 등)에서는 상시 7종으로 유지하지만 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월 만료 처리해 활성 5종 합계에서 분리했어요 — 인게임 확인이 필요해요.</div>
         <div class="coupon-list" id="couponModalList"></div>
         <div class="cmodal-links">
           <a class="cmodal-link primary" href="https://www.blablalink.com/cdk" data-i18n="cmodalBlabla">Blablalink 쿠폰 입력 페이지 열기 ↗</a>
@@ -3411,7 +3428,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.26 (콘텐츠 v33) · 확인 2026-12-29</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.27 (콘텐츠 v34) · 확인 2026-12-30</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3430,7 +3447,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.26 (v33)</strong>
+            <strong id="nmodalCurVer">v1.2.27 (v34)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">배포 서버(workers.dev)의 최신 배포본을 아래 링크에서 직접 확인할 수 있어요.</span>
@@ -3558,8 +3575,13 @@
         couponHint: "Long-press a code to copy",
         couponAllAria: "All unused codes",
         couponViewAll: "View All →",
+        secLegacyCoupons: "Always-on · Unconfirmed Expiry — Legacy Codes",
+        secLegacyMeta: "Not counted in the 5 active",
+        legacyNote: "Korean communities such as Arca Live and DC Inside still keep these two as part of 7 always-on codes, while global auto-trackers such as gacha.gg, game.guide and kodegg marked them expired in Sep and Dec. No official end date exists and verdicts differ, so check in game. They are not counted in the 5 active New Year codes.",
+        cmodalLegacyHead: "Always-on · Unconfirmed Expiry — Legacy Codes · Not Counted in the 5 Active",
+        legacyBadge: "Verdicts differ",
         cmodalTitle: "All Active Codes",
-        cmodalNote: "All verified active regular, collab, and livestream codes. As of 2026-12-29, only the 5 New Year codes below are active (no regular codes active).",
+        cmodalNote: "All verified active regular, collab, and livestream codes. As of 2026-12-30, the 5 New Year codes below are the active codes. Two legacy always-on codes with unconfirmed expiry — NIKKEGIFT · NIKKE1104 — are kept as always-on by Korean communities such as Arca Live and DC Inside, 7 in total, while global auto-trackers such as gacha.gg, game.guide and kodegg marked them expired in Sep and Dec, so they are kept apart from the 5 active codes — check in game.",
         cmodalBlabla: "Open Blablalink CDK Redemption ↗",
         cmodalPrydwen: "Prydwen Codes ↗",
         cmodalGamewith: "GameWith Codes ↗",
@@ -3773,13 +3795,13 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.26 · Notices ↗",
-        footerUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
+        footerVerBtn: "v1.2.27 · Notices ↗",
+        footerUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.26 · Notices ↗",
-        footerApkUpdated: "Last updated: 2026-12-29 · Auto-checked daily at 7 PM UTC+9",
+        footerApkVer: "v1.2.27 · Notices ↗",
+        footerApkUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Notices · Version",
         nmodalSecServer: "Game Server · Official Notices",
@@ -4273,13 +4295,18 @@
         const unused = COUPONS.filter(c => !getFlag(`nikke_cpn_${c}`));
         couponAllBox.textContent = unused.length ? unused.join("\n") : t("모든 쿠폰을 다 쓰셨어요!", "All codes used!");
       }
-      const COUPON_CHECKED_DATE = "2026-12-29";
+      const COUPON_CHECKED_DATE = "2026-12-30";
       const ALL_ACTIVE_COUPONS = [
         { code: "DOROTHY2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
         { code: "MATIS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
         { code: "EDEN2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
         { code: "COUNTERS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
         { code: "GODDESS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" }
+      ];
+      // v1.2.27 — legacy always-on codes: Korean communities list 7 always-on, global trackers marked these expired
+      const LEGACY_COUPONS = [
+        { code: "NIKKEGIFT", rewardKo: "배틀 데이터셋 케이스(2시간)×1", rewardEn: "Battle Data Set Case (2h)×1", noteKo: "일부 사이트는 크레딧 2H로 표기", noteEn: "Some sites list it as Credit 2H" },
+        { code: "NIKKE1104", rewardKo: "크레디트 케이스(2시간)×1", rewardEn: "Credit Case (2h)×1", noteKo: "", noteEn: "" }
       ];
       const couponModalEl = document.getElementById("couponModal");
       const couponModalListEl = document.getElementById("couponModalList");
@@ -4339,10 +4366,43 @@
           row.appendChild(btn);
           couponModalListEl.appendChild(row);
         });
+        const lgHead = document.createElement("div");
+        lgHead.className = "cmodal-legacy-head";
+        lgHead.textContent = t("상시성 · 만료일 미확인 (구 코드) — 활성 " + ALL_ACTIVE_COUPONS.length + "개 합계 제외", "Always-on · unconfirmed expiry (legacy codes) — not counted in the " + ALL_ACTIVE_COUPONS.length + " active");
+        couponModalListEl.appendChild(lgHead);
+        LEGACY_COUPONS.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "coupon-item legacy-item";
+          const left = document.createElement("div");
+          left.className = "coupon-left";
+          const num = document.createElement("span");
+          num.className = "coupon-idx";
+          num.textContent = "L" + (idx + 1);
+          const txtWrap = document.createElement("div");
+          txtWrap.className = "coupon-text";
+          const codeEl = document.createElement("span");
+          codeEl.className = "coupon-code";
+          codeEl.textContent = item.code;
+          const rw = document.createElement("span");
+          rw.className = "coupon-reward";
+          const rewardTxt = lang === "en" ? item.rewardEn : item.rewardKo;
+          const noteTxt = lang === "en" ? item.noteEn : item.noteKo;
+          rw.textContent = rewardTxt + (noteTxt ? " · " + noteTxt : "");
+          txtWrap.appendChild(codeEl);
+          txtWrap.appendChild(rw);
+          const tag = document.createElement("span");
+          tag.className = "cmodal-tag";
+          tag.textContent = t("판정 상이", "Verdicts differ");
+          txtWrap.appendChild(tag);
+          left.appendChild(num);
+          left.appendChild(txtWrap);
+          row.appendChild(left);
+          couponModalListEl.appendChild(row);
+        });
         if (couponModalSubEl) {
           couponModalSubEl.textContent = t(
-            `활성 ${ALL_ACTIVE_COUPONS.length}개 · 미사용 ${unused}개 · 확인 ${COUPON_CHECKED_DATE}`,
-            `${ALL_ACTIVE_COUPONS.length} active · ${unused} unused · checked ${COUPON_CHECKED_DATE}`
+            `활성 ${ALL_ACTIVE_COUPONS.length}개 · 미사용 ${unused}개 · 확인 ${COUPON_CHECKED_DATE} · 구 코드 ${LEGACY_COUPONS.length}개 별도`,
+            `${ALL_ACTIVE_COUPONS.length} active · ${unused} unused · checked ${COUPON_CHECKED_DATE} · ${LEGACY_COUPONS.length} legacy listed separately`
           );
         }
       }
@@ -4413,9 +4473,9 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & version ----------------
-      const DASHBOARD_VER = "1.2.26";
-      const DASHBOARD_CONTENT_VER = 33;
-      const DASHBOARD_DATE = "2026-12-29";
+      const DASHBOARD_VER = "1.2.27";
+      const DASHBOARD_CONTENT_VER = 34;
+      const DASHBOARD_DATE = "2026-12-30";
       const SERVER_NOTICES = [
         {
           id: "maint-2026-12-31",
@@ -4600,6 +4660,37 @@
         if (simpleCouponCount) simpleCouponCount.textContent = String(COUPONS.length - used);
         toggleAllBtn.textContent = couponAllBox.classList.contains("open") ? t("닫기", "Close") : t("모아보기", "View All");
         syncAllBox();
+        const legacyEl = document.getElementById("legacyCouponList");
+        if (legacyEl) {
+          legacyEl.innerHTML = "";
+          LEGACY_COUPONS.forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className = "coupon-item legacy-item";
+            const left = document.createElement("div");
+            left.className = "coupon-left";
+            const num = document.createElement("span");
+            num.className = "coupon-idx";
+            num.textContent = "L" + (idx + 1);
+            const txtWrap = document.createElement("div");
+            txtWrap.className = "coupon-text";
+            const codeEl = document.createElement("span");
+            codeEl.className = "coupon-code";
+            codeEl.textContent = item.code;
+            const rw = document.createElement("span");
+            rw.className = "coupon-reward";
+            const rewardTxt = lang === "en" ? item.rewardEn : item.rewardKo;
+            const noteTxt = lang === "en" ? item.noteEn : item.noteKo;
+            rw.textContent = rewardTxt + (noteTxt ? " · " + noteTxt : "");
+            txtWrap.appendChild(codeEl);
+            txtWrap.appendChild(rw);
+            left.appendChild(num);
+            left.appendChild(txtWrap);
+            row.appendChild(left);
+            legacyEl.appendChild(row);
+          });
+          decorateParens(legacyEl);
+          decorateSentences(legacyEl);
+        }
         renderCouponModal();
       }
       toggleAllBtn.addEventListener("click", () => {
