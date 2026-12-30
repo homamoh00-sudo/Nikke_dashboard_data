@@ -46,6 +46,10 @@
       --coupon-box-bg: #1f1b13;
       --coupon-box-ink: #ffe494;
       --bar-glow: none;
+      /* v1.2.28 — sticky tab bar surface (cream-yellow translucent + blur) */
+      --tabbar-bg: rgba(254, 250, 232, 0.88);
+      --tabbar-line: rgba(140, 118, 56, 0.24);
+      --tabbar-shadow: 0 4px 12px -6px rgba(104, 84, 28, 0.22);
       --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       --font-num: "Barlow Condensed", "Pretendard", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -83,6 +87,9 @@
       --coupon-box-bg: rgba(6, 16, 30, 0.92);
       --coupon-box-ink: #66d6ff;
       --bar-glow: 0 0 6px rgba(102, 214, 255, 0.55);
+      --tabbar-bg: rgba(15, 36, 62, 0.86);
+      --tabbar-line: rgba(102, 166, 224, 0.28);
+      --tabbar-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.50);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -99,7 +106,7 @@
       color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.35;
-      overflow-x: hidden;
+      overflow-x: clip;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
@@ -346,11 +353,21 @@
     .dday-pill.soon strong { color: var(--cyan); }
 
     /* Single-row 5-tab bar even on compact phones */
+    /* v1.2.28 — sticky tab bar: stays pinned to top while scrolling (html/body use overflow-x: clip) */
     .tabs {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 4px;
-      margin-bottom: 10px;
+      margin: 0 -10px 10px;
+      padding: 6px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--tabbar-bg);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--tabbar-line);
+      box-shadow: var(--tabbar-shadow);
     }
 
     .tab-btn {
@@ -834,7 +851,7 @@
       position: fixed;
       inset: 0;
       background: rgba(14, 20, 30, 0.58);
-      z-index: 75;
+      z-index: 85;
       display: none;
       align-items: center;
       justify-content: center;
@@ -2079,6 +2096,9 @@
       --gold: #7d4900;
       --gold-soft: rgba(168, 98, 0, 0.1);
       --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.04);
+      --tabbar-bg: rgba(252, 249, 238, 0.90);
+      --tabbar-line: #e3decb;
+      --tabbar-shadow: 0 4px 10px -6px rgba(90, 76, 40, 0.18);
       --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
     }
     html[data-view="simple"] .app { padding: 14px 14px calc(26px + env(safe-area-inset-bottom)); max-width: 720px; }
@@ -2117,9 +2137,9 @@
       display: flex;
       gap: 16px;
       border: 0;
-      border-bottom: 1px solid #e3decb;
-      margin-bottom: 14px;
-      padding: 0 2px;
+      border-bottom: 1px solid var(--tabbar-line);
+      margin: 0 -14px 14px;
+      padding: 2px 16px 0;
       overflow: hidden;
     }
     html[data-view="simple"] .tab-btn {
@@ -3292,7 +3312,7 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.27 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.28 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-30 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -3428,7 +3448,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.27 (콘텐츠 v34) · 확인 2026-12-30</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.2.28 (콘텐츠 v35) · 확인 2026-12-30</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3447,7 +3467,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.27 (v34)</strong>
+            <strong id="nmodalCurVer">v1.2.28 (v35)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">배포 서버(workers.dev)의 최신 배포본을 아래 링크에서 직접 확인할 수 있어요.</span>
@@ -3795,12 +3815,12 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.27 · Notices ↗",
+        footerVerBtn: "v1.2.28 · Notices ↗",
         footerUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.27 · Notices ↗",
+        footerApkVer: "v1.2.28 · Notices ↗",
         footerApkUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Notices · Version",
@@ -4473,8 +4493,8 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & version ----------------
-      const DASHBOARD_VER = "1.2.27";
-      const DASHBOARD_CONTENT_VER = 34;
+      const DASHBOARD_VER = "1.2.28";
+      const DASHBOARD_CONTENT_VER = 35;
       const DASHBOARD_DATE = "2026-12-30";
       const SERVER_NOTICES = [
         {
