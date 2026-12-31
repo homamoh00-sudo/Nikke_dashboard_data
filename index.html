@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>니케 업데이트 대시보드</title>
+  <script>
+    (function () {
+      try {
+        if (window.matchMedia && window.matchMedia("(min-width: 1080px)").matches) {
+          document.documentElement.setAttribute("data-view", "full");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
     /*
      * Look concept — 3 alternatives considered:
@@ -14,82 +23,52 @@
      * Chosen: #1 Tactical Ark Operations Poster Board — directly matches the 4 reference infographic posters
      * and the request for more varied content on one screen, with crisp 1100px HD official assets.
      */
-    /* Theme 1: Whisper Light Cream-Yellow (High-contrast crisp ink) */
+    /* v1.3.0 — NIKKE Tactical Dark: obsidian / gunmetal surfaces + electric orange-amber + tactical cyan.
+       Every text/badge color below is verified at >= 4.5:1 contrast on its surface. */
     :root {
-      --bg-top: #fffef7;
-      --bg-mid: #fefae8;
-      --bg-bot: #fcf4d6;
-      --glow-a: rgba(255, 226, 128, 0.15);
-      --glow-b: rgba(255, 198, 150, 0.07);
-      --panel: #ffffff;
-      --panel-inset: #faf5e1;
-      --panel-ribbon: linear-gradient(90deg, #fffbe8, #f9f0cc);
-      --line: rgba(140, 118, 56, 0.28);
-      --line-strong: rgba(128, 96, 20, 0.55);
-      --text: #15120c;
-      --text-sub: #302a1d;
-      --text-muted: #4c4433;
-      --cyan: #064f6e;
-      --cyan-soft: rgba(6, 79, 110, 0.1);
-      --gold: #7d4900;
-      --gold-soft: rgba(168, 98, 0, 0.11);
-      --ok: #0a5a3d;
-      --ok-soft: rgba(10, 90, 61, 0.11);
-      --ok-bg: rgba(10, 90, 61, 0.1);
-      --ok-ink: #ffffff;
-      --pink: #8f1d4e;
-      --pink-soft: rgba(143, 29, 78, 0.1);
-      --shadow-card: 0 2px 10px rgba(104, 84, 28, 0.1);
-      --tab-active-bg: #1e1a12;
+      --bg-top: #0c1017;
+      --bg-mid: #121822;
+      --bg-bot: #0f141d;
+      --glow-a: rgba(255, 107, 44, 0.10);
+      --glow-b: rgba(56, 189, 248, 0.06);
+      --panel: #18202c;
+      --panel-2: #1f2937;
+      --panel-inset: #141b26;
+      --panel-ribbon: linear-gradient(90deg, #1d2634, #171f2b);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.17);
+      --text: #eef2f6;
+      --text-sub: #b6c2d2;
+      --text-muted: #9aa7b8;
+      --accent: #ff8c42;
+      --accent-strong: #ff6b2c;
+      --accent-soft: rgba(255, 107, 44, 0.14);
+      --danger: #ef4444;
+      --danger-text: #f87171;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --gold: #ffb454;
+      --gold-soft: rgba(255, 140, 66, 0.14);
+      --ok: #22d3ee;
+      --ok-soft: rgba(34, 211, 238, 0.14);
+      --ok-bg: rgba(34, 211, 238, 0.10);
+      --ok-ink: #06222a;
+      --pink: #f87171;
+      --pink-soft: rgba(239, 68, 68, 0.15);
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.32);
+      --card-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --tab-active-bg: linear-gradient(180deg, #273244, #1b2431);
       --tab-active-ink: #ffffff;
-      --tab-active-num: #ffd978;
-      --coupon-box-bg: #1f1b13;
-      --coupon-box-ink: #ffe494;
-      --bar-glow: none;
-      /* v1.2.28 — sticky tab bar surface (cream-yellow translucent + blur) */
-      --tabbar-bg: rgba(254, 250, 232, 0.88);
-      --tabbar-line: rgba(140, 118, 56, 0.24);
-      --tabbar-shadow: 0 4px 12px -6px rgba(104, 84, 28, 0.22);
+      --tab-active-num: #ff8c42;
+      --coupon-box-bg: #0c121b;
+      --coupon-box-ink: #7dd3fc;
+      --bar-glow: 0 0 8px rgba(255, 107, 44, 0.55);
+      --tabbar-bg: rgba(12, 16, 23, 0.86);
+      --tabbar-line: rgba(255, 255, 255, 0.10);
+      --tabbar-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.60);
       --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       --font-num: "Barlow Condensed", "Pretendard", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-    }
-
-    /* Theme 2: Tactical Deep Navy (Original) */
-    [data-theme="navy"] {
-      --bg-top: #081322;
-      --bg-mid: #0f243e;
-      --bg-bot: #0a1728;
-      --glow-a: rgba(72, 144, 220, 0.24);
-      --glow-b: rgba(120, 90, 220, 0.13);
-      --panel: rgba(16, 37, 63, 0.9);
-      --panel-inset: rgba(8, 20, 36, 0.78);
-      --panel-ribbon: linear-gradient(90deg, rgba(24, 58, 96, 0.94), rgba(14, 36, 64, 0.94));
-      --line: rgba(102, 166, 224, 0.28);
-      --line-strong: rgba(102, 214, 255, 0.56);
-      --text: #f0f7ff;
-      --text-sub: #b0cae4;
-      --text-muted: #84a5c6;
-      --cyan: #66d6ff;
-      --cyan-soft: rgba(102, 214, 255, 0.14);
-      --gold: #f5d18c;
-      --gold-soft: rgba(245, 209, 140, 0.14);
-      --ok: #5be0a4;
-      --ok-soft: rgba(91, 224, 164, 0.14);
-      --ok-bg: rgba(18, 58, 50, 0.48);
-      --ok-ink: #052217;
-      --pink: #ff8ec4;
-      --pink-soft: rgba(255, 142, 196, 0.15);
-      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.22);
-      --tab-active-bg: linear-gradient(135deg, rgba(38, 92, 148, 0.94), rgba(20, 52, 92, 0.96));
-      --tab-active-ink: #f0f7ff;
-      --tab-active-num: #66d6ff;
-      --coupon-box-bg: rgba(6, 16, 30, 0.92);
-      --coupon-box-ink: #66d6ff;
-      --bar-glow: 0 0 6px rgba(102, 214, 255, 0.55);
-      --tabbar-bg: rgba(15, 36, 62, 0.86);
-      --tabbar-line: rgba(102, 166, 224, 0.28);
-      --tabbar-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.50);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -108,6 +87,22 @@
       line-height: 1.35;
       overflow-x: clip;
       transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* v1.3.0 — faint tactical grid over the obsidian gradient (kept low-opacity for reading comfort) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px);
+      background-size: 44px 44px;
+      opacity: 0.035;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.30) 55%, rgba(0,0,0,.80));
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.30) 55%, rgba(0,0,0,.80));
     }
 
     /* v1.2.22 — Korean readability: wrap between words (keep-all) with safe fallback,
@@ -161,11 +156,15 @@
     .sent { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: break-word; }
 
     .app { 
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 980px;
       margin: 0 auto;
       padding: 10px 10px calc(26px + env(safe-area-inset-bottom));
     }
+    .main-col { min-width: 0; }
+    .side-col { display: none; }
 
     /* Compact Header */
     .topbar {
@@ -183,8 +182,9 @@
       font-family: var(--font-num);
       font-size: 14.5px;
       font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--cyan);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--accent);
       min-width: 0;
       white-space: nowrap;
       overflow: hidden;
@@ -198,9 +198,9 @@
       margin-bottom: 5px;
       padding: 2.5px 9px;
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--cyan-soft);
-      color: var(--cyan);
+      border: 1px solid rgba(255, 140, 66, 0.42);
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: -0.01em;
@@ -212,7 +212,7 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: var(--cyan);
+      background: var(--accent-strong);
       flex: 0 0 auto;
     }
 
@@ -222,9 +222,9 @@
       margin: 6px 0 2px;
       padding: 6px 10px;
       border-radius: 9px;
-      border: 1px solid #e4c986;
-      background: #fdf5df;
-      color: #5b4108;
+      border: 1px solid rgba(255, 140, 66, 0.40);
+      background: rgba(255, 107, 44, 0.10);
+      color: #ffe2cf;
       font: inherit;
       font-size: 11.5px;
       font-weight: 700;
@@ -239,31 +239,31 @@
     }
     .notice-banner[hidden] { display: none; }
     .notice-banner.live {
-      border-color: #e49aa5;
-      background: #fdecef;
-      color: #7b1e2d;
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.15);
+      color: #ffd5d5;
     }
-    .notice-banner:active { filter: brightness(0.97); }
+    .notice-banner:active { filter: brightness(1.12); }
     .notice-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #d08c00;
+      background: var(--accent-strong);
       flex: none;
     }
-    .notice-banner.live .notice-dot { background: #d42b47; }
+    .notice-banner.live .notice-dot { background: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.8); }
     .notice-badge {
       flex: none;
       font-size: 10px;
       font-weight: 800;
       padding: 1.5px 6px;
       border-radius: 999px;
-      background: rgba(208, 140, 0, 0.14);
-      color: #7a5400;
+      background: rgba(255, 107, 44, 0.20);
+      color: #ffb07a;
     }
     .notice-banner.live .notice-badge {
-      background: rgba(212, 43, 71, 0.14);
-      color: #8f1d30;
+      background: rgba(239, 68, 68, 0.24);
+      color: #ffb4b4;
     }
     .notice-txt {
       min-width: 0;
@@ -282,7 +282,7 @@
     .bars { display: inline-flex; gap: 2.5px; }
     .bars i {
       width: 3px; height: 11px; border-radius: 1.5px;
-      background: var(--cyan);
+      background: var(--accent-strong);
       box-shadow: var(--bar-glow);
     }
 
@@ -291,6 +291,7 @@
       font-size: 11.5px;
       font-weight: 700;
       color: var(--text-sub);
+      white-space: nowrap;
     }
 
     .hero {
@@ -311,8 +312,29 @@
       margin: 0;
       font-size: clamp(18px, 4.8vw, 24px);
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
+
+    .online-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .online-tag i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.75);
+      animation: onlinePulse 2.6s ease-in-out infinite;
+    }
+    @keyframes onlinePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     .hero p {
       margin: 2px 0 0;
@@ -406,11 +428,12 @@
       letter-spacing: -0.02em;
     }
 
+    .tab-btn .tab-s { display: none; }
     .tab-btn[aria-selected="true"] {
       background: var(--tab-active-bg);
-      border-color: var(--line-strong);
+      border-color: rgba(255, 140, 66, 0.55);
       color: var(--tab-active-ink);
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-card), var(--card-hi);
     }
     .tab-btn[aria-selected="true"] .lbl { color: var(--tab-active-ink); }
     .tab-btn[aria-selected="true"] .num { color: var(--tab-active-num); }
@@ -445,6 +468,10 @@
     }
     @media (max-width: 560px) {
       html[lang="en"] .tab-btn .lbl { font-size: 9px; }
+      html:not([lang="en"]) .tab-btn .lbl { font-size: 10px; letter-spacing: -0.03em; }
+      html:not([data-view="simple"]) .brand { font-size: 12.5px; letter-spacing: 0; gap: 5px; }
+      html[lang="en"]:not([data-view="simple"]) .brand { font-size: 10.5px; letter-spacing: 0.01em; }
+      html:not([data-view="simple"]) .topbar-right { gap: 4px; }
     }
     .guide-link.guide-en-only { display: none; }
     html[lang="en"] .guide-link.guide-en-only { display: flex; }
@@ -481,7 +508,7 @@
       width: 3px;
       height: 14px;
       border-radius: 2px;
-      background: var(--cyan);
+      background: var(--accent-strong);
     }
 
     .sec-meta { font-size: 11.5px; color: var(--text-sub); font-weight: 700; white-space: nowrap; }
@@ -533,7 +560,7 @@
       border-radius: 11px;
       overflow: hidden;
       min-width: 0;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--card-hi), var(--shadow-card);
     }
 
     .card-pad { padding: 8px 9px; }
@@ -545,7 +572,7 @@
       margin: 0;
       width: 100%;
       display: block;
-      background: #0a192c;
+      background: #0b111a;
       cursor: zoom-in;
       position: relative;
       overflow: hidden;
@@ -661,7 +688,7 @@
       line-height: 1.1;
       letter-spacing: -0.02em;
       white-space: nowrap;
-      color: var(--cyan);
+      color: var(--accent);
       margin: 3px 0 2px;
     }
     .pulls-stat .got { font-size: 11px; color: var(--ok); font-weight: 800; }
@@ -673,7 +700,7 @@
     }
     .p-fill {
       height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--ok));
+      background: linear-gradient(90deg, var(--accent-strong), var(--gold));
       transition: width 0.2s ease;
     }
 
@@ -704,7 +731,7 @@
       justify-content: space-between;
       gap: 3px;
     }
-    .pull-btn .p-num { font-family: var(--font-num); font-size: 15px; font-weight: 800; color: var(--cyan); }
+    .pull-btn .p-num { font-family: var(--font-num); font-size: 15px; font-weight: 800; color: var(--accent); }
     .pull-btn .p-chk {
       width: 14px; height: 14px; border-radius: 4px;
       border: 1.5px solid var(--line-strong);
@@ -918,12 +945,12 @@
       font-weight: 600;
       line-height: 1.45;
       color: var(--text-sub);
-      background: #ebf3f6;
-      border: 1px solid rgba(6, 79, 110, 0.25);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 8px;
       padding: 8px 10px;
     }
-    .cmodal .coupon-item.used { background: #e8f1ec; }
+    .cmodal .coupon-item.used { background: var(--ok-bg); }
     .cmodal-meta {
       display: flex;
       align-items: center;
@@ -966,7 +993,7 @@
     .cmodal-link.primary {
       grid-column: 1 / -1;
       border-color: var(--cyan);
-      background: #e2eff4;
+      background: var(--cyan-soft);
     }
     .cmodal-foot {
       padding: 9px 14px calc(10px + env(safe-area-inset-bottom));
@@ -1433,9 +1460,9 @@
       color: var(--text-sub);
       border: 1px solid var(--line);
     }
-    .nmodal-pill.warn { background: #fdf5df; border-color: #e4c986; color: #7a5400; }
-    .nmodal-pill.live { background: #fdecef; border-color: #e49aa5; color: #8f1d30; }
-    .nmodal-pill.ok { background: #e8f1ec; border-color: #9ec5b0; color: #1d5d3f; }
+    .nmodal-pill.warn { background: rgba(255, 107, 44, 0.16); border-color: rgba(255, 140, 66, 0.45); color: #ffb07a; }
+    .nmodal-pill.live { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.50); color: #ffb4b4; }
+    .nmodal-pill.ok { background: rgba(34, 211, 238, 0.13); border-color: rgba(34, 211, 238, 0.40); color: #8ff0f5; }
     .nmodal-item-desc { font-size: 11px; line-height: 1.4; color: var(--text-sub); }
     .nmodal-deploy-row {
       display: flex;
@@ -1483,7 +1510,7 @@
       padding: 8px 10px;
       border-radius: 10px;
       border: 1px dashed var(--line-strong);
-      background: #f5f1e2;
+      background: var(--panel-inset);
       font-size: 11px;
       line-height: 1.4;
       color: var(--text-sub);
@@ -1794,9 +1821,9 @@
       left: 50%;
       bottom: calc(18px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(14px);
-      background: #231e13;
-      border: 1px solid #ffd978;
-      color: #fff8de;
+      background: #1f2937;
+      border: 1px solid rgba(255, 140, 66, 0.55);
+      color: #ffe9d9;
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 12px;
@@ -1832,7 +1859,7 @@
       border-radius: 10px;
       border: 1px solid var(--line-strong);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-      background: #0d1624;
+      background: #0c1119;
     }
     .lightbox-tabs {
       display: none;
@@ -1854,9 +1881,9 @@
       cursor: pointer;
     }
     .lightbox-tab.active {
-      background: #e8b84b;
-      border-color: #e8b84b;
-      color: #15120c;
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #150d08;
     }
     .lightbox-cap { font-size: 12.5px; font-weight: 600; color: #f0f6fc; text-align: center; }
     .lightbox-close {
@@ -1865,7 +1892,7 @@
       padding: 6px 20px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.45);
-      background: #1c3554;
+      background: #1f2937;
       color: #ffffff;
       font: inherit;
       font-size: 13px;
@@ -1882,7 +1909,7 @@
       gap: 5px;
       aspect-ratio: 16 / 9;
       padding: 8px 9px;
-      background: linear-gradient(155deg, #16243d 0%, #0f1b2e 100%);
+      background: linear-gradient(155deg, #1c2636 0%, #111823 100%);
       color: #f4f7fb;
       border: 0;
       width: 100%;
@@ -1892,7 +1919,7 @@
       overflow: hidden;
     }
     .info-poster.rr {
-      background: linear-gradient(155deg, #172b36 0%, #101e27 100%);
+      background: linear-gradient(155deg, #1b2733 0%, #101822 100%);
     }
     .info-poster.rr .el-chip { font-size: 8.4px; padding: 1px 4px; }
     .info-poster.rr .info-poster-title { font-size: 11px; }
@@ -1945,11 +1972,11 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    .el-pill.water { background: #dff4fc; color: #064f6e; border: 1px solid #9cd6ec; }
-    .el-pill.fire  { background: #fde6e1; color: #8c2817; border: 1px solid #f0b5a8; }
-    .el-pill.wind  { background: #e0f5ec; color: #0a5a3d; border: 1px solid #9bd8bf; }
-    .el-pill.elec  { background: #efe8fd; color: #4d2889; border: 1px solid #cbb6f3; }
-    .el-pill.iron  { background: #fbf1da; color: #754a00; border: 1px solid #e6cb8e; }
+    .el-pill.water { background: rgba(56, 189, 248, 0.16); color: #9be3ff; border: 1px solid rgba(56, 189, 248, 0.42); }
+    .el-pill.fire  { background: rgba(239, 68, 68, 0.16); color: #ffb3ab; border: 1px solid rgba(239, 68, 68, 0.42); }
+    .el-pill.wind  { background: rgba(52, 211, 153, 0.14); color: #86efc4; border: 1px solid rgba(52, 211, 153, 0.40); }
+    .el-pill.elec  { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.42); }
+    .el-pill.iron  { background: rgba(255, 180, 84, 0.14); color: #ffcf8a; border: 1px solid rgba(255, 180, 84, 0.40); }
     .rr-row {
       display: grid;
       grid-template-columns: 36px 1fr auto;
@@ -1957,8 +1984,8 @@
       gap: 6px;
       padding: 6px 8px;
       border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid rgba(21, 18, 12, 0.1);
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
       font-size: 11px;
     }
     .rr-season { font-weight: 800; color: var(--cyan); font-variant-numeric: tabular-nums; }
@@ -2026,8 +2053,8 @@
     .tz-local-block { margin-top: 3px; }
     html:not([lang="en"]) .tz-en { display: none !important; }
     html[lang="en"] .notice-txt { white-space: normal; line-height: 1.3; }
-    html[lang="en"] .notice-txt .tz-local { color: #7a5400; font-size: 10.5px; opacity: 0.9; }
-    html[lang="en"] .notice-banner.live .notice-txt .tz-local { color: #8f1d30; }
+    html[lang="en"] .notice-txt .tz-local { color: #ffc08a; font-size: 10.5px; opacity: 0.95; }
+    html[lang="en"] .notice-banner.live .notice-txt .tz-local { color: #ffb4b4; }
     html[lang="en"] .ribbon { flex-wrap: wrap; row-gap: 1px; }
     html[lang="en"] .ribbon .v { white-space: normal; font-size: 14px; line-height: 1.3; }
     html[lang="en"] .ribbon .v .tz-local { font-size: 11px; }
@@ -2070,46 +2097,22 @@
       color: var(--text-muted);
       letter-spacing: -0.01em;
     }
-    .view-chip .vm-seg.on { background: var(--cyan); color: #ffffff; }
+    .view-chip .vm-seg.on { background: var(--accent-strong); color: #150d08; }
     .view-chip:active { transform: scale(0.95); }
 
     /* Simple-only elements are hidden in Full mode */
     .s-only { display: none; }
 
-    /* Simple mode (option B: minimal card feed, default) */
-    html[data-view="simple"] {
-      --bg-top: #f8f6f0;
-      --bg-mid: #f8f6f0;
-      --bg-bot: #f8f6f0;
-      --glow-a: rgba(0, 0, 0, 0);
-      --glow-b: rgba(0, 0, 0, 0);
-      --panel: #ffffff;
-      --panel-inset: #faf8f2;
-      --panel-ribbon: #ffffff;
-      --line: #e6e0ce;
-      --line-strong: #d2cab1;
-      --text: #1d1a14;
-      --text-sub: #5c5646;
-      --text-muted: #7a7363;
-      --cyan: #0e3a53;
-      --cyan-soft: rgba(14, 58, 83, 0.08);
-      --gold: #7d4900;
-      --gold-soft: rgba(168, 98, 0, 0.1);
-      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.04);
-      --tabbar-bg: rgba(252, 249, 238, 0.90);
-      --tabbar-line: #e3decb;
-      --tabbar-shadow: 0 4px 10px -6px rgba(90, 76, 40, 0.18);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-    }
+    /* Simple mode (option B: minimal card feed, default) — shares the v1.3.0 Tactical Dark palette */
     html[data-view="simple"] .app { padding: 14px 14px calc(26px + env(safe-area-inset-bottom)); max-width: 720px; }
     html[data-view="simple"] .topbar { margin-bottom: 12px; }
-    html[data-view="simple"] .brand { font-size: 16px; color: #0e3a53; gap: 7px; }
+    html[data-view="simple"] .brand { font-size: 16px; color: var(--accent); gap: 7px; }
     html[data-view="simple"] .brand-full { display: none; }
     html[data-view="simple"] .brand-short { display: inline; }
     html[data-view="simple"] .bars { gap: 2.5px; }
     html[data-view="simple"] .bars i { width: 3.5px; height: 13px; }
     html[data-view="simple"] .bars i:nth-child(2) { height: 10px; opacity: 0.75; }
-    html[data-view="simple"] .bars i:nth-child(3) { height: 15px; background: #1b739c; }
+    html[data-view="simple"] .bars i:nth-child(3) { height: 15px; background: var(--gold); }
     /* v1.2.23 — Simple shows the world-setting title only (compact hero title line) */
     html[data-view="simple"] .hero {
       display: block !important;
@@ -2126,7 +2129,7 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.25;
-      color: #0e3a53;
+      color: var(--text);
     }
     html[data-view="simple"] #noticeBanner,
     html[data-view="simple"] #pageNo { display: none !important; }
@@ -2152,7 +2155,7 @@
       box-shadow: none;
       padding: 8px 2px 9px;
       text-align: left;
-      color: #7a7363;
+      color: var(--text-muted);
     }
     html[data-view="simple"] .tab-btn .num,
     html[data-view="simple"] .tab-btn .lbl { display: none; }
@@ -2161,16 +2164,16 @@
       font-size: 13px;
       font-weight: 800;
       letter-spacing: -0.01em;
-      color: #7a7363;
+      color: var(--text-muted);
       white-space: nowrap;
     }
     html[data-view="simple"] .tab-btn[aria-selected="true"] {
       background: transparent;
       border-color: transparent;
-      border-bottom-color: #0e3a53;
+      border-bottom-color: var(--accent-strong);
       box-shadow: none;
     }
-    html[data-view="simple"] .tab-btn[aria-selected="true"] .tab-s { color: #0e3a53; }
+    html[data-view="simple"] .tab-btn[aria-selected="true"] .tab-s { color: #ffffff; }
 
     /* Simple notice hero card */
     html[data-view="simple"] .s-notice {
@@ -2185,30 +2188,30 @@
       text-align: left;
       font: inherit;
       cursor: pointer;
-      background: #ffffff;
-      border: 1px solid #e6e0ce;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      box-shadow: var(--card-hi), var(--shadow-card);
       -webkit-tap-highlight-color: transparent;
     }
-    html[data-view="simple"] .s-notice:active { filter: brightness(0.98); }
-    html[data-view="simple"] .s-notice.live .sn-pill { background: #8f1d30; }
+    html[data-view="simple"] .s-notice:active { filter: brightness(1.12); }
+    html[data-view="simple"] .s-notice.live .sn-pill { background: #dc2626; color: #ffffff; }
     .sn-left { min-width: 0; display: block; }
     .sn-kicker {
       display: block;
       font-size: 11px;
       font-weight: 800;
-      color: #0e5573;
+      color: var(--cyan);
       letter-spacing: 0.02em;
       text-transform: uppercase;
       margin-bottom: 2px;
     }
-    .sn-title { display: block; font-size: 15px; font-weight: 800; color: #1d1a14; line-height: 1.25; }
-    .sn-sub { display: block; font-size: 11.5px; font-weight: 600; color: #5c5646; margin-top: 2px; line-height: 1.3; }
+    .sn-title { display: block; font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .sn-sub { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-sub); margin-top: 2px; line-height: 1.3; }
     .sn-pill {
       flex: none;
-      background: #0e3a53;
-      color: #ffffff;
+      background: var(--accent-strong);
+      color: #150d08;
       font-family: var(--font-num);
       font-weight: 800;
       font-size: 15px;
@@ -2235,9 +2238,9 @@
       gap: 8px;
       margin: 2px 0 8px;
     }
-    .s-head h3 { margin: 0; font-size: 14px; font-weight: 800; color: #1d1a14; letter-spacing: -0.01em; }
-    .s-head-meta { font-size: 11px; font-weight: 700; color: #6c6452; text-align: right; white-space: nowrap; }
-    .s-head-meta .tz-local { font-size: 10px; color: #0e5573; white-space: normal; }
+    .s-head h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+    .s-head-meta { font-size: 11px; font-weight: 700; color: var(--text-muted); text-align: right; white-space: nowrap; }
+    .s-head-meta .tz-local { font-size: 10px; color: var(--cyan); white-space: normal; }
     html[data-view="simple"] .s-row {
       appearance: none;
       display: flex;
@@ -2250,22 +2253,22 @@
       text-align: left;
       font: inherit;
       cursor: pointer;
-      background: #ffffff;
-      border: 1px solid #e6e0ce;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      box-shadow: var(--card-hi), var(--shadow-card);
       -webkit-tap-highlight-color: transparent;
     }
-    html[data-view="simple"] .s-row:active { filter: brightness(0.98); }
+    html[data-view="simple"] .s-row:active { filter: brightness(1.12); }
     .sr-left { min-width: 0; display: block; }
-    .sr-title { display: block; font-size: 13.5px; font-weight: 800; color: #1d1a14; line-height: 1.25; }
-    .sr-sub { display: block; font-size: 11px; font-weight: 600; color: #6c6452; margin-top: 2px; line-height: 1.3; }
+    .sr-title { display: block; font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .sr-sub { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
     .sr-val {
       flex: none;
       font-family: var(--font-num);
       font-size: 16px;
       font-weight: 800;
-      color: #0e3a53;
+      color: var(--accent);
       white-space: nowrap;
       letter-spacing: 0.01em;
       display: inline-flex;
@@ -2278,9 +2281,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #eef5f8;
-      color: #0e3a53;
-      border: 1px solid #c3dce6;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.40);
       font-family: var(--font-sans);
       font-size: 11.5px;
       font-weight: 800;
@@ -2290,18 +2293,18 @@
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
-    html[data-view="simple"] .s-btn:active { filter: brightness(0.96); }
+    html[data-view="simple"] .s-btn:active { filter: brightness(1.12); }
 
     /* Simple cards & section rhythm */
     html[data-view="simple"] .card {
       border-radius: 16px;
-      border-color: #e6e0ce;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      border-color: var(--line);
+      box-shadow: var(--card-hi), var(--shadow-card);
     }
     html[data-view="simple"] .sec-head { margin: 14px 0 8px; }
     html[data-view="simple"] .sec-title { font-size: 14px; }
     html[data-view="simple"] .sec-title::before { display: none; }
-    html[data-view="simple"] .sec-meta { font-size: 11px; color: #6c6452; }
+    html[data-view="simple"] .sec-meta { font-size: 11px; color: var(--text-muted); }
     html[data-view="simple"] .badge-tl {
       left: 10px;
       top: 10px;
@@ -2316,16 +2319,16 @@
       letter-spacing: 0.01em;
     }
     html[data-view="simple"] .ribbon {
-      background: #ffffff;
-      border: 1px solid #e6e0ce;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 11px 13px;
       margin-top: 10px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      box-shadow: var(--card-hi), var(--shadow-card);
     }
     html[data-view="simple"] .note-strip {
-      background: #ffffff;
-      border: 1px solid #e6e0ce;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 10px 13px;
       font-size: 11.5px;
@@ -2378,7 +2381,7 @@
     html[data-view="simple"] #tab-1 .card-body { padding: 11px 13px; }
     html[data-view="simple"] #tab-1 .card-title { font-size: 15px; }
     html[data-view="simple"] #tab-1 .grid-3m .card-body { padding: 10px 13px 12px !important; }
-    html[data-view="simple"] #tab-1 .grid-3m .card-body > div:first-child { font-size: 12px !important; color: #5c5646 !important; }
+    html[data-view="simple"] #tab-1 .grid-3m .card-body > div:first-child { font-size: 12px !important; color: var(--text-sub) !important; }
     html[data-view="simple"] #tab-1 .grid-3m .card-body > div:nth-child(2) { font-size: 15px !important; margin-top: 2px; }
     html[data-view="simple"] #tab-1 .grid-3m .wish-btn { margin-top: 8px; min-height: 38px; font-size: 12px; border-radius: 10px; }
     html[data-view="simple"] #tab-1 .step-btn { min-height: 44px; }
@@ -2431,17 +2434,226 @@
 
     /* Tab 05 — Stats */
     html[data-view="simple"] #tab-4 .card-pad { padding: 11px 13px; }
-    html[data-view="simple"] .kpi-box { border-radius: 14px; padding: 10px 6px; border-color: #e6e0ce; }
-    html[data-view="simple"] #tab-4 .guide-link { border-radius: 12px; border-color: #e6e0ce; }
+    html[data-view="simple"] .kpi-box { border-radius: 14px; padding: 10px 6px; border-color: var(--line); }
+    html[data-view="simple"] #tab-4 .guide-link { border-radius: 12px; border-color: var(--line); }
 
     /* Links directory collapsed in Simple */
     html[data-view="simple"] .links-panel { display: none; }
     html[data-view="simple"] .links-panel.s-open { display: block; margin-top: 10px; }
-    html[data-view="simple"] .guide-link { border-radius: 12px; border-color: #e6e0ce; }
+    html[data-view="simple"] .guide-link { border-radius: 12px; border-color: var(--line); }
+
+    /* ===== v1.3.0 — Right sticky sidebar (PC >= 1080px): Maintenance · Free Pulls · Redeem Codes ===== */
+    .sb-card {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 12px 12px 14px;
+      box-shadow: var(--card-hi), var(--shadow-card);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .sb-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 10px; bottom: 10px;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--accent-strong), rgba(255, 107, 44, 0.12));
+    }
+    .sb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .sb-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .sb-head-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sb-prog { font-family: var(--font-num); font-size: 14px; font-weight: 800; color: var(--cyan); white-space: nowrap; }
+    .sb-total { font-family: var(--font-num); font-size: 15px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .sb-mini-btn {
+      appearance: none;
+      min-height: 28px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--text-sub);
+      font: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sb-mini-btn:active { background: var(--cyan-soft); }
+
+    /* Maintenance widget */
+    button.sb-maint {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button.sb-maint:active { filter: brightness(1.12); }
+    .sb-maint .sb-head { margin-bottom: 6px; }
+    .sb-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 140, 66, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .sb-badge.live { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.18); color: #ffb4b4; }
+    .sb-badge.ok { border-color: rgba(34, 211, 238, 0.40); background: var(--ok-soft); color: #8ff0f5; }
+    .sb-maint-time {
+      display: block;
+      font-family: var(--font-num);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .sb-maint-time .tz-local { font-family: var(--font-sans); font-size: 11px; margin-top: 2px; }
+    .sb-maint-sub { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--text-sub); line-height: 1.35; }
+    .sb-maint-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--line);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .sb-link { color: var(--cyan); font-weight: 800; white-space: nowrap; }
+
+    /* Free Pulls widget */
+    .sb-track { height: 6px; margin: 0 0 8px; }
+    .sb-pull-list { display: flex; flex-direction: column; gap: 5px; }
+    .sb-pull {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      min-height: 36px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel-inset);
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sb-pull .sb-pull-k { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .sb-pull .p-chk {
+      width: 14px; height: 14px; border-radius: 4px;
+      border: 1.5px solid var(--line-strong);
+      font-size: 9.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--ok-ink); flex-shrink: 0;
+    }
+    .sb-pull .p-num { font-family: var(--font-num); font-size: 14px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .sb-pull .sb-pull-d { font-size: 10.5px; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .sb-pull.done { border-color: var(--ok); background: var(--ok-bg); }
+    .sb-pull.done .p-chk { background: var(--ok); border-color: var(--ok); }
+    .sb-pull.done .p-num { color: var(--ok); }
+
+    /* Redeem Codes widget */
+    .sb-code-hint { margin: -2px 0 7px; font-size: 10.5px; font-weight: 600; color: var(--text-muted); line-height: 1.35; }
+    .sb-code-list { display: flex; flex-direction: column; gap: 5px; }
+    .sb-code-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 5px 5px 8px;
+      background: var(--panel-inset);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-width: 0;
+    }
+    .sb-code-item.used { border-color: var(--ok); background: var(--ok-bg); }
+    .sb-code-item .coupon-left { padding: 2px 0; flex: 1; min-width: 0; display: block; }
+    .sb-code-item .coupon-text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .sb-code-item .coupon-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      user-select: all;
+      -webkit-user-select: all;
+      line-height: 1.25;
+    }
+    .sb-code-item .coupon-reward { font-size: 10px; font-weight: 600; color: var(--text-sub); line-height: 1.3; }
+    .sb-code-item.used .coupon-reward { color: var(--text-muted); }
+    .sb-code-item.used .coupon-code { color: var(--text-muted); text-decoration: line-through; }
+    .sb-code-item .coupon-done-btn { min-width: 46px; min-height: 32px; padding: 0 6px; font-size: 11px; }
+    .sb-code-item .coupon-btns { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .sb-code-item .coupon-copy-btn { min-width: 44px; min-height: 32px; padding: 0 6px; font-size: 11px; border-radius: 6px; }
+    .sb-copy-all { min-height: 28px !important; padding: 2px 8px !important; font-size: 10.5px !important; }
+
+    /* PC wide 2-column layout (>= 1080px): main column + 340px sticky sidebar */
+    @media (min-width: 1080px) {
+      .app {
+        max-width: min(1440px, 96vw);
+        padding: 16px 20px calc(30px + env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        column-gap: 20px;
+        row-gap: 0;
+        align-items: start;
+      }
+      .main-col { grid-column: 1; }
+      .side-col {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        grid-column: 2;
+        position: sticky;
+        top: 16px;
+        align-self: start;
+      }
+      .footer { grid-column: 1 / -1; }
+      #viewModeBtn { display: none !important; }
+      .tabs { margin: 0 -20px 12px; padding: 8px 20px; gap: 8px; }
+      .hero h1 { font-size: 26px; }
+      /* PC sidebar already carries Free Pulls & Redeem Codes — keep tab 01 clear of duplicates (legacy codes stay below) */
+      #tab-0 #secPullsHead,
+      #tab-0 #pullsWrap,
+      #tab-0 #secCouponHead,
+      #tab-0 #couponCard,
+      #tab-0 #simplePullsRow,
+      #tab-0 #simpleCouponsRow { display: none !important; }
+      .links-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
   <div class="app">
+    <div class="main-col">
     <header class="topbar">
       <div class="brand">
         <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2470,6 +2682,7 @@
       <span class="tz-note" id="tzNote" hidden></span>
       <div class="hero-line">
         <h1 id="heroTitle" data-i18n="heroTitle">지휘관 작전 일지</h1>
+        <span class="online-tag"><i aria-hidden="true"></i>ONLINE · DAILY 19:00 KST</span>
       </div>
       <p id="heroSub">신년 픽업 일정과 무료 모집 보상 한눈에 보기 (이미지를 누르면 고화질로 열려요)</p>
       <div class="dday-strip" id="ddayStrip"></div>
@@ -2567,7 +2780,7 @@
         </article>
       </div>
 
-      <div class="sec-head">
+      <div class="sec-head" id="secPullsHead">
         <h2 class="sec-title" data-i18n="secFreePulls">무료 모집 체크</h2>
         <span class="sec-meta ok" id="pullProgressText">수령 0 / 4</span>
       </div>
@@ -2615,7 +2828,7 @@
         <span class="sr-val"><span id="simpleCouponCount">5</span> <span class="sr-arrow">→</span></span>
       </button>
 
-      <div class="sec-head">
+      <div class="sec-head" id="secCouponHead">
         <h2 class="sec-title" data-i18n="secCoupons">신년 쿠폰 5종</h2>
         <span class="sec-meta gold">~ 1/27 23:59</span>
       </div>
@@ -3307,12 +3520,63 @@
         </a>
       </div>
     </section>
+    </div>
+
+    <aside class="side-col" id="sideCol" aria-label="빠른 정보" data-i18n-aria="sideAria">
+      <button class="sb-card sb-maint" type="button" id="sideMaintBtn" aria-label="점검 상세 보기" data-i18n-aria="sideMaintAria">
+        <span class="sb-head">
+          <span class="sb-title" data-i18n="sideMaintTitle">점검 정보</span>
+          <span class="sb-badge" id="sideMaintBadge">D-0</span>
+        </span>
+        <span class="sb-maint-time" id="sideMaintTime">12/31(목) 11:00~18:00</span>
+        <span class="sb-maint-sub" id="sideMaintSub">정기 업데이트 점검</span>
+        <span class="sb-maint-meta"><span id="sideMaintCount">종료까지 00m</span><span class="sb-link" data-i18n="sideMaintMore">자세히 →</span></span>
+      </button>
+
+      <section class="sb-card" id="sidePullsCard" aria-labelledby="sidePullsTitle">
+        <div class="sb-head">
+          <h2 class="sb-title" id="sidePullsTitle" data-i18n="sidePullsTitle">무료 뽑기</h2>
+          <span class="sb-head-right"><span class="sb-total" data-i18n-auto="pulls">115회+</span><span class="sb-prog" id="sidePullsProg">0/4</span></span>
+        </div>
+        <div class="p-track sb-track"><div class="p-fill" id="sidePullBar" style="width:0%;"></div></div>
+        <div class="sb-pull-list" id="sidePullList">
+          <button class="sb-pull" type="button" data-store="nikke_pull_mail" data-pulls="35">
+            <span class="sb-pull-k"><span class="p-chk"></span><span class="p-num" data-i18n-auto="pulls">35회+</span></span>
+            <span class="sb-pull-d" data-i18n="pull1dt">12/28~1/3 · 메일</span>
+          </button>
+          <button class="sb-pull" type="button" data-store="nikke_pull_event" data-pulls="55">
+            <span class="sb-pull-k"><span class="p-chk"></span><span class="p-num" data-i18n-auto="pulls">55회+</span></span>
+            <span class="sb-pull-d" data-i18n="pull2dt">12/31~ · 이벤트</span>
+          </button>
+          <button class="sb-pull" type="button" data-store="nikke_pull_tba" data-pulls="25">
+            <span class="sb-pull-k"><span class="p-chk"></span><span class="p-num" data-i18n-auto="pulls">25회+</span></span>
+            <span class="sb-pull-d" data-i18n="pull3dt">추후 공지</span>
+          </button>
+          <button class="sb-pull" type="button" data-store="nikke_pull_jan1" data-pulls="10">
+            <span class="sb-pull-k"><span class="p-chk"></span><span class="p-num" data-i18n-auto="pulls">10장</span></span>
+            <span class="sb-pull-d" data-i18n="pull4dt">1/1 · 고급티켓</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="sb-card" id="sideCodesCard" aria-labelledby="sideCodesTitle">
+        <div class="sb-head">
+          <h2 class="sb-title" id="sideCodesTitle" data-i18n="sideCodesTitle">리딤코드</h2>
+          <span class="sb-head-right" id="sideCodesHeadRight">
+            <span class="sb-prog" id="sideCodesProg">0/5</span>
+            <button class="sb-mini-btn" type="button" id="sideCodesOpenBtn" data-i18n="sideCodesAll">전체보기</button>
+          </span>
+        </div>
+        <p class="sb-code-hint" data-i18n="sideCodesHint">길게 눌러 복사 · 사용 체크는 전체 목록과 같이 바뀌어요</p>
+        <div class="sb-code-list" id="sideCouponList"></div>
+      </section>
+    </aside>
 
     <footer class="footer">
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.2.29 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.3.0 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-30 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -3448,7 +3712,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.2.29 (콘텐츠 v36) · 확인 2026-12-30</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.3.0 (콘텐츠 v36) · 확인 2026-12-30</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3467,7 +3731,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.2.29 (v36)</strong>
+            <strong id="nmodalCurVer">v1.3.0 (v36)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">배포 서버(workers.dev)의 최신 배포본을 아래 링크에서 직접 확인할 수 있어요.</span>
@@ -3815,12 +4079,12 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.2.29 · Notices ↗",
+        footerVerBtn: "v1.3.0 · Notices ↗",
         footerUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.2.29 · Notices ↗",
+        footerApkVer: "v1.3.0 · Notices ↗",
         footerApkUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Notices · Version",
@@ -3844,7 +4108,16 @@
         nmodalSrcRefK: "Early Ref",
         nmodalSrcRefV: "Buming",
         lightboxAria: "View HD image",
-        lightboxClose: "Close"
+        lightboxClose: "Close",
+        // v1.3.0 — PC sticky sidebar
+        sideAria: "Quick info",
+        sideMaintTitle: "Maintenance Info",
+        sideMaintAria: "Open maintenance details",
+        sideMaintMore: "Details →",
+        sidePullsTitle: "Free Pulls",
+        sideCodesTitle: "Redeem Codes",
+        sideCodesAll: "View All",
+        sideCodesHint: "Long-press to copy · Mark syncs with the full list"
       };
 
       function t(ko, en) { return lang === "en" ? en : ko; }
@@ -4287,20 +4560,27 @@
       } catch (_) {}
 
       // Pulls
-      const pullBtns = Array.from(document.querySelectorAll("#pullList .pull-btn"));
+      const pullBtns = Array.from(document.querySelectorAll("#pullList .pull-btn, #sidePullList .sb-pull"));
+      const pullTotal = document.querySelectorAll("#pullList .pull-btn").length || 4;
       function syncPulls() {
         let cnt = 0, sum = 0;
+        const seen = {};
         pullBtns.forEach(btn => {
           const on = getFlag(btn.dataset.store);
           btn.classList.toggle("done", on);
           btn.querySelector(".p-chk").textContent = on ? "✓" : "";
-          if (on) { cnt += 1; sum += Number(btn.dataset.pulls || 0); }
+          if (on && !seen[btn.dataset.store]) { seen[btn.dataset.store] = 1; cnt += 1; sum += Number(btn.dataset.pulls || 0); }
         });
-        document.getElementById("pullProgressText").textContent = t(`수령 ${cnt} / ${pullBtns.length}`, `Claimed ${cnt} / ${pullBtns.length}`);
+        document.getElementById("pullProgressText").textContent = t(`수령 ${cnt} / ${pullTotal}`, `Claimed ${cnt} / ${pullTotal}`);
         document.getElementById("pullGotCount").textContent = t(`${sum}회+`, `${sum}+`);
-        document.getElementById("pullBar").style.width = `${Math.round((cnt / pullBtns.length) * 100)}%`;
+        const pct = `${Math.round((cnt / pullTotal) * 100)}%`;
+        document.getElementById("pullBar").style.width = pct;
+        const sideBar = document.getElementById("sidePullBar");
+        if (sideBar) sideBar.style.width = pct;
         const simplePullProg = document.getElementById("simplePullsProg");
-        if (simplePullProg) simplePullProg.textContent = `${cnt}/${pullBtns.length}`;
+        if (simplePullProg) simplePullProg.textContent = `${cnt}/${pullTotal}`;
+        const sideProg = document.getElementById("sidePullsProg");
+        if (sideProg) sideProg.textContent = `${cnt}/${pullTotal}`;
       }
       pullBtns.forEach(btn => btn.addEventListener("click", () => {
         setFlag(btn.dataset.store, !getFlag(btn.dataset.store));
@@ -4434,6 +4714,8 @@
         couponModalEl.classList.remove("open");
       }
       if (openAllCouponsBtn) openAllCouponsBtn.addEventListener("click", openCouponModal);
+      const sideCodesOpenBtn = document.getElementById("sideCodesOpenBtn");
+      if (sideCodesOpenBtn) sideCodesOpenBtn.addEventListener("click", openCouponModal);
       const closeX = document.getElementById("closeCouponModalX");
       const closeB = document.getElementById("closeCouponModalBtn");
       if (closeX) closeX.addEventListener("click", closeCouponModal);
@@ -4493,7 +4775,7 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & version ----------------
-      const DASHBOARD_VER = "1.2.29";
+      const DASHBOARD_VER = "1.3.0";
       const DASHBOARD_CONTENT_VER = 36;
       const DASHBOARD_DATE = "2026-12-30";
       const SERVER_NOTICES = [
@@ -4507,7 +4789,9 @@
           descKo: "권장 여유 용량: 기존 18GB+ / 신규 25GB+ · FAIRY TALE'S END, 레이드 러시, BONUS RECRUIT 개편 반영",
           descEn: "Recommended free space: existing 18GB+ / new 25GB+ · FAIRY TALE'S END, Raid Rush, BONUS RECRUIT update",
           bannerKo: "12/31(목) 11:00~18:00 업데이트 점검",
-          bannerEn: "Dec 31 11:00–18:00 UTC+9 maintenance"
+          bannerEn: "Dec 31 11:00–18:00 UTC+9 maintenance",
+          sideSubKo: "정기 업데이트 점검 · 권장 여유 18GB+",
+          sideSubEn: "Update maintenance · 18GB+ free space"
         }
       ];
 
@@ -4610,6 +4894,49 @@
         card.style.display = "";
       }
 
+      function renderSideMaint() {
+        const btn = document.getElementById("sideMaintBtn");
+        if (!btn) return;
+        const active = SERVER_NOTICES.find(n => n.type === "maint" && n.startIso && n.endIso);
+        if (!active) { btn.style.display = "none"; return; }
+        btn.style.display = "";
+        const ph = getMaintPhase(active);
+        const badge = document.getElementById("sideMaintBadge");
+        const timeEl = document.getElementById("sideMaintTime");
+        const subEl = document.getElementById("sideMaintSub");
+        const countEl = document.getElementById("sideMaintCount");
+        if (badge) {
+          badge.textContent = lang === "en" ? ph.badgeEn : ph.badgeKo;
+          badge.className = "sb-badge" + (ph.kind === "live" ? " live" : (ph.kind === "ok" ? " ok" : ""));
+        }
+        const isLocal = lang === "en" && !browserIsUtc9();
+        if (timeEl) {
+          if (lang === "en") {
+            timeEl.textContent = isLocal ? localCompactRange(active.startIso, active.endIso) : kstCompactRange(active.startIso, active.endIso) + " UTC+9";
+            if (isLocal) appendLocal(timeEl, kstCompactRange(active.startIso, active.endIso) + " UTC+9");
+          } else {
+            timeEl.textContent = kstKoMaint(active.startIso, active.endIso);
+          }
+        }
+        if (subEl) subEl.textContent = lang === "en" ? (active.sideSubEn || "Update maintenance") : (active.sideSubKo || "정기 업데이트 점검");
+        if (countEl) {
+          const now = Date.now(), st = Date.parse(active.startIso), en = Date.parse(active.endIso);
+          const fmt = mins => {
+            const h = Math.floor(mins / 60), m = mins % 60;
+            return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m`;
+          };
+          if (now >= st && now <= en) {
+            const mins = Math.max(1, Math.round((en - now) / 60000));
+            countEl.textContent = lang === "en" ? `Ends in ${fmt(mins)}` : `종료까지 ${fmt(mins)}`;
+          } else if (now < st) {
+            const mins = Math.max(1, Math.round((st - now) / 60000));
+            countEl.textContent = lang === "en" ? `Starts in ${fmt(mins)}` : `시작까지 ${fmt(mins)}`;
+          } else {
+            countEl.textContent = lang === "en" ? "Maintenance finished" : "점검 완료";
+          }
+        }
+      }
+
       function renderNoticeModal() {
         const subEl = document.getElementById("nmodalSub");
         if (subEl) subEl.textContent = lang === "en"
@@ -4638,7 +4965,7 @@
       const noticeModalEl = document.getElementById("noticeModal");
       function openNoticeModal() { renderNoticeModal(); if (noticeModalEl) noticeModalEl.classList.add("open"); }
       function closeNoticeModal() { if (noticeModalEl) noticeModalEl.classList.remove("open"); }
-      ["noticeBanner", "openNoticeModalBtn", "simpleNoticeCard"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openNoticeModal); });
+      ["noticeBanner", "openNoticeModalBtn", "simpleNoticeCard", "sideMaintBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openNoticeModal); });
       ["closeNoticeModalX", "closeNoticeModalBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", closeNoticeModal); });
       if (noticeModalEl) noticeModalEl.addEventListener("click", (e) => { if (e.target === noticeModalEl) closeNoticeModal(); });
 
@@ -4651,6 +4978,46 @@
           if (noticeModalEl && noticeModalEl.classList.contains("open")) closeNoticeModal();
         }
       });
+
+      function renderSideCoupons(used) {
+        const list = document.getElementById("sideCouponList");
+        if (!list) return;
+        const prog = document.getElementById("sideCodesProg");
+        if (prog) prog.textContent = `${used} / ${COUPONS.length}`;
+        list.innerHTML = "";
+        COUPONS.forEach(code => {
+          const key = `nikke_cpn_${code}`;
+          const isUsed = getFlag(key);
+          const reward = (lang === "en" && COUPON_REWARDS_EN[code]) ? COUPON_REWARDS_EN[code] : (COUPON_REWARDS[code] || "");
+          const row = document.createElement("div");
+          row.className = "coupon-item sb-code-item" + (isUsed ? " used" : "");
+          const left = document.createElement("div");
+          left.className = "coupon-left";
+          const txt = document.createElement("div");
+          txt.className = "coupon-text";
+          const c = document.createElement("span");
+          c.className = "coupon-code";
+          c.textContent = code;
+          const r = document.createElement("span");
+          r.className = "coupon-reward";
+          r.textContent = reward;
+          txt.appendChild(c);
+          txt.appendChild(r);
+          left.appendChild(txt);
+          row.appendChild(left);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "coupon-done-btn";
+          btn.textContent = isUsed ? t("✓ 완료", "✓ Done") : t("사용", "Mark");
+          btn.addEventListener("click", () => {
+            setFlag(key, !getFlag(key));
+            renderCoupons();
+            if (!isUsed) toast(t("사용 완료!", "Marked as used!"));
+          });
+          row.appendChild(btn);
+          list.appendChild(row);
+        });
+      }
 
       function renderCoupons() {
         let used = 0;
@@ -4678,6 +5045,7 @@
         document.getElementById("couponUsedCount").textContent = `${used} / ${COUPONS.length}`;
         const simpleCouponCount = document.getElementById("simpleCouponCount");
         if (simpleCouponCount) simpleCouponCount.textContent = String(COUPONS.length - used);
+        renderSideCoupons(used);
         toggleAllBtn.textContent = couponAllBox.classList.contains("open") ? t("닫기", "Close") : t("모아보기", "View All");
         syncAllBox();
         const legacyEl = document.getElementById("legacyCouponList");
@@ -4929,16 +5297,22 @@
 
       // ---------------- Simple / Full view mode ----------------
       const VIEW_KEY = "nikke_view";
-      function readView() {
+      const wideMq = window.matchMedia ? window.matchMedia("(min-width: 1080px)") : { matches: false };
+      function savedView() {
         try {
           const saved = localStorage.getItem(VIEW_KEY);
           if (saved === "simple" || saved === "full") return saved;
         } catch (_) {}
-        return "simple";
+        return null;
+      }
+      function readView() {
+        // v1.3.0 — PC (>= 1080px) opens straight into Full (saved mobile choice is ignored, switch hidden)
+        if (wideMq.matches) return "full";
+        return savedView() || "simple";
       }
       let view = readView();
       function applyView(next, persist) {
-        view = next === "full" ? "full" : "simple";
+        view = wideMq.matches ? "full" : (next === "full" ? "full" : "simple");
         try { document.documentElement.setAttribute("data-view", view); } catch (_) {}
         const btn = document.getElementById("viewModeBtn");
         if (btn) {
@@ -4948,7 +5322,12 @@
             ? (view === "simple" ? "Switch to Full view" : "Switch to Simple view")
             : (view === "simple" ? "전체 모드로 전환" : "심플 모드로 전환"));
         }
-        if (persist) { try { localStorage.setItem(VIEW_KEY, view); } catch (_) {} }
+        if (persist && !wideMq.matches) { try { localStorage.setItem(VIEW_KEY, view); } catch (_) {} }
+      }
+      if (wideMq && wideMq.addEventListener) {
+        wideMq.addEventListener("change", function () {
+          applyView(wideMq.matches ? "full" : (savedView() || "simple"), false);
+        });
       }
       const viewModeBtn = document.getElementById("viewModeBtn");
       if (viewModeBtn) viewModeBtn.addEventListener("click", () => {
@@ -5033,6 +5412,7 @@
         renderNoticeBanner();
         renderNoticeModal();
         renderSimpleNotice();
+        renderSideMaint();
         applyView(view, false);
         if (persist) {
           try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
@@ -5426,8 +5806,8 @@
         fallback();
       }
 
-      function decorateRows() {
-        var rows = listEl.querySelectorAll(".coupon-item");
+      function decorateRows(rootEl) {
+        var rows = (rootEl || listEl).querySelectorAll(".coupon-item");
         rows.forEach(function (row) {
           if (row.querySelector(".coupon-copy-btn")) return;
           var codeEl = row.querySelector(".coupon-code");
@@ -5512,7 +5892,62 @@
 
       decorateRows();
       if (window.MutationObserver) {
-        new MutationObserver(decorateRows).observe(listEl, { childList: true });
+        new MutationObserver(function () { decorateRows(); }).observe(listEl, { childList: true });
+      }
+
+      // v1.3.0 — one-click copy inside the PC sidebar Redeem Codes widget
+      var sideList = document.getElementById("sideCouponList");
+      var sideHeadRight = document.getElementById("sideCodesHeadRight");
+      var sideOpenBtn = document.getElementById("sideCodesOpenBtn");
+      if (sideList) {
+        var sideHint = document.querySelector(".sb-code-hint");
+        var sideCopyAll = document.createElement("button");
+        sideCopyAll.type = "button";
+        sideCopyAll.className = "btn-mini copy-all sb-copy-all";
+        sideCopyAll.id = "sideCopyAll";
+        sideCopyAll.textContent = __nt("전체 복사", "Copy All");
+        sideCopyAll.addEventListener("click", function () {
+          var unused = [];
+          listEl.querySelectorAll(".coupon-item:not(.used) .coupon-code").forEach(function (el) {
+            var v = (el.textContent || "").trim();
+            if (v) unused.push(v);
+          });
+          if (!unused.length) {
+            showToast(__nt("모든 쿠폰을 다 쓰셨어요!", "All codes used!"));
+            return;
+          }
+          copyText(unused.join("\n"), function (ok) {
+            if (ok) {
+              sideCopyAll.textContent = __nt("✓ " + unused.length + "개", "✓ " + unused.length);
+              showToast(__nt("미사용 쿠폰 " + unused.length + "개 복사됨!", unused.length + " unused codes copied!"));
+              setTimeout(function () { sideCopyAll.textContent = __nt("전체 복사", "Copy All"); }, 1400);
+            } else {
+              if (allBox) allBox.classList.add("open");
+              showToast(__nt("길게 눌러 전체 복사해 주세요", "Long-press to copy all"));
+            }
+          });
+        });
+        if (sideHeadRight && sideOpenBtn) sideHeadRight.insertBefore(sideCopyAll, sideOpenBtn);
+        else if (sideHeadRight) sideHeadRight.appendChild(sideCopyAll);
+        var syncSideTexts = function () {
+          if (sideHint) {
+            sideHint.dataset.i18nSkip = "1";
+            sideHint.textContent = __nt("복사 버튼 또는 길게 눌러 복사 · 사용 체크는 전체 목록과 같이 바뀌어요", "Tap Copy or long-press · Mark syncs with the full list");
+          }
+          sideCopyAll.textContent = __nt("전체 복사", "Copy All");
+          sideList.querySelectorAll(".coupon-copy-btn").forEach(function (b) {
+            b.textContent = __nt("복사", "Copy");
+          });
+        };
+        syncSideTexts();
+        decorateRows(sideList);
+        if (window.MutationObserver) {
+          new MutationObserver(function () { decorateRows(sideList); }).observe(sideList, { childList: true });
+        }
+        document.addEventListener("nikke:langchange", function () {
+          decorateRows(sideList);
+          syncSideTexts();
+        });
       }
     })();
 
