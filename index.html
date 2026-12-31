@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-wide data-view="simple">
+<html lang="ko" data-wide data-view="simple" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,6 +11,9 @@
           document.documentElement.setAttribute("data-view", "full");
         }
       } catch (_) {}
+      try {
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("nikke_theme") === "classic" ? "classic" : "dark");
+      } catch (_) { document.documentElement.setAttribute("data-theme", "dark"); }
     })();
   </script>
   <style>
@@ -2649,6 +2652,161 @@
       #tab-0 #simpleCouponsRow { display: none !important; }
       .links-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+
+    /* ===== v1.3.1 — Theme toggle: Tactical Dark (default) ↔ Classic cream-yellow ===== */
+    .theme-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 28px;
+      min-width: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .theme-chip:active { transform: scale(0.95); }
+    .theme-chip .th-ico { font-size: 12.5px; line-height: 1; color: var(--accent); }
+    .theme-chip .th-lbl { display: inline; }
+
+    @media (max-width: 560px) {
+      .topbar { gap: 4px; }
+      .topbar-right,
+      html:not([data-view="simple"]) .topbar-right { gap: 3px; }
+      .lang-chip { padding: 0 8px; font-size: 12.5px; }
+      .theme-chip { padding: 0 7px; font-size: 10px; gap: 2px; }
+      html:not([data-view="simple"]) .view-chip .vm-seg { padding: 0 5px; }
+      html:not([data-view="simple"]) #pageNo { font-size: 10.5px; }
+      html[lang="en"]:not([data-view="simple"]) .brand { font-size: 10px; }
+      /* Full view on a narrow phone: icon-only theme button so all four controls fit the 390px header */
+      html[data-view="full"] .theme-chip .th-lbl { display: none; }
+    }
+
+    /* Classic palette — exact v1.2.29 cream-yellow theme values */
+    html[data-theme="classic"] {
+      --bg-top: #fffef7;
+      --bg-mid: #fefae8;
+      --bg-bot: #fcf4d6;
+      --glow-a: rgba(255, 226, 128, 0.15);
+      --glow-b: rgba(255, 198, 150, 0.07);
+      --panel: #ffffff;
+      --panel-inset: #faf5e1;
+      --panel-ribbon: linear-gradient(90deg, #fffbe8, #f9f0cc);
+      --line: rgba(140, 118, 56, 0.28);
+      --line-strong: rgba(128, 96, 20, 0.55);
+      --text: #15120c;
+      --text-sub: #302a1d;
+      --text-muted: #4c4433;
+      --accent: #064f6e;
+      --accent-strong: #064f6e;
+      --accent-soft: rgba(6, 79, 110, 0.10);
+      --danger: #d42b47;
+      --danger-text: #8f1d30;
+      --cyan: #064f6e;
+      --cyan-soft: rgba(6, 79, 110, 0.1);
+      --gold: #7d4900;
+      --gold-soft: rgba(168, 98, 0, 0.11);
+      --ok: #0a5a3d;
+      --ok-soft: rgba(10, 90, 61, 0.11);
+      --ok-bg: rgba(10, 90, 61, 0.1);
+      --ok-ink: #ffffff;
+      --pink: #8f1d4e;
+      --pink-soft: rgba(143, 29, 78, 0.1);
+      --shadow-card: 0 2px 10px rgba(104, 84, 28, 0.1);
+      --card-hi: inset 0 0 0 rgba(0, 0, 0, 0);
+      --tab-active-bg: #1e1a12;
+      --tab-active-ink: #ffffff;
+      --tab-active-num: #ffd978;
+      --coupon-box-bg: #1f1b13;
+      --coupon-box-ink: #ffe494;
+      --bar-glow: none;
+      --tabbar-bg: rgba(254, 250, 232, 0.88);
+      --tabbar-line: rgba(140, 118, 56, 0.24);
+      --tabbar-shadow: 0 4px 12px -6px rgba(104, 84, 28, 0.22);
+    }
+    /* Classic + Simple view (v1.2.29 simple palette) */
+    html[data-theme="classic"][data-view="simple"] {
+      --bg-top: #f8f6f0;
+      --bg-mid: #f8f6f0;
+      --bg-bot: #f8f6f0;
+      --glow-a: rgba(0, 0, 0, 0);
+      --glow-b: rgba(0, 0, 0, 0);
+      --panel: #ffffff;
+      --panel-inset: #faf8f2;
+      --panel-ribbon: #ffffff;
+      --line: #e6e0ce;
+      --line-strong: #d2cab1;
+      --text: #1d1a14;
+      --text-sub: #5c5646;
+      --text-muted: #6c6452;
+      --accent: #0e3a53;
+      --accent-strong: #0e3a53;
+      --accent-soft: rgba(14, 58, 83, 0.08);
+      --cyan: #0e3a53;
+      --cyan-soft: rgba(14, 58, 83, 0.08);
+      --gold: #7d4900;
+      --gold-soft: rgba(168, 98, 0, 0.1);
+      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.04);
+      --tabbar-bg: rgba(252, 249, 238, 0.90);
+      --tabbar-line: #e3decb;
+      --tabbar-shadow: 0 4px 10px -6px rgba(90, 76, 40, 0.18);
+    }
+    html[data-theme="classic"] body::before { display: none; }
+    html[data-theme="classic"] .season-pill { border-color: var(--line-strong); }
+    html[data-theme="classic"] .notice-banner { border-color: #e4c986; background: #fdf5df; color: #5b4108; }
+    html[data-theme="classic"] .notice-banner.live { border-color: #e49aa5; background: #fdecef; color: #7b1e2d; }
+    html[data-theme="classic"] .notice-banner:active { filter: brightness(0.97); }
+    html[data-theme="classic"] .notice-banner.live .notice-dot { background: var(--danger); box-shadow: none; }
+    html[data-theme="classic"] .notice-badge { background: rgba(208, 140, 0, 0.14); color: #7a5400; }
+    html[data-theme="classic"] .notice-banner.live .notice-badge { background: rgba(212, 43, 71, 0.14); color: #8f1d30; }
+    html[data-theme="classic"] .online-tag i { box-shadow: none; }
+    html[data-theme="classic"] .tab-btn[aria-selected="true"] { border-color: var(--line-strong); }
+    html[data-theme="classic"] .art-btn { background: #0a192c; }
+    html[data-theme="classic"] .cmodal-note { background: #ebf3f6; border-color: rgba(6, 79, 110, 0.25); }
+    html[data-theme="classic"] .nmodal-pill.warn { background: #fdf5df; border-color: #e4c986; color: #7a5400; }
+    html[data-theme="classic"] .nmodal-pill.live { background: #fdecef; border-color: #e49aa5; color: #8f1d30; }
+    html[data-theme="classic"] .nmodal-pill.ok { background: #e8f1ec; border-color: #9ec5b0; color: #1d5d3f; }
+    html[data-theme="classic"] .toast { background: #231e13; border-color: #ffd978; color: #fff8de; }
+    html[data-theme="classic"] .lightbox-tab.active { color: #ffffff; }
+    html[data-theme="classic"] .info-poster { background: linear-gradient(155deg, #16243d 0%, #0f1b2e 100%); }
+    html[data-theme="classic"] .info-poster.rr { background: linear-gradient(155deg, #172b36 0%, #101e27 100%); }
+    html[data-theme="classic"] .el-pill.water { background: #dff4fc; color: #064f6e; border-color: #9cd6ec; }
+    html[data-theme="classic"] .el-pill.fire  { background: #fde6e1; color: #8c2817; border-color: #f0b5a8; }
+    html[data-theme="classic"] .el-pill.wind  { background: #e0f5ec; color: #0a5a3d; border-color: #9bd8bf; }
+    html[data-theme="classic"] .el-pill.elec  { background: #efe8fd; color: #4d2889; border-color: #cbb6f3; }
+    html[data-theme="classic"] .el-pill.iron  { background: #fbf1da; color: #754a00; border-color: #e6cb8e; }
+    html[data-theme="classic"][lang="en"] .notice-txt .tz-local { color: #7a5400; opacity: 0.9; }
+    html[data-theme="classic"][lang="en"] .notice-banner.live .notice-txt .tz-local { color: #8f1d30; }
+    html[data-theme="classic"] .view-chip .vm-seg.on { background: var(--cyan); color: #ffffff; }
+    html[data-theme="classic"] .sb-card::before { background: linear-gradient(180deg, var(--accent-strong), rgba(6, 79, 110, 0.12)); }
+    html[data-theme="classic"] .sb-badge { border-color: rgba(6, 79, 110, 0.35); }
+    html[data-theme="classic"] .sb-badge.live { border-color: #e49aa5; background: #fdecef; color: #8f1d30; }
+    html[data-theme="classic"] .sb-badge.ok { border-color: #9ec5b0; background: #e8f1ec; color: #1d5d3f; }
+    html[data-theme="classic"] button.sb-maint:active { filter: brightness(0.98); }
+    /* Classic + Simple view: restore the v1.2.29 cream-simple accents */
+    html[data-theme="classic"][data-view="simple"] .hero h1 { color: #0e3a53; }
+    html[data-theme="classic"][data-view="simple"] .bars i:nth-child(3) { background: #1b739c; }
+    html[data-theme="classic"][data-view="simple"] .tab-btn[aria-selected="true"] { border-bottom-color: #0e3a53; }
+    html[data-theme="classic"][data-view="simple"] .tab-btn[aria-selected="true"] .tab-s { color: #0e3a53; }
+    html[data-theme="classic"][data-view="simple"] .s-notice:active,
+    html[data-theme="classic"][data-view="simple"] .s-row:active,
+    html[data-theme="classic"][data-view="simple"] .s-btn:active { filter: brightness(0.97); }
+    html[data-theme="classic"][data-view="simple"] .sn-pill { background: #0e3a53; color: #ffffff; }
+    html[data-theme="classic"][data-view="simple"] .s-notice.live .sn-pill { background: #8f1d30; color: #ffffff; }
+    html[data-theme="classic"][data-view="simple"] .s-btn { border-color: #c3dce6; }
   </style>
 </head>
 <body>
@@ -2665,6 +2823,7 @@
           <span class="vm-seg on" data-view="simple" data-i18n="viewSimple">심플</span>
           <span class="vm-seg" data-view="full" data-i18n="viewFull">전체</span>
         </button>
+        <button class="theme-chip" type="button" id="themeBtn" aria-label="클래식 테마로 전환" title="클래식 테마로 전환"><span class="th-ico" aria-hidden="true">☀</span><span class="th-lbl">클래식</span></button>
         <button class="lang-chip" type="button" id="langBtn" aria-label="영어로 전환">EN</button>
         <div class="page-no" id="pageNo">01 / 05</div>
       </div>
@@ -3576,7 +3735,7 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.3.0 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.3.1 · 공지·출처 ↗</button>
       </div>
       <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-30 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
@@ -3712,7 +3871,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.3.0 (콘텐츠 v36) · 확인 2026-12-30</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.3.1 (콘텐츠 v36) · 확인 2026-12-30</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3731,7 +3890,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.3.0 (v36)</strong>
+            <strong id="nmodalCurVer">v1.3.1 (v36)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">배포 서버(workers.dev)의 최신 배포본을 아래 링크에서 직접 확인할 수 있어요.</span>
@@ -4079,12 +4238,12 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.3.0 · Notices ↗",
+        footerVerBtn: "v1.3.1 · Notices ↗",
         footerUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.3.0 · Notices ↗",
+        footerApkVer: "v1.3.1 · Notices ↗",
         footerApkUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Notices · Version",
@@ -4775,7 +4934,7 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & version ----------------
-      const DASHBOARD_VER = "1.3.0";
+      const DASHBOARD_VER = "1.3.1";
       const DASHBOARD_CONTENT_VER = 36;
       const DASHBOARD_DATE = "2026-12-30";
       const SERVER_NOTICES = [
@@ -5226,10 +5385,6 @@
       document.getElementById("lightboxClose").addEventListener("click", closeLb);
       lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
 
-      // Fixed light cream-lemon theme (comparison toggle removed)
-      document.documentElement.removeAttribute("data-theme");
-      try { localStorage.removeItem("nikke_theme"); } catch (_) {}
-
       // Tab 05: Union Raid Top 10 (Enikk) + Solo Raid S39-S44 Peak Damage
       const UR_TOP10 = [
         { rank: 1, name: "OMEN", srv: "JP", srvRank: "JP #1", dmg: "12.89T", sync: "1,098", mem: "32/32" },
@@ -5334,6 +5489,36 @@
         applyView(view === "simple" ? "full" : "simple", true);
       });
 
+      // ---------------- Theme (Tactical Dark | Classic) ----------------
+      const THEME_KEY = "nikke_theme";
+      function readTheme() {
+        try { return localStorage.getItem(THEME_KEY) === "classic" ? "classic" : "dark"; } catch (_) { return "dark"; }
+      }
+      let theme = readTheme();
+      function applyTheme(next, persist) {
+        theme = next === "classic" ? "classic" : "dark";
+        try { document.documentElement.setAttribute("data-theme", theme); } catch (_) {}
+        const btn = document.getElementById("themeBtn");
+        if (btn) {
+          const target = theme === "dark" ? "classic" : "dark";
+          btn.dataset.theme = theme;
+          btn.dataset.target = target;
+          btn.setAttribute("aria-label", lang === "en"
+            ? (target === "classic" ? "Switch to Classic theme" : "Switch to Dark theme")
+            : (target === "classic" ? "클래식 테마로 전환" : "다크 테마로 전환"));
+          btn.setAttribute("title", btn.getAttribute("aria-label"));
+          const ico = btn.querySelector(".th-ico");
+          if (ico) ico.textContent = target === "classic" ? "☀" : "☾";
+          const lbl = btn.querySelector(".th-lbl");
+          if (lbl) lbl.textContent = lang === "en" ? (target === "classic" ? "Classic" : "Dark") : (target === "classic" ? "클래식" : "다크");
+        }
+        if (persist) { try { localStorage.setItem(THEME_KEY, theme); } catch (_) {} }
+      }
+      const themeBtn = document.getElementById("themeBtn");
+      if (themeBtn) themeBtn.addEventListener("click", () => {
+        applyTheme(theme === "dark" ? "classic" : "dark", true);
+      });
+
       // Simple view summary rows
       const simplePullsRow = document.getElementById("simplePullsRow");
       const pullsWrapEl = document.getElementById("pullsWrap");
@@ -5390,6 +5575,7 @@
         langBtn.textContent = lang === "en" ? "KR" : "EN";
         langBtn.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
         langBtn.dataset.lang = lang;
+        applyTheme(theme, false);
         // Official EN images: remember original KO src once, swap only when EN is active (lazy: ko never fetches en_*.jpg)
         document.querySelectorAll("img[data-src-en]").forEach(img => {
           if (!img.dataset.srcKo) img.dataset.srcKo = img.getAttribute("src");
@@ -5424,6 +5610,7 @@
       });
 
       captureOriginals();
+      applyTheme(theme, false);
       applyLang(lang, false);
       decorateSentences(document.body);
       decorateParens(document.body);
