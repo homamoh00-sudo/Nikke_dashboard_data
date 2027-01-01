@@ -271,7 +271,8 @@
     .notice-txt {
       min-width: 0;
       flex: 1 1 auto;
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.3;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -1418,6 +1419,7 @@
     /* Server, Version & Credits Modal */
     .nmodal-links-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .nmodal-links-1 { display: grid; grid-template-columns: 1fr; gap: 5px; }
+    .nmodal-links-2 .cmodal-link:only-child { grid-column: 1 / -1; }
     .nmodal-links-2 .cmodal-link,
     .nmodal-links-1 .cmodal-link {
       width: 100%;
@@ -2949,13 +2951,13 @@
           <span class="sr-title" data-i18n="simplePullsTitle">무료 뽑기 체크리스트</span>
           <span class="sr-sub"><span data-i18n="simplePullsSub">메일·이벤트 보상 체크</span> · <span id="simplePullsProg">0/4</span></span>
         </span>
-        <span class="sr-val"><span data-i18n-auto="pulls">115회+</span> <span class="sr-arrow">→</span></span>
+        <span class="sr-val"><span data-i18n-auto="pulls">116회+</span> <span class="sr-arrow">→</span></span>
       </button>
 
       <div class="card pulls-wrap" id="pullsWrap">
         <div class="pulls-stat">
           <span class="lbl" data-i18n="pullsTotalLbl">총 무료 모집</span>
-          <span class="big" data-i18n-auto="pulls">115회+</span>
+          <span class="big" data-i18n-auto="pulls">116회+</span>
           <span class="got" id="pullGotCount">0회+</span>
           <div class="p-track"><div class="p-fill" id="pullBar" style="width:0%;"></div></div>
         </div>
@@ -2982,19 +2984,19 @@
       <button class="s-row s-only" type="button" id="simpleCouponsRow">
         <span class="sr-left">
           <span class="sr-title" data-i18n="simpleCouponsTitle">사용 가능한 쿠폰</span>
-          <span class="sr-sub" data-i18n="simpleCouponsSub">신년 코드 5종 · 탭해서 확인</span>
+          <span class="sr-sub" data-i18n="simpleCouponsSub">활성 코드 6종 · 탭해서 확인</span>
         </span>
         <span class="sr-val"><span id="simpleCouponCount">5</span> <span class="sr-arrow">→</span></span>
       </button>
 
       <div class="sec-head" id="secCouponHead">
-        <h2 class="sec-title" data-i18n="secCoupons">신년 쿠폰 5종</h2>
-        <span class="sec-meta gold">~ 1/27 23:59</span>
+        <h2 class="sec-title" data-i18n="secCoupons">활성 쿠폰 6종</h2>
+        <span class="sec-meta gold">~ 1/21 · 1/27 23:59</span>
       </div>
 
       <div class="card card-pad" id="couponCard">
         <div class="coupon-toolbar">
-          <span class="coupon-count"><span data-i18n="couponUsedLbl">사용</span> <strong id="couponUsedCount">0 / 5</strong> · <span id="couponCountHint" data-i18n="couponHint">코드 길게 눌러 복사</span></span>
+          <span class="coupon-count"><span data-i18n="couponUsedLbl">사용</span> <strong id="couponUsedCount">0 / 6</strong> · <span id="couponCountHint" data-i18n="couponHint">코드 길게 눌러 복사</span></span>
           <button class="btn-mini" type="button" id="toggleAllUnused">모아보기</button>
         </div>
         <div class="coupon-list" id="couponList"></div>
@@ -3006,11 +3008,11 @@
 
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="secLegacyCoupons">상시성 · 만료일 미확인 (구 코드)</h2>
-        <span class="sec-meta" data-i18n="secLegacyMeta">활성 5종 합계 제외</span>
+        <span class="sec-meta" data-i18n="secLegacyMeta">활성 6종 합계 제외</span>
       </div>
 
       <div class="card card-pad" id="legacyCouponCard">
-        <p class="legacy-note" data-i18n="legacyNote">국내 커뮤니티(아카라이브·디시 등)는 이 2종을 포함해 상시 7종으로 유지하고 있지만, 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월에 만료 처리했어요. 공식 만료일은 없고 판정이 갈리니 인게임에서 직접 확인하세요. 활성 신년 5종 합계에는 넣지 않았어요.</p>
+        <p class="legacy-note" data-i18n="legacyNote">국내 커뮤니티(아카라이브·디시 등)는 이 2종을 포함해 상시 7종으로 유지하고 있지만, 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월에 만료 처리했어요. 공식 만료일은 없고 판정이 갈리니 인게임에서 직접 확인하세요. 활성 6종 합계에는 넣지 않았어요.</p>
         <div class="coupon-list" id="legacyCouponList"></div>
       </div>
     </section>
@@ -3695,7 +3697,7 @@
       <section class="sb-card" id="sidePullsCard" aria-labelledby="sidePullsTitle">
         <div class="sb-head">
           <h2 class="sb-title" id="sidePullsTitle" data-i18n="sidePullsTitle">무료 뽑기</h2>
-          <span class="sb-head-right"><span class="sb-total" data-i18n-auto="pulls">115회+</span><span class="sb-prog" id="sidePullsProg">0/4</span></span>
+          <span class="sb-head-right"><span class="sb-total" data-i18n-auto="pulls">116회+</span><span class="sb-prog" id="sidePullsProg">0/4</span></span>
         </div>
         <div class="p-track sb-track"><div class="p-fill" id="sidePullBar" style="width:0%;"></div></div>
         <div class="sb-pull-list" id="sidePullList">
@@ -3722,7 +3724,7 @@
         <div class="sb-head">
           <h2 class="sb-title" id="sideCodesTitle" data-i18n="sideCodesTitle">리딤코드</h2>
           <span class="sb-head-right" id="sideCodesHeadRight">
-            <span class="sb-prog" id="sideCodesProg">0/5</span>
+            <span class="sb-prog" id="sideCodesProg">0/6</span>
             <button class="sb-mini-btn" type="button" id="sideCodesOpenBtn" data-i18n="sideCodesAll">전체보기</button>
           </span>
         </div>
@@ -3735,9 +3737,9 @@
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.3.1 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.3.2 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2026-12-30 · 매일 저녁 7시 자동 확인</div>
+      <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2027-01-01 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
     </footer>
   </div>
@@ -3756,12 +3758,12 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="cmodalTitle" data-i18n="cmodalTitle">현재 사용 가능 쿠폰 전체</h3>
-          <p class="cmodal-sub" id="cmodalSub">활성 5개 · 미사용 5개 · 확인 2026-12-30</p>
+          <p class="cmodal-sub" id="cmodalSub">활성 6개 · 미사용 6개 · 확인 2027-01-01</p>
         </div>
         <button class="cmodal-x" type="button" id="closeCouponModalX" aria-label="닫기">×</button>
       </div>
       <div class="cmodal-body">
-        <div class="cmodal-note" id="cmodalNote" data-i18n="cmodalNote">상시/콜라보/방송 쿠폰을 모아 표시해요. 2026-12-30 기준 확인된 활성 코드는 아래 신년 쿠폰 5종이에요. 상시성·만료일 미확인 구 코드 2종(NIKKEGIFT·NIKKE1104)은 국내 커뮤니티(아카라이브·디시 등)에서는 상시 7종으로 유지하지만 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월 만료 처리해 활성 5종 합계에서 분리했어요 — 인게임 확인이 필요해요.</div>
+        <div class="cmodal-note" id="cmodalNote" data-i18n="cmodalNote">상시/콜라보/방송 쿠폰을 모아 표시해요. 2027-01-01 기준 확인된 활성 코드는 아래 6종이에요 — 새해 스테인드글라스 AR 이벤트 코드 RebornintoLight(모집 티켓 ×1 · ~2027-01-21 23:59 KST · 코드 만료일은 이벤트 기간 기준) + 2027 신년 방송 쿠폰 5종(~2027-01-27 23:59 KST). 상시성·만료일 미확인 구 코드 2종(NIKKEGIFT·NIKKE1104)은 국내 커뮤니티(아카라이브·디시 등)에서는 상시 7종으로 유지하지만 해외 자동 추적기(gacha.gg·game.guide·kodegg 등)는 9월·12월 만료 처리해 활성 6종 합계에서 분리했어요 — 인게임 확인이 필요해요.</div>
         <div class="coupon-list" id="couponModalList"></div>
         <div class="cmodal-links">
           <a class="cmodal-link primary" href="https://www.blablalink.com/cdk" data-i18n="cmodalBlabla">Blablalink 쿠폰 입력 페이지 열기 ↗</a>
@@ -3871,7 +3873,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.3.1 (콘텐츠 v36) · 확인 2026-12-30</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.3.2 (콘텐츠 v37) · 확인 2027-01-01</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3882,7 +3884,11 @@
           <div class="cmodal-note" data-i18n="nmodalApiNote">※ 게임 공식 실시간 서버 상태 API는 없어, 매일 19:00(또는 요청 시) 공식 라운지·기사로 확인해 반영합니다.</div>
           <div class="nmodal-links-2">
             <a class="cmodal-link primary" href="https://game.naver.com/lounge/nikke/board/detail/8635323" data-i18n="nmodalLinkLounge">공식 라운지 공지 ↗</a>
-            <a class="cmodal-link" href="https://m.ruliweb.com/news/board/1004/read/2299100" data-i18n="nmodalLinkMirror">12/31 사전 안내 ↗</a>
+            <a class="cmodal-link" href="https://nikke-kr.com/events/dorothymoment2027" data-i18n="nmodalLinkEvent">새해 AR 이벤트 페이지 ↗</a>
+          </div>
+          <div class="nmodal-links-2">
+            <a class="cmodal-link" href="https://x.com/NIKKE_kr/status/2138802445870620955" data-i18n="nmodalLinkXKr">공식 X @NIKKE_kr ↗</a>
+            <a class="cmodal-link" href="https://x.com/NIKKE_en/status/2138802398860857419" data-i18n="nmodalLinkXEn">공식 X @NIKKE_en ↗</a>
           </div>
         </div>
 
@@ -3890,7 +3896,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.3.1 (v36)</strong>
+            <strong id="nmodalCurVer">v1.3.2 (v37)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">배포 서버(workers.dev)의 최신 배포본을 아래 링크에서 직접 확인할 수 있어요.</span>
@@ -3955,7 +3961,7 @@
         simplePullsTitle: "Free Pulls Checklist",
         simplePullsSub: "Tap to track mail & event rewards",
         simpleCouponsTitle: "Active Redeem Codes",
-        simpleCouponsSub: "5 New Year codes · Tap to open",
+        simpleCouponsSub: "6 active codes · Tap to open",
         simpleCoopBtn: "Mechanics & team →",
         simpleRrBtn: "12 Bosses →",
         simpleStorySub: "12/31 new story · Full voice · ~Jan 21 (Part 2 Jan 7)",
@@ -4013,18 +4019,18 @@
         pull2dt: "12/31– · Event",
         pull3dt: "TBA",
         pull4dt: "1/1 · Adv. Ticket",
-        secCoupons: "5 New Year Codes",
+        secCoupons: "6 Active Codes",
         couponUsedLbl: "Used",
         couponHint: "Long-press a code to copy",
         couponAllAria: "All unused codes",
         couponViewAll: "View All →",
         secLegacyCoupons: "Always-on · Unconfirmed Expiry — Legacy Codes",
-        secLegacyMeta: "Not counted in the 5 active",
-        legacyNote: "Korean communities such as Arca Live and DC Inside still keep these two as part of 7 always-on codes, while global auto-trackers such as gacha.gg, game.guide and kodegg marked them expired in Sep and Dec. No official end date exists and verdicts differ, so check in game. They are not counted in the 5 active New Year codes.",
-        cmodalLegacyHead: "Always-on · Unconfirmed Expiry — Legacy Codes · Not Counted in the 5 Active",
+        secLegacyMeta: "Not counted in the 6 active",
+        legacyNote: "Korean communities such as Arca Live and DC Inside still keep these two as part of 7 always-on codes, while global auto-trackers such as gacha.gg, game.guide and kodegg marked them expired in Sep and Dec. No official end date exists and verdicts differ, so check in game. They are not counted in the 6 active codes.",
+        cmodalLegacyHead: "Always-on · Unconfirmed Expiry — Legacy Codes · Not Counted in the 6 Active",
         legacyBadge: "Verdicts differ",
         cmodalTitle: "All Active Codes",
-        cmodalNote: "All verified active regular, collab, and livestream codes. As of 2026-12-30, the 5 New Year codes below are the active codes. Two legacy always-on codes with unconfirmed expiry — NIKKEGIFT · NIKKE1104 — are kept as always-on by Korean communities such as Arca Live and DC Inside, 7 in total, while global auto-trackers such as gacha.gg, game.guide and kodegg marked them expired in Sep and Dec, so they are kept apart from the 5 active codes — check in game.",
+        cmodalNote: "All verified active regular, collab, and livestream codes. As of 2027-01-01, 6 codes are active — the New Year Stained Glass AR event code RebornintoLight (Recruit Voucher ×1 · until Jan 21, 2027 23:59 UTC+9 · code expiry follows the event period) and 5 New Year stream codes (until Jan 27, 2027 23:59 UTC+9). Two legacy always-on codes with unconfirmed expiry — NIKKEGIFT · NIKKE1104 — are kept as always-on by Korean communities such as Arca Live and DC Inside, 7 in total, while global auto-trackers such as gacha.gg, game.guide and kodegg marked them expired in Sep and Dec, so they are kept apart from the 6 active codes — check in game.",
         cmodalBlabla: "Open Blablalink CDK Redemption ↗",
         cmodalPrydwen: "Prydwen Codes ↗",
         cmodalGamewith: "GameWith Codes ↗",
@@ -4238,19 +4244,21 @@
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.3.1 · Notices ↗",
-        footerUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
+        footerVerBtn: "v1.3.2 · Notices ↗",
+        footerUpdated: "Last updated: 2027-01-01 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.3.1 · Notices ↗",
-        footerApkUpdated: "Last updated: 2026-12-30 · Auto-checked daily at 7 PM UTC+9",
+        footerApkVer: "v1.3.2 · Notices ↗",
+        footerApkUpdated: "Last updated: 2027-01-01 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Notices · Version",
         nmodalSecServer: "Game Server · Official Notices",
         nmodalApiNote: "※ NIKKE has no public live server-status API; official notices are checked daily at 7 PM UTC+9 (or on request).",
         nmodalLinkLounge: "Official Lounge ↗",
-        nmodalLinkMirror: "12/31 Patch Mirror ↗",
+        nmodalLinkEvent: "New Year AR Event Page ↗",
+        nmodalLinkXKr: "Official X @NIKKE_kr ↗",
+        nmodalLinkXEn: "Official X @NIKKE_en ↗",
         nmodalSecDeploy: "Dashboard Deploy · Version",
         nmodalCurLbl: "Current version",
         nmodalOfflineNote: "Compare the latest deploy on the server (workers.dev) via the links below.",
@@ -4618,6 +4626,7 @@
       }
 
       const COUPONS = [
+        "RebornintoLight",
         "DOROTHY2027GIFT",
         "MATIS2027GIFT",
         "EDEN2027GIFT",
@@ -4625,6 +4634,7 @@
         "GODDESS2027GIFT"
       ];
       const COUPON_REWARDS = {
+        "RebornintoLight": "모집 티켓 ×1",
         "DOROTHY2027GIFT": "고급 티켓×2 · 그로우 세트 24H×1",
         "MATIS2027GIFT": "고급 티켓×2 · 스킬 매뉴얼 상자×2",
         "EDEN2027GIFT": "고급 티켓×2 · 모듈 하이 부스트×50",
@@ -4632,6 +4642,7 @@
         "GODDESS2027GIFT": "고급 티켓×2 · 코드 매뉴얼 선택 상자×20 · 자유 이용권×3"
       };
       const COUPON_REWARDS_EN = {
+        "RebornintoLight": "Recruit Voucher ×1",
         "DOROTHY2027GIFT": "Adv. Recruit Voucher×2 · Grow Set 24H×1",
         "MATIS2027GIFT": "Adv. Recruit Voucher×2 · Skill Manual Box×2",
         "EDEN2027GIFT": "Adv. Recruit Voucher×2 · Module High Boost×50",
@@ -4684,6 +4695,8 @@
         else if (pEnd >= 0) items.push({ l: t("도로시", "Dorothy"), b: pEnd === 0 ? t("마감", "Ends today") : t(`진행 D-${pEnd}`, `D-${pEnd} left`), c: "live" });
         const cEnd = d(2027, 1, 27);
         if (cEnd >= 0) items.push({ l: t("쿠폰", "Codes"), b: cEnd === 0 ? "D-DAY" : `D-${cEnd}`, c: cEnd <= 3 ? "" : "soon" });
+        const arEnd = d(2027, 1, 21);
+        if (arEnd >= 0) items.push({ l: "RebornintoLight", b: arEnd === 0 ? "D-DAY" : `D-${arEnd}`, c: arEnd <= 3 ? "" : "soon" });
         const adEnd = d(2027, 1, 10);
         if (adEnd >= 0) items.push({ l: t("옥외광고", "Ads"), b: `D-${adEnd}`, c: "live" });
         const conc = d(2027, 3, 20);
@@ -4754,14 +4767,22 @@
         const unused = COUPONS.filter(c => !getFlag(`nikke_cpn_${c}`));
         couponAllBox.textContent = unused.length ? unused.join("\n") : t("모든 쿠폰을 다 쓰셨어요!", "All codes used!");
       }
-      const COUPON_CHECKED_DATE = "2026-12-30";
+      const COUPON_CHECKED_DATE = "2027-01-01";
       const ALL_ACTIVE_COUPONS = [
-        { code: "DOROTHY2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
-        { code: "MATIS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
-        { code: "EDEN2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
-        { code: "COUNTERS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" },
-        { code: "GODDESS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59" }
+        { code: "RebornintoLight", srcKo: "새해 AR 이벤트", srcEn: "New Year AR event", exp: "~2027-01-21 23:59 KST", expIso: "2027-01-21T23:59:00+09:00" },
+        { code: "DOROTHY2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59 KST", expIso: "2027-01-27T23:59:00+09:00" },
+        { code: "MATIS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59 KST", expIso: "2027-01-27T23:59:00+09:00" },
+        { code: "EDEN2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59 KST", expIso: "2027-01-27T23:59:00+09:00" },
+        { code: "COUNTERS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59 KST", expIso: "2027-01-27T23:59:00+09:00" },
+        { code: "GODDESS2027GIFT", srcKo: "2027 신년 방송", srcEn: "2027 NY Stream", exp: "~2027-01-27 23:59 KST", expIso: "2027-01-27T23:59:00+09:00" }
       ];
+      // v1.3.2 — coupon expiry text: KR uses the KST label, EN converts the ISO expiry to UTC+9 / browser-local time
+      function couponExpText(item) {
+        if (lang !== "en" || !item.expIso) return item.exp;
+        const kst = kstRangeText(null, item.expIso);
+        if (browserIsUtc9()) return kst;
+        return kst + " · Local: " + localRangeText(null, item.expIso).replace(/^~/, "");
+      }
       // v1.2.27 — legacy always-on codes: Korean communities list 7 always-on, global trackers marked these expired
       const LEGACY_COUPONS = [
         { code: "NIKKEGIFT", rewardKo: "배틀 데이터셋 케이스(2시간)×1", rewardEn: "Battle Data Set Case (2h)×1", noteKo: "일부 사이트는 크레딧 2H로 표기", noteEn: "Some sites list it as Credit 2H" },
@@ -4806,7 +4827,7 @@
           tag.className = "cmodal-tag";
           tag.textContent = srcTxt;
           const exp = document.createElement("span");
-          exp.textContent = item.exp;
+          exp.textContent = couponExpText(item);
           meta.appendChild(tag);
           meta.appendChild(exp);
           txtWrap.appendChild(meta);
@@ -4934,9 +4955,9 @@
       if (rrModalEl) rrModalEl.addEventListener("click", (e) => { if (e.target === rrModalEl) closeRrModal(); });
 
       // ---------------- Server notices & version ----------------
-      const DASHBOARD_VER = "1.3.1";
-      const DASHBOARD_CONTENT_VER = 36;
-      const DASHBOARD_DATE = "2026-12-30";
+      const DASHBOARD_VER = "1.3.2";
+      const DASHBOARD_CONTENT_VER = 37;
+      const DASHBOARD_DATE = "2027-01-01";
       const SERVER_NOTICES = [
         {
           id: "maint-2026-12-31",
@@ -4951,8 +4972,45 @@
           bannerEn: "Dec 31 11:00–18:00 UTC+9 maintenance",
           sideSubKo: "정기 업데이트 점검 · 권장 여유 18GB+",
           sideSubEn: "Update maintenance · 18GB+ free space"
+        },
+        {
+          id: "event-2027-newyear-ar",
+          type: "event",
+          badgeKo: "새 코드",
+          badgeEn: "New code",
+          startIso: "2027-01-01T10:00:00+09:00",
+          endIso: "2027-01-21T23:59:00+09:00",
+          titleKo: "&lt;부서진 끝에 빛이 되다&gt; 글로벌 스테인드글라스 AR 이벤트",
+          titleEn: "New Year Stained Glass Project AR Event",
+          descKo: "교환 코드 RebornintoLight → 모집 티켓 ×1 · 이벤트 2027-01-01 10:00 ~ 01-21 23:59 KST · 코드 만료는 별도 안내가 없어 이벤트 기간 기준(~2027-01-21 23:59 KST)으로 표기 · 공식 X @NIKKE_kr · @NIKKE_en 동시 공개",
+          descEn: "Redeem code RebornintoLight → Recruit Voucher ×1 · Event Jan 1 10:00 – Jan 21 23:59 UTC+9 · no separate code expiry was announced, so the event period is used (~Jan 21, 2027 23:59 UTC+9) · posted on official X @NIKKE_kr and @NIKKE_en",
+          bannerKo: "<부서진 끝에 빛이 되다> AR 이벤트 · 코드 RebornintoLight (모집 티켓 ×1)",
+          bannerEn: "Stained Glass AR event · code RebornintoLight (Recruit Voucher ×1)",
+          simpleKickerKo: "새해 AR 이벤트 · 새 코드",
+          simpleKickerEn: "New Year AR event · new code",
+          simpleTitleKo: "RebornintoLight → 모집 티켓 ×1",
+          simpleTitleEn: "RebornintoLight → Recruit Voucher ×1"
         }
       ];
+
+      function getEventPhase(n) {
+        const now = Date.now();
+        const st = Date.parse(n.startIso), en = Date.parse(n.endIso);
+        if (Number.isNaN(st) || Number.isNaN(en)) return { kind: "info", badgeKo: n.badgeKo || "공지", badgeEn: n.badgeEn || "Notice" };
+        const toKstDay = ms => {
+          const k = new Date(ms + 9 * 3600000);
+          return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+        };
+        if (now < st) {
+          const days = Math.round((toKstDay(st) - toKstDay(now)) / 86400000);
+          return { kind: "warn", badgeKo: days <= 0 ? "오늘" : `D-${days}`, badgeEn: days <= 0 ? "Today" : `D-${days}` };
+        }
+        if (now <= en) {
+          const daysLeft = Math.round((toKstDay(en) - toKstDay(now)) / 86400000);
+          return { kind: "live", dday: daysLeft, badgeKo: n.badgeKo || "진행 중", badgeEn: n.badgeEn || "LIVE" };
+        }
+        return { kind: "ok", badgeKo: "종료", badgeEn: "Ended" };
+      }
 
       function getMaintPhase(n) {
         const now = Date.now();
@@ -4979,21 +5037,25 @@
           const ph = getMaintPhase(n);
           return ph.kind === "live" || ph.kind === "warn";
         });
-        if (!active) { btn.hidden = true; return; }
-        const ph = getMaintPhase(active);
+        // v1.3.2 — when no maintenance is pending/live, surface an ongoing event notice (new code)
+        const ev = active ? null : SERVER_NOTICES.find(n => n.type === "event" && getEventPhase(n).kind === "live");
+        const item = active || ev;
+        if (!item) { btn.hidden = true; return; }
+        const ph = active ? getMaintPhase(active) : getEventPhase(ev);
         btn.hidden = false;
-        btn.classList.toggle("live", ph.kind === "live");
+        btn.classList.toggle("live", !!(active && ph.kind === "live"));
         const badge = document.getElementById("noticeBannerBadge");
         const txt = document.getElementById("noticeBannerTxt");
         const chev = document.getElementById("noticeBannerChev");
         if (badge) badge.textContent = lang === "en" ? ph.badgeEn : ph.badgeKo;
         if (txt) {
-          txt.textContent = lang === "en" ? active.bannerEn : active.bannerKo;
-          if (lang === "en" && !browserIsUtc9() && active.startIso && active.endIso) {
+          txt.textContent = lang === "en" ? item.bannerEn : item.bannerKo;
+          if (lang === "en" && !browserIsUtc9()) {
             const sp = document.createElement("span");
             sp.className = "tz-local";
-            sp.textContent = "Local: " + localRangeText(active.startIso, active.endIso);
-            txt.appendChild(sp);
+            if (active && active.startIso && active.endIso) sp.textContent = "Local: " + localRangeText(active.startIso, active.endIso);
+            else if (ev) sp.textContent = "Local: ends " + localRangeText(null, ev.endIso).replace(/^~/, "");
+            if (sp.textContent) txt.appendChild(sp);
           }
         }
         if (chev) chev.textContent = lang === "en" ? "Notice ↗" : "공지 ↗";
@@ -5018,14 +5080,38 @@
       function renderSimpleNotice() {
         const card = document.getElementById("simpleNoticeCard");
         if (!card) return;
-        const active = SERVER_NOTICES.find(n => n.type === "maint" && n.startIso && n.endIso);
-        if (!active) { card.style.display = "none"; return; }
-        const ph = getMaintPhase(active);
         const k = document.getElementById("simpleNoticeKicker");
         const ttl = document.getElementById("simpleNoticeTitle");
         const sub = document.getElementById("simpleNoticeSub");
         const pill = document.getElementById("simpleNoticePill");
         const isLocal = !browserIsUtc9();
+        // v1.3.2 — an ongoing event notice (new code) takes the top card over a finished maintenance
+        const liveEv = SERVER_NOTICES.find(n => n.type === "event" && getEventPhase(n).kind === "live");
+        if (liveEv) {
+          const eph = getEventPhase(liveEv);
+          if (lang === "en") {
+            k.textContent = liveEv.simpleKickerEn || "New code";
+            ttl.textContent = liveEv.simpleTitleEn || liveEv.bannerEn;
+            sub.textContent = (isLocal ? "Local: " + localRangeText(null, liveEv.endIso).replace(/^~/, "") : kstRangeText(null, liveEv.endIso)) +
+              " · event period · Tap for notices & credits";
+          } else {
+            k.textContent = liveEv.simpleKickerKo || "새 코드";
+            ttl.textContent = liveEv.simpleTitleKo || liveEv.bannerKo;
+            sub.textContent = "~2027-01-21 23:59 KST (이벤트 기간 기준) · 탭해서 공지·출처 보기";
+          }
+          if (pill) {
+            const big = eph.dday <= 0 ? (lang === "en" ? "Today" : "오늘") : `D-${eph.dday}`;
+            const small = lang === "en" ? "Event" : "이벤트";
+            pill.innerHTML = `${big}<small>${small}</small>`;
+          }
+          card.setAttribute("aria-label", lang === "en" ? "Open server notices and credits" : "서버 점검 및 공지·출처 보기");
+          card.classList.remove("live");
+          card.style.display = "";
+          return;
+        }
+        const active = SERVER_NOTICES.find(n => n.type === "maint" && n.startIso && n.endIso);
+        if (!active) { card.style.display = "none"; return; }
+        const ph = getMaintPhase(active);
         if (lang === "en") {
           if (isLocal) {
             k.textContent = `Next Maintenance · Local ${localTzAbbr() || "time"}`;
@@ -5107,14 +5193,16 @@
         if (listEl) {
           listEl.innerHTML = "";
           SERVER_NOTICES.forEach(n => {
-            const ph = getMaintPhase(n);
+            const isEv = n.type === "event";
+            const ph = isEv ? getEventPhase(n) : getMaintPhase(n);
+            const pillCls = isEv ? (ph.kind === "live" ? "warn" : ph.kind) : ph.kind;
             const card = document.createElement("div");
             card.className = "nmodal-item";
             const tzLine = (lang === "en" && !browserIsUtc9() && n.startIso && n.endIso)
               ? `<div class="nmodal-item-tz">Local: ${localRangeText(n.startIso, n.endIso)}</div>` : "";
             card.innerHTML =
               `<div class="nmodal-item-head"><strong>${lang === "en" ? n.titleEn : n.titleKo}</strong>` +
-              `<span class="nmodal-pill ${ph.kind}">${lang === "en" ? ph.badgeEn : ph.badgeKo}</span></div>` +
+              `<span class="nmodal-pill ${pillCls}">${lang === "en" ? ph.badgeEn : ph.badgeKo}</span></div>` +
               `<div class="nmodal-item-desc">${lang === "en" ? n.descEn : n.descKo}</div>` + tzLine;
             listEl.appendChild(card);
           });
