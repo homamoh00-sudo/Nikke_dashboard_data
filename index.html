@@ -12,8 +12,15 @@
         }
       } catch (_) {}
       try {
-        document.documentElement.setAttribute("data-theme", localStorage.getItem("nikke_theme") === "classic" ? "classic" : "dark");
+        var __q = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1];
+        var __sh = null; try { __sh = localStorage.getItem("gh_theme"); } catch (_) {}
+        var __t = __q || (__sh === "dark" || __sh === "classic" ? __sh : null) || localStorage.getItem("nikke_theme");
+        document.documentElement.setAttribute("data-theme", __t === "classic" ? "classic" : "dark");
       } catch (_) { document.documentElement.setAttribute("data-theme", "dark"); }
+      try {
+        var __ql = (location.search.match(/[?&]lang=(ko|en)/) || [])[1];
+        if (__ql === "en") document.documentElement.lang = "en";
+      } catch (_) {}
     })();
   </script>
   <style>
@@ -1396,6 +1403,9 @@
       color: var(--text-sub);
     }
     .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .hub-link { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--text); text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+    .hub-link:active { transform: scale(.98); filter: brightness(.97); }
+    .hub-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
     .footer-meta { font-size: 10.5px; color: var(--text-muted); line-height: 1.3; }
     .footer-ip { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; word-break: keep-all; }
     .footer-ver-btn {
@@ -2662,9 +2672,9 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      min-height: 28px;
-      min-width: 28px;
-      padding: 0 9px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
       background: var(--panel);
@@ -3734,12 +3744,13 @@
     </aside>
 
     <footer class="footer">
+      <a class="hub-link" id="hubLink" href="https://gacha-hub.kimhoma.workers.dev/" data-i18n="hubLink">← 종합 허브</a>
       <a class="prompt-cta" href="https://www.blablalink.com/" data-i18n="footerApkCta">↗ Blablalink 쿠폰 입력 열기</a>
       <div class="footer-row">
         <span data-i18n="footerApkCredit">제작: 김호마 · 공식·인벤·Enikk 외</span>
-        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.3.2 · 공지·출처 ↗</button>
+        <button type="button" class="footer-ver-btn" id="openNoticeModalBtn" data-i18n="footerApkVer">v1.3.3 · 공지·출처 ↗</button>
       </div>
-      <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2027-01-01 · 매일 저녁 7시 자동 확인</div>
+      <div class="footer-meta" data-i18n="footerApkUpdated">최종 반영: 2027-01-02 · 매일 저녁 7시 자동 확인</div>
       <div class="footer-ip" data-i18n="footerIpNotice">비공식 팬 페이지 · 원작: SHIFT UP / 승리의 여신: 니케 (제휴·후원 관계 없음)</div>
     </footer>
   </div>
@@ -3873,7 +3884,7 @@
       <div class="cmodal-head">
         <div>
           <h3 class="cmodal-title" id="nmodalTitle" data-i18n="nmodalTitle">공지 · 버전 · 출처</h3>
-          <p class="cmodal-sub" id="nmodalSub">v1.3.2 (콘텐츠 v37) · 확인 2027-01-01</p>
+          <p class="cmodal-sub" id="nmodalSub">v1.3.3 (콘텐츠 v38) · 확인 2027-01-02</p>
         </div>
         <button class="cmodal-x" type="button" id="closeNoticeModalX" aria-label="닫기">×</button>
       </div>
@@ -3896,7 +3907,7 @@
           <div class="nmodal-sec-title" data-i18n="nmodalSecDeploy">대시보드 배포 · 버전</div>
           <div class="nmodal-deploy-row">
             <span data-i18n="nmodalCurLbl">현재 화면 버전</span>
-            <strong id="nmodalCurVer">v1.3.2 (v37)</strong>
+            <strong id="nmodalCurVer">v1.3.3 (v38)</strong>
           </div>
           <div class="nmodal-check-slot" id="nmodalDeployCheck">
             <span id="nmodalDeployCheckMsg" data-i18n="nmodalOfflineNote">배포 서버(workers.dev)의 최신 배포본을 아래 링크에서 직접 확인할 수 있어요.</span>
@@ -3932,6 +3943,10 @@
       // ---------------- KR / EN language ----------------
       const LANG_KEY = "nikke_lang";
       function readLang() {
+        try {
+          const q = (location.search.match(/[?&]lang=(ko|en)/) || [])[1];
+          if (q) return q;
+        } catch (_) {}
         try {
           const saved = localStorage.getItem(LANG_KEY);
           if (saved === "en" || saved === "ko") return saved;
@@ -4243,14 +4258,15 @@
         gd6Badge: "Codes",
         gd6Desc: "Live expiry · rewards",
         // Footer / lightbox / notice modal
+        hubLink: "← Main Hub",
         footerCta: "+ Check new codes · updates now",
-        footerVerBtn: "v1.3.2 · Notices ↗",
-        footerUpdated: "Last updated: 2027-01-01 · Auto-checked daily at 7 PM UTC+9",
+        footerVerBtn: "v1.3.3 · Notices ↗",
+        footerUpdated: "Last updated: 2027-01-02 · Auto-checked daily at 7 PM UTC+9",
         footerCredit: "Sources: Official · Inven · Enikk · Prydwen +",
         footerIpNotice: "Unofficial fan page · Original IP: SHIFT UP / GODDESS OF VICTORY: NIKKE (not affiliated)",
         footerApkCta: "↗ Open Blablalink code entry",
-        footerApkVer: "v1.3.2 · Notices ↗",
-        footerApkUpdated: "Last updated: 2027-01-01 · Auto-checked daily at 7 PM UTC+9",
+        footerApkVer: "v1.3.3 · Notices ↗",
+        footerApkUpdated: "Last updated: 2027-01-02 · Auto-checked daily at 7 PM UTC+9",
         footerApkCredit: "By Kimhoma · Official·Inven·Enikk +",
         nmodalTitle: "Notices · Version",
         nmodalSecServer: "Game Server · Official Notices",
@@ -5580,6 +5596,7 @@
       // ---------------- Theme (Tactical Dark | Classic) ----------------
       const THEME_KEY = "nikke_theme";
       function readTheme() {
+        try { const q = (location.search.match(/[?&]theme=(dark|classic)/) || [])[1]; if (q) return q; } catch (_) {}
         try { return localStorage.getItem(THEME_KEY) === "classic" ? "classic" : "dark"; } catch (_) { return "dark"; }
       }
       let theme = readTheme();
